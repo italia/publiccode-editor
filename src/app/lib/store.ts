@@ -7,7 +7,9 @@ import {
 } from "../contents/constants";
 import * as countrySection from "../contents/countrySpecificSection";
 
-export type CountrySection = "none" | "all" | "italy";
+// "italy" is the standard IT section; any other value is the id of a country
+// package with an enabled experimental section (lib/sections.ts).
+export type CountrySection = "none" | "all" | "italy" | (string & {});
 
 type QueryParamsStore = {
   setQueryParam: (key: string, value: string | null) => void;
