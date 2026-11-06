@@ -16,6 +16,8 @@
     "prebuild": "npm run build:wasm && npm run build:licenses",
     "build:providers-oembed": "tsx scripts/getProvidersOembed.ts src/generated/providers-oembed.json",
     "build:licenses": "mkdir -p src/generated && tsx scripts/genLicenseList.ts src/generated/licenses.json",
+    "sync:jsonschema": "tsx scripts/syncJsonSchema.ts",
+    "parity": "npm run build:wasm && tsx scripts/parity.ts",
     "build:wasm": "cp \"$(go env GOROOT)/lib/wasm/wasm_exec.js\" public && GOOS=js GOARCH=wasm go build -o public/main.wasm src/wasm/main.go",
     "serve": "rm -rf dist; npm run build && http-server dist",
     "format": "prettier --write 'src/**/*.{ts,tsx,scss,css,json}' ",
@@ -55,6 +57,8 @@
   "dependencies": {
     "@uiw/react-md-editor": "^4.1.1",
     "accessible-autocomplete": "^3.0.1",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
     "bootstrap": "^5.3.6",
     "bootstrap-italia": "^2.18.2",
     "copy-to-clipboard": "^3.3.3",
