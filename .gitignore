@@ -40,3 +40,5 @@ blob-report/
 
 # Go toolchain downloaded by the Vercel install command
 .go/
+# Machine-readable output of scripts/parity.ts
+docs/parity-report.json
