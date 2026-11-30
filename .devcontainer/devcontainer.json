@@ -1,7 +1,14 @@
 {
   "name": "PublicCodeEditor",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:4-24-trixie",
-  "runArgs": ["--name", "PublicCodeEditor_devcontainer"],
+  "runArgs": [
+    "--name",
+    "PublicCodeEditor_devcontainer"
+  ],
+  "remoteEnv": {
+    "CLAUDE_CODE_OAUTH_TOKEN": "${localEnv:CLAUDE_CODE_OAUTH_TOKEN}",
+    "GH_TOKEN": "${localEnv:GH_TOKEN}"
+  },
   "postCreateCommand": "sh .devcontainer/postCreateCommand.sh",
   "customizations": {
     "vscode": {
@@ -34,6 +41,7 @@
     "ghcr.io/devcontainers/features/go:1": {
       "version": "1.25.0"
     },
-    "ghcr.io/devcontainers/features/github-cli:1": {}
+    "ghcr.io/devcontainers-extra/features/claude-code:2": {},
+    "ghcr.io/devcontainers/features/github-cli:1.1.3": {}
   }
 }
