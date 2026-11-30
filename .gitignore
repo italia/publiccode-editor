@@ -31,3 +31,8 @@ src/generated
 .netlify
 .claude
 coverage/
+# Playwright
+dist-italy
+playwright-report/
+test-results/
+blob-report/
