@@ -48,7 +48,7 @@ const YamlPreview = (): JSX.Element => {
         )}
         <div className="preview__code">
           <pre>
-            <code>
+            <code data-testid="yaml-preview">
               {"\n"}
               {typeof yaml === "string" && yaml}
             </code>
@@ -69,6 +69,7 @@ const YamlPreview = (): JSX.Element => {
             className="preview__action"
             disabled={!yaml}
             title={!yaml ? t("editor.nocodegenerated") : undefined}
+            data-testid="preview-copy"
             onClick={() => {
               if (!yaml) {
                 return;
@@ -85,6 +86,7 @@ const YamlPreview = (): JSX.Element => {
           type="button"
           className="preview__action"
           aria-expanded={showUploadPanel}
+          data-testid="preview-upload"
           onClick={() => setShowUploadPanel(true)}
         >
           <Icon icon="it-upload" size="sm" aria-hidden />
@@ -96,6 +98,7 @@ const YamlPreview = (): JSX.Element => {
             className="preview__action"
             disabled={!yaml}
             title={!yaml ? t("editor.nocodegenerated") : undefined}
+            data-testid="preview-download"
             onClick={() => yaml && download(yaml)}
           >
             <Icon icon="it-download" size="sm" aria-hidden />

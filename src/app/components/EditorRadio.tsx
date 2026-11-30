@@ -65,7 +65,10 @@ export default function EditorRadio<
           </FormGroup>
         ))}
         {errorMessage && (
-          <div className="form-feedback just-validate-error-label ">
+          <div
+            className="form-feedback just-validate-error-label "
+            data-testid={`field-error-${fieldName}`}
+          >
             {errorMessage}
           </div>
         )}

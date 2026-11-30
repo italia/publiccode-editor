@@ -63,7 +63,7 @@ export default function EditorFundedBy(): JSX.Element {
             </thead>
             <tbody>
               {fields.map(({ id }, index) => (
-                <tr key={id}>
+                <tr key={id} data-testid={`funded-by-item-${index}`}>
                   <th scope="row">{index + 1}</th>
                   {subfields.map((subfield) => {
                     const { ref, ...reg } = register(
@@ -93,6 +93,7 @@ export default function EditorFundedBy(): JSX.Element {
                       color="link"
                       icon
                       onClick={() => remove(index)}
+                      testId={`funded-by-remove-${index}`}
                       size="xs"
                     >
                       <Icon icon="it-delete" size="sm" title="Remove funder" />
@@ -105,6 +106,7 @@ export default function EditorFundedBy(): JSX.Element {
         )}
         <Button
           color="primary"
+          testId="funded-by-add"
           onClick={() => append({ ...defaultFundingOrganisation })}
         >
           {t("editor.form.addnew")}

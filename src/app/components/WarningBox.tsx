@@ -25,10 +25,11 @@ const WarningBox = (): JSX.Element => {
   }
 
   return (
-    <Accordion className="warning-box">
+    <Accordion className="warning-box" testId="warning-box">
       <AccordionItem>
         <AccordionHeader
           active={collapseElementOpen === "1"}
+          data-testid="warning-toggle"
           onToggle={() =>
             setCollapseElementOpen(collapseElementOpen !== "1" ? "1" : "")
           }
@@ -47,7 +48,7 @@ const WarningBox = (): JSX.Element => {
           {warnings.length ? (
             <ul className="it-list">
               {warnings.map(({ key, message }) => (
-                <li key={key}>
+                <li key={key} data-testid="warning-item" data-key={key}>
                   <div className="list-item">
                     <div className="it-right-zone">
                       <div>
