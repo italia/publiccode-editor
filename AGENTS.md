@@ -157,3 +157,13 @@ Two couplings are easy to break by accident:
 Version numbers come from Conventional Commits, so commit messages are load-bearing:
 `feat:` → minor, `fix:` → patch, `!`/`BREAKING CHANGE` → major, everything else no bump
 and no changelog entry.
+
+## Skills
+
+Agent-agnostic skills (open Agent Skills format: one `SKILL.md` per folder) live in
+`.agents/skills/` and are committed. `.claude/` is gitignored, so for Claude Code symlink
+them locally, e.g. `ln -s ../../.agents/skills/plan-for-issue .claude/skills/plan-for-issue`.
+
+- `plan-for-issue <N>` — reads issue `#N` and produces an implementation plan that ends
+  with the standard delivery workflow (assign, linked branch, optional worktree, commit,
+  PR titled as the issue, developer review, squash merge, branch/worktree cleanup).
