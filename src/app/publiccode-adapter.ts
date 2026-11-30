@@ -41,21 +41,23 @@ const publicCodeAdapter = ({
   }
 
   if (description) {
-    Object.keys(description).forEach((k) => {
-      const currentDescription = description[k];
+    // Copy each language instead of editing it in place: the caller compares
+    // the imported object with the result to report automatic corrections.
+    values.description = Object.fromEntries(
+      Object.entries(description).map(([lang, currentDescription]) => {
+        const copy = { ...currentDescription };
 
-      if (currentDescription.screenshots) {
-        currentDescription.screenshots = removeDuplicate(
-          currentDescription.screenshots,
-        );
-      }
+        if (copy.screenshots) {
+          copy.screenshots = removeDuplicate(copy.screenshots);
+        }
 
-      if (currentDescription.features) {
-        currentDescription.features = removeDuplicate(
-          currentDescription.features,
-        );
-      }
-    });
+        if (copy.features) {
+          copy.features = removeDuplicate(copy.features);
+        }
+
+        return [lang, copy];
+      }),
+    );
   }
 
   if (releaseDate) {
@@ -71,19 +73,24 @@ const publicCodeAdapter = ({
   if (maintenance) {
     const { type, contractors } = maintenance;
 
+    // Normalize a copy: setting keys on the imported `maintenance` would make
+    // them look removed by the linter, i.e. a spurious automatic correction.
+    const normalized = { ...maintenance };
+    values.maintenance = normalized;
+
     if (type === "none") {
-      maintenance.contacts = undefined;
-      maintenance.contractors = undefined;
+      normalized.contacts = undefined;
+      normalized.contractors = undefined;
     }
 
     // Normalize: only one of contacts/contractors is valid per maintenance.type
     // (see #438 - imported YAML may have both, causing validation to fail)
     if (type === "community" || type === "internal") {
-      maintenance.contractors = undefined;
+      normalized.contractors = undefined;
     }
 
     if (contractors && type === "contract") {
-      maintenance.contractors = contractors.map((contractor) => {
+      normalized.contractors = contractors.map((contractor) => {
         if (!contractor.until) {
           return contractor;
         }
