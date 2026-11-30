@@ -1,4 +1,5 @@
-import type { Locator, Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
+import YAML from "yaml";
 
 /**
  * Page object for the editor, built on the `data-testid` selectors from
@@ -68,8 +69,41 @@ export class EditorPage {
       .locator("> .notification");
   }
 
+  /**
+   * Asserts that the validator reported an error on a field.
+   *
+   * `EditorInput` and `EditorDate` render their `field-error-*` wrapper
+   * whether or not there is an error, so for those the input itself must also
+   * be marked `is-invalid`. The other editors render it only on error.
+   */
+  async expectFieldError(name: string): Promise<void> {
+    await expect(this.fieldError(name)).toBeVisible();
+    const input = this.fieldError(name).locator(`[id="${name}"]`);
+    if (await input.count()) {
+      await expect(input).toHaveClass(/\bis-invalid\b/);
+    }
+  }
+
+  /** The YAML preview, parsed. */
+  async previewObject(): Promise<unknown> {
+    await expect(this.yamlPreview).not.toBeEmpty();
+    return YAML.parse((await this.yamlPreview.textContent()) ?? "");
+  }
+
   /** Clicks Generate (empty form) or Validate (after an import). */
   async submit(): Promise<void> {
     await this.submitButton.click();
+  }
+
+  /** Clicks Generate. Before anything is generated or imported, submit is Generate. */
+  async generate(): Promise<void> {
+    await expect(this.submitButton).toHaveText("Generate");
+    await this.submit();
+  }
+
+  /** Clicks Validate, which replaces Generate once YAML is generated or imported. */
+  async validate(): Promise<void> {
+    await expect(this.submitButton).toHaveText("Validate");
+    await this.submit();
   }
 }
