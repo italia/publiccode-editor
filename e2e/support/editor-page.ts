@@ -117,6 +117,31 @@ export class EditorPage {
   }
 
   /**
+   * Imports a remote file through the upload panel: opens it, switches to the
+   * URL tab, types `url` and presses Import. For a host other than gitlab.com
+   * or github.com the panel shows the `upload-source` combobox; `source` is
+   * the option to pick there (its English label). As with `importFile`,
+   * `resetModal` opens instead if the form already has data.
+   */
+  async importUrl(
+    url: string,
+    { source }: { source?: "GitLab" | "Other" } = {},
+  ): Promise<void> {
+    await this.uploadButton.click();
+    await this.page.getByTestId("upload-tab-url").click();
+    await this.page.getByTestId("upload-url-input").fill(url);
+    if (source) {
+      // `data-testid` lands on the react-widgets wrapper. Focusing its input
+      // does not open the option list: the caret button does.
+      const combobox = this.page.getByTestId("upload-source");
+      await combobox.getByRole("button", { name: "open combobox" }).click();
+      await combobox.getByRole("option", { name: source }).click();
+      await expect(combobox.getByRole("combobox")).toHaveValue(source);
+    }
+    await this.page.getByTestId("upload-url-submit").click();
+  }
+
+  /**
    * Asserts that the warnings box lists the given `data-key`s, in any order.
    * Other items may be there too: until #693 is fixed, every import of a file
    * with `maintenance.type` internal/community adds a spurious "Automatic

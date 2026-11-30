@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 // plain files, so the URL and GitLab specs can serve the same bytes through
 // `page.route`.
 
-export type SampleFile = "valid" | "with-warnings" | "malformed";
+export type SampleFile = "valid" | "with-warnings" | "malformed" | "utf8";
 
 /** What `setInputFiles` takes for an in-memory file. */
 export interface FilePayload {
