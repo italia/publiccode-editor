@@ -55,11 +55,6 @@ test("a URL that is not a .yml/.yaml file is rejected", async ({
 
 for (const status of [404, 500]) {
   test(`a ${status} response is reported`, async ({ editorPage, page }) => {
-    // #696: `importStandard` ignores `res.ok`, so the error body
-    // ("404: Not Found") is parsed as YAML and reported as "File imported
-    // successfully". Remove test.fail() with the fix.
-    test.fail();
-
     await mockRawFile(page, RAW_URL, { status });
 
     await editorPage.importUrl(RAW_URL, { source: "Other" });
