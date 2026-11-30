@@ -33,6 +33,7 @@
         "github.vscode-github-actions",
         "golang.go",
         "firsttris.vscode-jest-runner",
+        "ms-playwright.playwright",
         "waderyan.gitblame"
       ]
     }
