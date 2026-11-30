@@ -1,0 +1,29 @@
+publiccodeYmlVersion: "0.7.0"
+name: Sample Editor
+url: https://github.com/example/sample-editor.git
+platforms:
+  - web
+  - linux
+developmentStatus: stable
+softwareType: standalone/web
+description:
+  en:
+    shortDescription: Sample application to manage paperwork
+    longDescription: >-
+      Sample Editor is a sample application used by the end-to-end tests of
+      publiccode-editor. It lets public administrations manage paperwork, track
+      its status and publish the resulting open data.
+    features:
+      - Manage paperwork
+      - Publish open data
+legal:
+  license: AGPL-3.0-or-later
+maintenance:
+  type: internal
+  contacts:
+    - name: Grace Hopper
+      email: grace@example.org
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - en
