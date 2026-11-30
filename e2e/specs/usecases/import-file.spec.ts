@@ -19,11 +19,6 @@ test("imports a valid file", async ({ editorPage }) => {
 });
 
 test("a valid file shows no warnings", async ({ editorPage }) => {
-  // #693: the adapter mutates the imported object, so a file with
-  // `maintenance.type: internal` always gets a spurious "Automatic
-  // corrections" item. Remove test.fail() with the fix.
-  test.fail();
-
   await editorPage.importFile(sampleFile("valid"));
 
   await expect(editorPage.notification(IMPORTED)).toBeVisible();
