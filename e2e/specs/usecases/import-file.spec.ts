@@ -83,11 +83,6 @@ test.describe("on Linux", () => {
   });
 
   test("a file with an empty MIME type is imported", async ({ editorPage }) => {
-    // #688 (B4): an empty MIME type is accepted only on Windows, so this file
-    // is rejected as "File type not supported". Remove test.fail() with the
-    // fix.
-    test.fail();
-
     await editorPage.importFile(sampleFile("valid", ""));
 
     await expect(editorPage.notification(IMPORTED)).toBeVisible();
