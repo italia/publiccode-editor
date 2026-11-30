@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import YAML from "yaml";
+import type { FilePayload } from "../data/files";
 
 /**
  * Page object for the editor, built on the `data-testid` selectors from
@@ -15,6 +16,8 @@ export class EditorPage {
   readonly warningBox: Locator;
   readonly warningItems: Locator;
   readonly languagesSelect: Locator;
+  readonly uploadButton: Locator;
+  readonly resetModal: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -25,6 +28,8 @@ export class EditorPage {
     this.warningBox = page.getByTestId("warning-box");
     this.warningItems = page.getByTestId("warning-item");
     this.languagesSelect = page.getByTestId("languages-select");
+    this.uploadButton = page.getByTestId("preview-upload");
+    this.resetModal = page.getByTestId("resetform-modal");
   }
 
   /**
@@ -82,6 +87,49 @@ export class EditorPage {
     if (await input.count()) {
       await expect(input).toHaveClass(/\bis-invalid\b/);
     }
+  }
+
+  /**
+   * Imports a file through the upload panel: opens it, picks the file in the
+   * hidden input and presses Import. If the form already has data,
+   * `resetModal` opens instead and the import waits for its confirmation.
+   */
+  async importFile(file: FilePayload): Promise<void> {
+    await this.uploadButton.click();
+    await this.page.getByTestId("upload-tab-file").click();
+    const input = this.page.getByTestId("upload-file-input");
+    if (file.mimeType) {
+      await input.setInputFiles(file);
+    } else {
+      // `setInputFiles` replaces an empty mimeType with one guessed from the
+      // name, so a File with an empty `type` has to be built in the page.
+      await input.evaluate(
+        (el: HTMLInputElement, { name, text }) => {
+          const transfer = new DataTransfer();
+          transfer.items.add(new File([text], name, { type: "" }));
+          el.files = transfer.files;
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        },
+        { name: file.name, text: file.buffer.toString() },
+      );
+    }
+    await this.page.getByTestId("upload-file-submit").click();
+  }
+
+  /**
+   * Asserts that the warnings box lists the given `data-key`s, in any order.
+   * Other items may be there too: until #693 is fixed, every import of a file
+   * with `maintenance.type` internal/community adds a spurious "Automatic
+   * corrections" item. The items are inside a collapsed accordion, so it is
+   * expanded first.
+   */
+  async expectWarnings(keys: string[]): Promise<void> {
+    await this.page.getByTestId("warning-toggle").click();
+    await expect(this.warningItems.first()).toBeVisible();
+    const actual = await this.warningItems.evaluateAll((items) =>
+      items.map((item) => item.getAttribute("data-key")),
+    );
+    expect(actual).toEqual(expect.arrayContaining(keys));
   }
 
   /** The YAML preview, parsed. */
