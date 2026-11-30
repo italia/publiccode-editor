@@ -88,13 +88,19 @@ export default function EditorFeatures({ lang }: Props): JSX.Element {
       </div>
       <div className="form-group">
         <div className="d-flex flex-wrap gap-2 mb-3 ps-2">
-          {features.map((feat) => (
-            <Chip simple key={feat} className="d-flex align-items-center">
+          {features.map((feat, index) => (
+            <Chip
+              simple
+              key={feat}
+              className="d-flex align-items-center"
+              testId={`features-item-${index}`}
+            >
               <ChipLabel>{feat}</ChipLabel>
               <Button
                 color="link"
                 icon
                 onClick={() => remove(feat)}
+                testId={`features-remove-${index}`}
                 size="xs"
                 className="ms-1 p-0"
                 aria-label={`Remove ${feat}`}
@@ -125,6 +131,7 @@ export default function EditorFeatures({ lang }: Props): JSX.Element {
               color="primary"
               disabled={current.trim() === ""}
               onClick={add}
+              testId="features-add"
             >
               {t("editor.form.add")}
             </Button>

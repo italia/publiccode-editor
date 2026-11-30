@@ -58,13 +58,20 @@ export default function EditorUsedBy(): JSX.Element {
       </div>
       <div className="form-group">
         <ul className="list-group list-group-flush">
-          {usedBy.map((feat) => (
+          {usedBy.map((feat, index) => (
             <li
               className="list-group-item d-flex justify-content-between align-items-center"
               key={feat}
+              data-testid={`used-by-item-${index}`}
             >
               {feat}
-              <Button color="link" icon onClick={() => remove(feat)} size="xs">
+              <Button
+                color="link"
+                icon
+                onClick={() => remove(feat)}
+                size="xs"
+                testId={`used-by-remove-${index}`}
+              >
                 <Icon icon="it-delete" size="sm" title="Remove" />
               </Button>
             </li>
@@ -91,6 +98,7 @@ export default function EditorUsedBy(): JSX.Element {
                 current.trim() === "" || usedBy.includes(current.trim())
               }
               onClick={add}
+              testId="used-by-add"
             >
               {t("editor.form.add")}
             </Button>

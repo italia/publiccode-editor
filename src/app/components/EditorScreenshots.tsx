@@ -75,6 +75,7 @@ export default function EditorScreenshots({ lang }: Props): JSX.Element {
               {screenshots.map((screenshot, index) => (
                 <div
                   key={screenshot}
+                  data-testid={`screenshots-item-${index}`}
                   className="ps-2 d-flex justify-content-between align-items-center border-bottom"
                 >
                   <div className="d-flex align-items-center py-2">
@@ -104,6 +105,7 @@ export default function EditorScreenshots({ lang }: Props): JSX.Element {
                     color="link"
                     icon
                     onClick={() => remove(screenshot)}
+                    testId={`screenshots-remove-${index}`}
                     size="lg"
                     className="p-0"
                     aria-label={`Remove ${screenshot}`}
@@ -134,6 +136,7 @@ export default function EditorScreenshots({ lang }: Props): JSX.Element {
               color="primary"
               disabled={current.trim() === ""}
               onClick={add}
+              testId="screenshots-add"
             >
               {t("editor.form.add")}
             </Button>

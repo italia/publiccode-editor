@@ -85,7 +85,7 @@ export default function EditorContacts(): JSX.Element {
             </thead>
             <tbody>
               {fields.map(({ id }, index) => (
-                <tr key={id}>
+                <tr key={id} data-testid={`contacts-item-${index}`}>
                   <th scope="row">{index + 1}</th>
                   {subfields.map((subfield) => {
                     const { ref, ...reg } = register(
@@ -134,6 +134,7 @@ export default function EditorContacts(): JSX.Element {
                       color="link"
                       icon
                       onClick={() => remove(index)}
+                      testId={`contacts-remove-${index}`}
                       size="xs"
                     >
                       <Icon icon="it-delete" size="sm" title="Remove feature" />
@@ -146,6 +147,7 @@ export default function EditorContacts(): JSX.Element {
         )}
         <Button
           color="primary"
+          testId="contacts-add"
           onClick={() =>
             append({ name: "", email: "", phone: "", affiliation: "" })
           }

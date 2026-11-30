@@ -56,7 +56,10 @@ export default function EditorSelect<
       />
       <small className="form-text">{description}</small>
       {errorMessage && (
-        <div className="form-feedback just-validate-error-label">
+        <div
+          className="form-feedback just-validate-error-label"
+          data-testid={`field-error-${fieldName}`}
+        >
           {errorMessage}
         </div>
       )}
