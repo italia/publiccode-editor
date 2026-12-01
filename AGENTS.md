@@ -125,9 +125,11 @@ mirrored in `validator.ts`'s JS-side typing/parsing.
 
 ## CI
 
-`.github/workflows/test.yml` runs on every push/PR: `npm ci` → `npm run build` →
-`npm run lint` → `npm run test`, on Node 24 + Go 1.25.0.
+`.github/workflows/test.yml` runs `npm ci` → `npm run build` → `npm run lint` →
+`npm run test` → `npm run e2e`, on Node 24 + Go 1.25.0.
 `.github/workflows/publiccode-validation.yml` validates this repo's own `publiccode.yml`.
+Both run on pull requests, on pushes to `main`, and by hand (`workflow_dispatch`); a push
+to a PR branch triggers them only once, via `pull_request`.
 `.github/workflows/deploy.yml` builds and publishes `dist/` to GitHub Pages on push to
 `main` — this is a rolling deploy, unrelated to releases.
 
