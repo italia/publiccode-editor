@@ -18,6 +18,8 @@ export class EditorPage {
   readonly languagesSelect: Locator;
   readonly uploadButton: Locator;
   readonly resetModal: Locator;
+  readonly copyButton: Locator;
+  readonly downloadButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -30,6 +32,8 @@ export class EditorPage {
     this.languagesSelect = page.getByTestId("languages-select");
     this.uploadButton = page.getByTestId("preview-upload");
     this.resetModal = page.getByTestId("resetform-modal");
+    this.copyButton = page.getByTestId("preview-copy");
+    this.downloadButton = page.getByTestId("preview-download");
   }
 
   /**
@@ -157,10 +161,20 @@ export class EditorPage {
     expect(actual).toEqual(expect.arrayContaining(keys));
   }
 
+  /**
+   * The YAML preview as text, exactly as Copy and Download produce it.
+   * `YamlPreview` renders a `"\n"` before the YAML inside the `<code>`, which
+   * is not part of the file, so it is stripped.
+   */
+  async previewText(): Promise<string> {
+    await expect(this.yamlPreview).not.toBeEmpty();
+    const text = (await this.yamlPreview.textContent()) ?? "";
+    return text.replace(/^\n/, "");
+  }
+
   /** The YAML preview, parsed. */
   async previewObject(): Promise<unknown> {
-    await expect(this.yamlPreview).not.toBeEmpty();
-    return YAML.parse((await this.yamlPreview.textContent()) ?? "");
+    return YAML.parse(await this.previewText());
   }
 
   /** Clicks Generate (empty form) or Validate (after an import). */
