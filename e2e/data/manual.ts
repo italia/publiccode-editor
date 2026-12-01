@@ -101,6 +101,12 @@ export const CONTRACT_FORM: FormData = {
   legal: { license: "AGPL-3.0-or-later" },
 };
 
+/** The smallest form Generate accepts: no maintenance contacts or contractors. */
+export const MINIMAL_FORM: FormData = {
+  ...CONTRACT_FORM,
+  maintenance: { type: "none" },
+};
+
 export const CONTRACTOR: ContractorData = {
   name: "Example Contractor S.p.A.",
   until: "2030-12-31",
