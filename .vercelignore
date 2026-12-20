@@ -1,2 +1,0 @@
-# Agent tooling: .claude/skills is a symlink to .agents/skills, not part of the app
-.claude
