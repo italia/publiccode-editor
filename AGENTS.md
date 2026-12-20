@@ -163,9 +163,19 @@ and no changelog entry.
 ## Skills
 
 Agent-agnostic skills (open Agent Skills format: one `SKILL.md` per folder) live in
-`.agents/skills/` and are committed. `.claude/` is gitignored, so for Claude Code symlink
-them locally, e.g. `ln -s ../../.agents/skills/plan-for-issue .claude/skills/plan-for-issue`.
+`.agents/skills/` and are committed; this is the only copy. `.claude/skills` is a
+committed symlink to `../.agents/skills` (the rest of `.claude/` stays gitignored), so
+add or edit skills only under `.agents/skills/`, never in `.claude/`. Codex and OpenCode
+read `.agents/skills` natively.
 
 - `plan-for-issue <N>` — reads issue `#N` and produces an implementation plan that ends
   with the standard delivery workflow (assign, linked branch, optional worktree, commit,
   PR titled as the issue, developer review, squash merge, branch/worktree cleanup).
+- `run-publiccode-editor` — builds, runs and drives the editor headlessly through
+  `driver.mjs` (a Playwright Chromium wrapper): fill the form, import/validate a
+  `publiccode.yml`, take screenshots, run the unit/e2e tests.
+- `merge-dependabot-deps-pr` — processes open Dependabot `build(deps):` PRs (production
+  npm deps, GitHub Actions, Go modules of the WASM validator): rebase, build, test,
+  squash merge, branch cleanup.
+- `merge-dependabot-dev-deps-pr [filter]` — same flow for `build(deps-dev):` PRs, one at
+  a time, waiting for CI.
