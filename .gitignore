@@ -29,7 +29,8 @@ src/generated
 *.tsbuildinfo
 # Local Netlify folder
 .netlify
-.claude
+.claude/*
+!.claude/skills
 coverage/
 # Playwright
 dist-italy
