@@ -1,30 +1,30 @@
 ---
 name: merge-dependabot-deps-pr
-description: Lavora le PR aperte di Dependabot con prefisso "build(deps):" - dipendenze di produzione, GitHub Actions e moduli Go del validatore WASM. Instrada le verifiche in base all'ecosistema toccato dalla PR, poi rebase, build, test, squash merge e cancellazione dei branch. Usala quando l'utente chiede di processare, verificare o mergiare le PR build(deps) o i bump di dipendenze di produzione.
+description: Works through open Dependabot PRs titled "build(deps):" - production dependencies, GitHub Actions and Go modules of the WASM validator. Routes the checks by the ecosystem the PR touches, then rebase, build, test, squash merge and branch deletion. Use it when the user asks to process, verify or merge build(deps) PRs or production dependency bumps.
 ---
 
-# Merge delle PR `build(deps):` di Dependabot
+# Merging Dependabot `build(deps):` PRs
 
-Gemella di `merge-dependabot-dev-deps-pr` (che copre `build(deps-dev):`), ma **non è la stessa
-procedura con un filtro diverso**: qui le dipendenze finiscono nell'artefatto che gira in
-produzione, e le PR arrivano da tre ecosistemi che richiedono verifiche diverse.
+Twin of `merge-dependabot-dev-deps-pr` (which covers `build(deps-dev):`), but **not the same
+procedure with a different filter**: here the dependencies end up in the artifact that runs
+in production, and the PRs come from three ecosystems that need different checks.
 
-## Perché serve più cautela che con `deps-dev`
+## Why this needs more care than `deps-dev`
 
-- Una dev dependency rotta fa fallire la build, e te ne accorgi subito. Una **dipendenza di
-  produzione** rotta può buildare benissimo e sbagliare a runtime, nel browser dell'utente.
-  Build verde ≠ codice corretto: qui servono anche `lint` e `test`, e per i pacchetti core
-  una prova reale dell'app.
-- L'ecosistema npm **non è configurato** in `.github/dependabot.yml` (che dichiara solo
-  `github-actions` e `gomod`). Le PR npm `build(deps):` che vedi sono quindi
-  **security update** aperti da Dependabot sugli alert di sicurezza del repo: hanno
-  priorità, non rimandarle alla leggera. Dillo all'utente quando ne trovi una.
+- A broken dev dependency fails the build, and you notice right away. A broken **production
+  dependency** can build just fine and misbehave at runtime, in the user's browser.
+  Green build ≠ correct code: here you also need `lint` and `test`, and for core packages
+  a real run of the app.
+- The npm ecosystem is **not configured** in `.github/dependabot.yml` (which only declares
+  `github-actions` and `gomod`). The npm `build(deps):` PRs you see are therefore
+  **security updates** that Dependabot opened for the repo's security alerts: they take
+  priority, don't postpone them lightly. Tell the user when you find one.
 
-## Argomento
+## Argument
 
-Filtro sul prefisso del titolo. Default: `build(deps):`.
+Filter on the title prefix. Default: `build(deps):`.
 
-Selezione delle PR in scope, in ordine di numero crescente:
+Select the PRs in scope, in ascending number order:
 
 ```sh
 gh pr list --state open --limit 100 \
@@ -36,20 +36,20 @@ gh pr list --state open --limit 100 \
         | "#\(.number) \(.title)\n    files: \([.files[].path] | join(", "))"'
 ```
 
-**Il filtro sull'autore è obbligatorio**, non decorativo: in questo repo esistono PR umane
-che iniziano per `build(deps):` (es. #622 "remove unused deps.", un draft con modifiche a
-`src/`). Non toccarle mai. Escludi sempre anche i draft.
+**The author filter is mandatory**, not decorative: this repo has human PRs whose titles
+start with `build(deps):` (e.g. #622 "remove unused deps.", a draft with changes to `src/`).
+Never touch them. Always exclude drafts too.
 
-Mostra l'elenco all'utente prima di partire, con l'ecosistema riconosciuto per ciascuna.
+Show the list to the user before starting, with the ecosystem detected for each PR.
 
-## Instradamento per ecosistema
+## Routing by ecosystem
 
-Guarda **quali file tocca la PR** e applica il percorso giusto. Non applicare
-meccanicamente `npm run build` a tutto: su una PR di GitHub Actions non dimostra nulla.
+Look at **which files the PR touches** and follow the matching path. Don't mechanically run
+`npm run build` on everything: on a GitHub Actions PR it proves nothing.
 
-### A. Dipendenza npm di produzione — tocca `package.json` e/o `package-lock.json`
+### A. Production npm dependency — touches `package.json` and/or `package-lock.json`
 
-Esempi storici: `js-yaml`, `@xmldom/xmldom`, `postcss`, `uuid`, `bootstrap-italia`.
+Past examples: `js-yaml`, `@xmldom/xmldom`, `postcss`, `uuid`, `bootstrap-italia`.
 
 ```sh
 npm i
@@ -59,36 +59,37 @@ npm run lint
 npm run test
 ```
 
-**Tutti e quattro**, non solo la build: `npm run test` è ciò che intercetta le regressioni
-nei helper puri di `src/app/` (adapter, serializer, linter, semver, utils YAML/URL).
+**All four**, not just the build: `npm run test` is what catches regressions in the pure
+helpers in `src/app/` (adapter, serializer, linter, semver, YAML/URL utils).
 
-Se il pacchetto è **core per il runtime** — `js-yaml` (parsing/serializzazione di tutto il
-publiccode.yml), `design-react-kit`/`bootstrap-italia` (l'intera UI), `@uiw/react-md-editor`,
-`react*` — la build non basta: **prova l'app davvero** (skill `run`, oppure
-`npm run preview` dopo la build) e verifica il giro completo import → edit → preview YAML.
-Segnala all'utente cosa hai provato.
+If the package is **core to the runtime** — `js-yaml` (parsing/serialization of the whole
+publiccode.yml), `design-react-kit`/`bootstrap-italia` (the entire UI), `@uiw/react-md-editor`,
+`react*` — the build is not enough: **actually run the app** (the `run-publiccode-editor`
+skill, or `npm run preview` after the build) and check the full import → edit → YAML
+preview round trip. Tell the user what you tried.
 
-Se la PR tocca anche `package.json` (non solo il lock) sta cambiando un **range dichiarato**:
-riporta il diff del range all'utente, è una modifica più invasiva di un semplice bump del lock.
+If the PR also touches `package.json` (not just the lockfile) it is changing a **declared
+range**: report the range diff to the user, it is a more invasive change than a plain lock bump.
 
-### B. GitHub Actions — tocca `.github/workflows/*.yml`
+### B. GitHub Actions — touches `.github/workflows/*.yml`
 
-`npm i` e `npm run build` **non dimostrano niente**: il codice dell'app non cambia. Qui:
+`npm i` and `npm run build` **prove nothing**: the app code doesn't change. Instead:
 
-1. Leggi il diff: `gh pr diff <N>`
-2. Per un bump **major** dell'action, leggi le release notes upstream e cerca breaking
-   change (input rinominati, runtime Node cambiato, output diversi).
-3. La verifica reale è la CI stessa: `.github/workflows/test.yml` gira su ogni PR.
-4. **Attenzione alle action che toccano il rilascio** — `googleapis/release-please-action`,
-   `italia/publiccode-parser-action`: leggi `RELEASE.md` e la sezione Releases di
-   AGENTS.md prima di mergiare. Un major di release-please può rompere silenziosamente il
-   bump di `publiccode.yml` (i commenti `# x-release-please-version` /
-   `# x-release-please-date`) o l'apertura della release PR, e te ne accorgi solo al
-   rilascio successivo. Su questi, **chiedi conferma all'utente invece di auto-mergiare.**
+1. Read the diff: `gh pr diff <N>`
+2. For a **major** bump of the action, read the upstream release notes and look for breaking
+   changes (renamed inputs, changed Node runtime, different outputs).
+3. The real check is CI itself: `.github/workflows/test.yml` runs on every PR.
+4. **Watch out for actions involved in releases** — `googleapis/release-please-action`,
+   `italia/publiccode-parser-action`: read `RELEASE.md` and the Releases section of
+   AGENTS.md before merging. A release-please major can silently break the
+   `publiccode.yml` bump (the `# x-release-please-version` /
+   `# x-release-please-date` comments) or the opening of the release PR, and you only
+   notice at the next release. For these, **ask the user for confirmation instead of
+   auto-merging.**
 
-### C. Modulo Go del validatore WASM — tocca `src/wasm/go.mod` o `src/wasm/go.sum`
+### C. Go module of the WASM validator — touches `src/wasm/go.mod` or `src/wasm/go.sum`
 
-Esempi storici: `github.com/italia/publiccode-parser-go/v5`, `golang.org/x/crypto`,
+Past examples: `github.com/italia/publiccode-parser-go/v5`, `golang.org/x/crypto`,
 `golang.org/x/net`.
 
 ```sh
@@ -97,48 +98,48 @@ npm run build
 npm run test
 ```
 
-Vincoli specifici di questo confine (vedi AGENTS.md, sezione "WASM validator boundary"):
+Constraints specific to this boundary (see AGENTS.md, section "WASM validator boundary"):
 
-- `src/wasm/main.go` e `src/app/validator.ts` sono **le due metà dello stesso confine**. Se
-  il bump cambia la firma o la forma di ritorno di `IsPublicCodeYmlValid(yaml, branch, baseUrl)`,
-  va aggiornato anche il lato JS. Un bump di `publiccode-parser-go` che compila non
-  garantisce che il parsing lato JS sia ancora corretto.
-- Un bump di `publiccode-parser-go` può portare **una nuova versione dello standard
-  publiccode.yml**. La versione supportata è scritta in due posti che devono restare
-  allineati: `publiccodeYml.latestVersion` in `package.json` e `LATEST_VERSION` in
-  `src/app/contents/publiccode.ts`. `src/app/contents/publiccode.spec.ts` fallisce se
-  divergono — **per questo `npm run test` qui non è opzionale.**
-- Dopo la build, prova una validazione vera nell'app (skill `run`): il WASM è l'unico pezzo
-  che nessun test unitario copre.
+- `src/wasm/main.go` and `src/app/validator.ts` are **the two halves of the same boundary**.
+  If the bump changes the signature or return shape of `IsPublicCodeYmlValid(yaml, branch, baseUrl)`,
+  the JS side must be updated too. A `publiccode-parser-go` bump that compiles does not
+  guarantee that the JS-side parsing is still correct.
+- A `publiccode-parser-go` bump can bring **a new version of the publiccode.yml standard**.
+  The supported version is written in two places that must stay in sync:
+  `publiccodeYml.latestVersion` in `package.json` and `LATEST_VERSION` in
+  `src/app/contents/publiccode.ts`. `src/app/contents/publiccode.spec.ts` fails if they
+  diverge — **which is why `npm run test` is not optional here.**
+- After the build, try a real validation in the app (the `run-publiccode-editor` skill): the
+  WASM is the one piece no unit test covers.
 
-## Regola sui major: non auto-mergiare
+## Majors: don't auto-merge
 
-Se il bump attraversa un **major** (`4.x → 5.x`), oppure tocca `package.json`, oppure è una
-action del rilascio: **fermati, riassumi il rischio all'utente e chiedi conferma prima del
-merge**, anche con build e CI verdi. Per i patch/minor di dipendenze non-core, procedi come
-per `deps-dev`.
+If the bump crosses a **major** (`4.x → 5.x`), or touches `package.json`, or is a release
+action: **stop, summarize the risk to the user and ask for confirmation before merging**,
+even with a green build and CI. For patch/minor bumps of non-core dependencies, proceed as
+for `deps-dev`.
 
-## Pre-flight (una volta sola)
+## Pre-flight (once)
 
 ```sh
 go version && node -v && npm -v && gh auth status
 git checkout main && git pull --ff-only origin main
-npm i && rm -rf dist && npm run build     # build di baseline
+npm i && rm -rf dist && npm run build     # baseline build
 ```
 
-Se la baseline fallisce, **fermati**: l'ambiente è rotto e ogni fallimento successivo
-sarebbe indistinguibile da un problema della PR.
+If the baseline fails, **stop**: the environment is broken and every later failure would be
+indistinguishable from a problem in the PR.
 
-Contesto d'ambiente: `npm run build` esegue `prebuild` → `build:wasm` (serve **Go** sul
-PATH) + `build:licenses` (serve rete verso `spdx.org`). Gli output sono gitignored
-(`public/main.wasm`, `public/wasm_exec.js`, `src/generated/`, `dist/`). Nessun `.env`
-necessario. Merge in **squash**, per lo storico lineare `… (#NNN)` e i Conventional Commits
-letti da release-please. Il repo ha `delete_branch_on_merge: true`. **CodeQL riporta
-`NEUTRAL` (bucket `skipping`): non è un fallimento.**
+Environment context: `npm run build` runs `prebuild` → `build:wasm` (needs **Go** on the
+PATH) + `build:licenses` (needs network access to `spdx.org`). The outputs are gitignored
+(`public/main.wasm`, `public/wasm_exec.js`, `src/generated/`, `dist/`). No `.env`
+needed. Merge with **squash**, for the linear `… (#NNN)` history and the Conventional
+Commits read by release-please. The repo has `delete_branch_on_merge: true`. **CodeQL
+reports `NEUTRAL` (bucket `skipping`): that is not a failure.**
 
-## Ciclo per ogni PR
+## Loop for each PR
 
-Una PR per volta: ogni merge invalida il `package-lock.json` (o il `go.sum`) delle altre.
+One PR at a time: every merge invalidates the `package-lock.json` (or `go.sum`) of the others.
 
 ### 1. Rebase
 
@@ -147,89 +148,90 @@ BEFORE=$(git ls-remote --heads origin <branch> | cut -f1)
 gh pr comment <N> --body "@dependabot rebase"
 ```
 
-Attendi con un loop **in background** (`run_in_background: true`, poll 20s, timeout 15 min)
-che esca al primo tra: SHA remoto diverso da `$BEFORE`, nuovo commento di `dependabot`,
-oppure PR non più `OPEN`. Niente `sleep` in foreground: è bloccato dall'harness.
+Wait with a **background** loop (`run_in_background: true`, poll 20s, timeout 15 min)
+that exits on the first of: remote SHA different from `$BEFORE`, a new comment from
+`dependabot`, or the PR no longer `OPEN`. No foreground `sleep`: the harness blocks it.
 
-**Due trappole già incontrate sul campo:**
+**Two traps already hit in practice:**
 
-1. `gh pr view --json headRefOid` è **cachato e resta indietro di minuti** dopo il
-   force-push. Usa il ref remoto, che è autoritativo e immediato:
+1. `gh pr view --json headRefOid` is **cached and lags by minutes** after the
+   force-push. Use the remote ref, which is authoritative and immediate:
    `git ls-remote --heads origin <branch> | cut -f1`
-2. `git ls-remote` può fallire in modo transitorio e restituire **output vuoto**: vuoto
-   **non** significa "branch cancellato". Controlla il codice d'uscita, ignora gli errori, e
-   concludi che il branch è sparito solo dopo ≥3 letture vuote consecutive *confermate* da
-   `gh pr view <N> --json state` diverso da `OPEN`. Senza questa guardia salti PR buone.
+2. `git ls-remote` can fail transiently and return **empty output**: empty does
+   **not** mean "branch deleted". Check the exit code, ignore errors, and only conclude the
+   branch is gone after ≥3 consecutive empty reads *confirmed* by
+   `gh pr view <N> --json state` being something other than `OPEN`. Without this guard you
+   skip good PRs.
 
-Dependabot può rispondere chiudendo la PR (*"Looks like X is up-to-date now, so this is no
-longer needed"*): è legittimo, spesso perché un merge precedente ha già portato la versione.
-**Verificalo nel lockfile** prima di riportarlo come fatto.
+Dependabot may respond by closing the PR (*"Looks like X is up-to-date now, so this is no
+longer needed"*): that is legitimate, often because an earlier merge already brought in the
+version. **Check it in the lockfile** before reporting it as done.
 
-### 2. Checkout locale
+### 2. Local checkout
 
 ```sh
-git fetch --force origin <branch>        # --force: il rebase è un force-push
+git fetch --force origin <branch>        # --force: the rebase is a force-push
 git checkout -B <branch> FETCH_HEAD
-git rev-parse HEAD                       # deve coincidere con l'head della PR
+git rev-parse HEAD                       # must match the PR head
 ```
 
-### 3. Verifiche dell'ecosistema
+### 3. Ecosystem checks
 
-Applica il percorso A, B o C della sezione "Instradamento". Poi `git status --porcelain`:
-se `npm i` ha riscritto `package-lock.json`, segnalalo e ripristina con
+Follow path A, B or C from the "Routing" section. Then `git status --porcelain`:
+if `npm i` rewrote `package-lock.json`, report it and restore it with
 `git restore package-lock.json`.
 
-### 4a. Verde → attendi la CI, poi mergia
+### 4a. Green → wait for CI, then merge
 
 ```sh
 gh pr checks <N> --json name,bucket,state
 ```
 
-Verde = nessun bucket `fail`/`cancel` e nessuno `pending` (`skipping` è ok: è CodeQL).
-Se la regola sui major si applica, **chiedi conferma prima**.
+Green = no `fail`/`cancel` bucket and nothing `pending` (`skipping` is fine: it's CodeQL).
+If the majors rule applies, **ask for confirmation first**.
 
 ```sh
 gh pr merge <N> --squash --delete-branch
 ```
 
-### 4b. Rosso → stop su quella PR
+### 4b. Red → stop on that PR
 
-**Non mergiare.** Notifica con numero PR, dipendenza, comando fallito ed estratto
-dell'output. Torna su `main` ma **lascia in piedi il branch locale** per l'ispezione, dillo
-nel report, e passa alla PR successiva.
+**Don't merge.** Report the PR number, dependency, failed command and an excerpt of the
+output. Go back to `main` but **keep the local branch** for inspection, say so in the
+report, and move on to the next PR.
 
-### 5. Pulizia
+### 5. Cleanup
 
 ```sh
 git checkout main && git pull --ff-only origin main
 git branch -D <branch>
-git ls-remote --heads origin <branch>     # deve essere vuoto
-git push origin --delete <branch>         # solo se è ancora lì
+git ls-remote --heads origin <branch>     # must be empty
+git push origin --delete <branch>         # only if it is still there
 git fetch --prune origin
 ```
 
-## Regole di stop (non negoziabili)
+## Stop rules (non-negotiable)
 
-- **Mai** mergiare se build, lint, test o CI non sono verdi.
-- **Mai** auto-mergiare un major, una PR che tocca `package.json`, o una action del
-  processo di rilascio: chiedi conferma.
-- **Mai** toccare PR non di `app/dependabot`, né i draft.
-- **Mai** committare o pushare su `main`, **mai** `--force` verso `origin`.
-- **Mai** risolvere a mano i conflitti di una PR di Dependabot: è compito suo.
-- **Mai** riprovare a forzare un merge che GitHub ha rifiutato.
+- **Never** merge if build, lint, test or CI are not green.
+- **Never** auto-merge a major, a PR that touches `package.json`, or an action of the
+  release process: ask for confirmation.
+- **Never** touch PRs not opened by `app/dependabot`, nor drafts.
+- **Never** commit or push to `main`, **never** `--force` to `origin`.
+- **Never** resolve conflicts on a Dependabot PR by hand: that is Dependabot's job.
+- **Never** retry forcing a merge that GitHub refused.
 
-## Fatti già verificati su questo repo (non riscoprirli)
+## Facts already verified on this repo (don't rediscover them)
 
-- `patches/js-yaml+3.14.0.patch` è **codice morto**: lo script è `_postinstall` (con
-  underscore), che npm non esegue mai, e il lock ha js-yaml 3.15.0 transitivo, non 3.14.0.
-  Un bump di js-yaml **non** deve preoccuparsi di questa patch.
-- `js-yaml` è una dipendenza di produzione diretta (`^4.3.1`) ed è il cuore dell'app:
-  trattala sempre come pacchetto core (prova reale dell'app, non solo build).
+- `patches/js-yaml+3.14.0.patch` is **dead code**: the script is `_postinstall` (with an
+  underscore), which npm never runs, and the lockfile has js-yaml 3.15.0 as a transitive
+  dependency, not 3.14.0. A js-yaml bump does **not** need to worry about this patch.
+- `js-yaml` is a direct production dependency (`^4.3.1`) and the heart of the app:
+  always treat it as a core package (real app run, not just the build).
 
-## Report finale
+## Final report
 
-| PR | Dipendenza | Ecosistema | Rebase | Build | Lint/Test | CI | Merge | Branch |
+| PR | Dependency | Ecosystem | Rebase | Build | Lint/Test | CI | Merge | Branch |
 |----|-----------|-----------|--------|-------|-----------|----|----|--------|
 
-più, in chiaro, **cosa resta da gestire a mano**: PR saltate e perché, major in attesa di
-conferma, branch locali lasciati per ispezione, security update non ancora chiusi.
+plus, in plain words, **what is left to handle by hand**: skipped PRs and why, majors
+awaiting confirmation, local branches kept for inspection, security updates not yet closed.

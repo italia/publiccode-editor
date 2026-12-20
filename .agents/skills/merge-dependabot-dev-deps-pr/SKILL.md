@@ -1,39 +1,38 @@
 ---
 name: merge-dependabot-dev-deps-pr
-description: Lavora le PR aperte di Dependabot una per volta - rebase, checkout locale, npm i, build, attesa CI, squash merge e cancellazione dei branch locale e remoto. Accetta come argomento il filtro sul titolo (default "build(deps-dev):"). Usala quando l'utente chiede di processare, verificare o mergiare le PR di Dependabot o i bump di dipendenze.
+description: Works through open Dependabot PRs one at a time - rebase, local checkout, npm i, build, wait for CI, squash merge and deletion of the local and remote branches. Takes the title filter as an argument (default "build(deps-dev):"). Use it when the user asks to process, verify or merge Dependabot PRs or dependency bumps.
 ---
 
-# Merge delle PR di Dependabot
+# Merging Dependabot PRs
 
-Procedura per smaltire le PR aperte di Dependabot su questo repo in sicurezza: ogni PR
-viene rebasata, costruita **in locale** e mergiata solo se build e CI sono verdi.
+Procedure for safely clearing the open Dependabot PRs on this repo: each PR is rebased,
+built **locally** and merged only if the build and CI are green.
 
-**Copre solo `build(deps-dev):`**, cioè le dipendenze di sviluppo. Per le
-`build(deps):` — dipendenze di produzione, GitHub Actions e moduli Go del validatore
-WASM — usa la skill gemella `merge-dependabot-deps-pr`, che instrada le verifiche per
-ecosistema e non auto-mergia i major. Non usare questa skill al posto di quella: qui la
-sola build verde basta perché una dev dependency rotta fallisce subito e rumorosamente,
-cosa che per una dipendenza di produzione non è vera.
+**Covers only `build(deps-dev):`**, i.e. development dependencies. For
+`build(deps):` — production dependencies, GitHub Actions and Go modules of the WASM
+validator — use the twin skill `merge-dependabot-deps-pr`, which routes the checks by
+ecosystem and doesn't auto-merge majors. Don't use this skill in its place: here a green
+build alone is enough because a broken dev dependency fails right away and loudly, which
+is not true for a production dependency.
 
-## Perché una per volta
+## Why one at a time
 
-Quasi tutte le PR di Dependabot per npm toccano `package-lock.json`. Appena ne mergi una,
-il lockfile di tutte le altre diventa obsoleto e il loro verde di CI si riferisce a uno
-stato di `main` che non esiste più. Quindi: **una PR per volta**, rebase prima di ogni
-verifica, e si riparte sempre da un `main` aggiornato. Mai lanciare il ciclo in parallelo
-su più PR.
+Almost every Dependabot npm PR touches `package-lock.json`. As soon as you merge one,
+every other PR's lockfile is stale and its green CI refers to a state of `main` that no
+longer exists. So: **one PR at a time**, rebase before every check, and always restart from
+an up-to-date `main`. Never run the loop in parallel on several PRs.
 
-## Argomento
+## Argument
 
-Il filtro sul prefisso del titolo. Default: `build(deps-dev):`.
+The filter on the title prefix. Default: `build(deps-dev):`.
 
-- `/merge-dependabot-dev-deps-pr` → solo le `build(deps-dev):`
-- `/merge-dependabot-dev-deps-pr build(deps-dev): bump @types` → un sottoinsieme più stretto
+- `/merge-dependabot-dev-deps-pr` → only `build(deps-dev):`
+- `/merge-dependabot-dev-deps-pr build(deps-dev): bump @types` → a narrower subset
 
-Per le `build(deps):` **non** passare il filtro qui: usa `merge-dependabot-deps-pr`, che
-applica le verifiche giuste per quell'ecosistema.
+For `build(deps):` do **not** pass the filter here: use `merge-dependabot-deps-pr`, which
+applies the right checks for that ecosystem.
 
-Selezione delle PR in scope, in ordine di numero crescente:
+Select the PRs in scope, in ascending number order:
 
 ```sh
 gh pr list --state open --limit 100 \
@@ -41,40 +40,39 @@ gh pr list --state open --limit 100 \
   --jq 'sort_by(.number)[]
         | select(.author.login == "app/dependabot")
         | select(.isDraft | not)
-        | select(.title | startswith("<FILTRO>"))'
+        | select(.title | startswith("<FILTER>"))'
 ```
 
-Escludi sempre i draft e le PR non di Dependabot. Mostra all'utente l'elenco selezionato
-prima di partire.
+Always exclude drafts and PRs not opened by Dependabot. Show the selected list to the user
+before starting.
 
-## Vincoli di questo repo (già verificati, non riscoprirli)
+## Constraints of this repo (already verified, don't rediscover them)
 
-- `npm run build` esegue `prebuild` → `build:wasm` (serve **Go** sul PATH) +
-  `build:licenses` (serve rete verso `spdx.org`). Se Go manca o `spdx.org` è
-  irraggiungibile la build fallisce **per motivi d'ambiente**, non per colpa della PR: è
-  esattamente ciò che la build di baseline serve a distinguere.
-- Gli output di build sono gitignored (`public/main.wasm`, `public/wasm_exec.js`,
-  `src/generated/`, `dist/`): non sporcano il working tree.
-- Nessun `.env` necessario: le var in `src/app/contents/constants.ts` hanno default.
-- Merge in **squash**: mantiene lo storico lineare `… (#NNN)` e i Conventional Commits,
-  che sono load-bearing per release-please (vedi AGENTS.md).
-- Il repo ha `delete_branch_on_merge: true`: il branch remoto sparisce da solo al merge.
-  Verificalo comunque, non darlo per scontato.
-- **CodeQL riporta conclusione `NEUTRAL` (bucket `skipping`): non è un fallimento.**
+- `npm run build` runs `prebuild` → `build:wasm` (needs **Go** on the PATH) +
+  `build:licenses` (needs network access to `spdx.org`). If Go is missing or `spdx.org` is
+  unreachable the build fails **for environment reasons**, not because of the PR: that is
+  exactly what the baseline build is there to tell apart.
+- Build outputs are gitignored (`public/main.wasm`, `public/wasm_exec.js`,
+  `src/generated/`, `dist/`): they don't dirty the working tree.
+- No `.env` needed: the vars in `src/app/contents/constants.ts` have defaults.
+- Merge with **squash**: it keeps the linear `… (#NNN)` history and the Conventional Commits,
+  which are load-bearing for release-please (see AGENTS.md).
+- The repo has `delete_branch_on_merge: true`: the remote branch disappears on its own at
+  merge. Check it anyway, don't take it for granted.
+- **CodeQL reports a `NEUTRAL` conclusion (bucket `skipping`): that is not a failure.**
 
-## Pre-flight (una volta sola, prima della prima PR)
+## Pre-flight (once, before the first PR)
 
 ```sh
 go version && node -v && npm -v && gh auth status
 git checkout main && git pull --ff-only origin main
-npm i && rm -rf dist && npm run build     # build di baseline
+npm i && rm -rf dist && npm run build     # baseline build
 ```
 
-Se la build di baseline fallisce, **fermati e segnalalo**: l'ambiente è rotto e ogni
-fallimento successivo sarebbe indistinguibile da un problema della PR. Non toccare nessuna
-PR.
+If the baseline build fails, **stop and report it**: the environment is broken and every
+later failure would be indistinguishable from a problem in the PR. Don't touch any PR.
 
-## Ciclo per ogni PR
+## Loop for each PR
 
 ### 1. Rebase
 
@@ -83,44 +81,44 @@ BEFORE=$(git ls-remote --heads origin <branch> | cut -f1)
 gh pr comment <N> --body "@dependabot rebase"
 ```
 
-Poi attendi con un loop **in background** (`Bash` con `run_in_background: true`, poll 20s,
-timeout 15 min) che esca appena si verifica una di queste condizioni, stampando quale:
+Then wait with a **background** loop (`Bash` with `run_in_background: true`, poll 20s,
+timeout 15 min) that exits as soon as one of these conditions holds, printing which:
 
-- lo SHA del branch remoto è diverso da `$BEFORE` → rebase eseguito;
-- è comparso un nuovo commento di `dependabot` dopo il tuo (es. *"already up-to-date"*,
-  oppure un errore di conflitto) → leggilo e decidi;
-- la PR non è più `OPEN` → Dependabot l'ha chiusa (a volte chiude e ricrea):
-  **notifica e passa alla PR successiva**, non mergiare nulla.
+- the remote branch SHA differs from `$BEFORE` → rebase done;
+- a new comment from `dependabot` appeared after yours (e.g. *"already up-to-date"*,
+  or a conflict error) → read it and decide;
+- the PR is no longer `OPEN` → Dependabot closed it (sometimes it closes and recreates):
+  **report it and move on to the next PR**, don't merge anything.
 
-Niente `sleep` in foreground: è bloccato dall'harness.
+No foreground `sleep`: the harness blocks it.
 
-**Due trappole già incontrate, non ricascarci:**
+**Two traps already hit, don't fall into them again:**
 
-1. `gh pr view --json headRefOid` è **cachato e resta indietro** anche di minuti dopo il
-   force-push di Dependabot. Per rilevare il rebase usa il ref remoto, che è autoritativo
-   e immediato:
+1. `gh pr view --json headRefOid` is **cached and lags**, even by minutes, after
+   Dependabot's force-push. To detect the rebase use the remote ref, which is authoritative
+   and immediate:
    ```sh
    git ls-remote --heads origin <branch> | cut -f1
    ```
-2. `git ls-remote` può fallire in modo transitorio e restituire **output vuoto**: vuoto
-   **non** significa "branch cancellato". Controlla il codice d'uscita, ignora gli errori,
-   e concludi che il branch è sparito solo dopo ≥3 letture vuote consecutive *confermate*
-   da `gh pr view <N> --json state` diverso da `OPEN`. Senza questa guardia il loop esce
-   con un falso "PR chiusa" e ti fa saltare una PR buona.
+2. `git ls-remote` can fail transiently and return **empty output**: empty does
+   **not** mean "branch deleted". Check the exit code, ignore errors,
+   and only conclude the branch is gone after ≥3 consecutive empty reads *confirmed*
+   by `gh pr view <N> --json state` being something other than `OPEN`. Without this guard
+   the loop exits with a false "PR closed" and makes you skip a good PR.
 
-Se dopo 15 minuti non succede niente, o se Dependabot segnala un conflitto non
-risolvibile: **notifica, non mergiare, passa oltre.**
+If nothing happens after 15 minutes, or if Dependabot reports a conflict it cannot
+resolve: **report it, don't merge, move on.**
 
-### 2. Checkout locale
+### 2. Local checkout
 
 ```sh
 git fetch --force origin <branch>
 git checkout -B <branch> FETCH_HEAD
-git rev-parse HEAD        # deve coincidere con l'headRefOid corrente della PR
+git rev-parse HEAD        # must match the PR's current headRefOid
 ```
 
-Il `--force` è obbligatorio: il rebase di Dependabot è un force-push, senza `--force` il
-fetch del ref remoto viene rifiutato o resta indietro.
+`--force` is mandatory: Dependabot's rebase is a force-push, and without `--force` the
+fetch of the remote ref is rejected or lags behind.
 
 ### 3. Build
 
@@ -130,73 +128,73 @@ rm -rf dist
 npm run build
 ```
 
-Poi `git status --porcelain`: se `npm i` ha modificato `package-lock.json` (segnale che il
-lockfile di Dependabot non è quello che npm rigenererebbe) **segnalalo nel report** e
-ripristinalo con `git restore package-lock.json`, così il working tree resta pulito.
+Then `git status --porcelain`: if `npm i` modified `package-lock.json` (a sign that
+Dependabot's lockfile is not the one npm would regenerate) **mention it in the report** and
+restore it with `git restore package-lock.json`, so the working tree stays clean.
 
-### 4a. Build OK → attendi la CI, poi mergia
+### 4a. Build OK → wait for CI, then merge
 
-Attendi in background (poll 30s, timeout 20 min) che i check del **nuovo** SHA siano
-completi:
+Wait in the background (poll 30s, timeout 20 min) until the checks of the **new** SHA are
+complete:
 
 ```sh
 gh pr checks <N> --json name,bucket,state
 ```
 
-Verde = nessun check in bucket `fail` o `cancel` e nessuno `pending` (`skipping` è ok:
-è il bucket di CodeQL). Se un check fallisce → **non mergiare**, notifica, passa oltre.
+Green = no check in the `fail` or `cancel` bucket and nothing `pending` (`skipping` is fine:
+it's CodeQL's bucket). If a check fails → **don't merge**, report it, move on.
 
 ```sh
 gh pr merge <N> --squash --delete-branch
 ```
 
-### 4b. Build KO → stop su quella PR
+### 4b. Build failed → stop on that PR
 
-**Non mergiare.** Notifica l'utente con: numero PR, dipendenza, comando fallito e
-l'estratto rilevante dell'output. Va gestita a mano.
+**Don't merge.** Tell the user: PR number, dependency, failed command and the relevant
+excerpt of the output. It needs to be handled by hand.
 
-Torna su `main` (`git checkout main`) ma **lascia in piedi il branch locale** così
-l'utente può ispezionarlo — dillo esplicitamente nel report — e passa alla PR successiva.
+Go back to `main` (`git checkout main`) but **keep the local branch** so the user can
+inspect it — say so explicitly in the report — and move on to the next PR.
 
-### 5. Pulizia
+### 5. Cleanup
 
 ```sh
 git checkout main && git pull --ff-only origin main
 git branch -D <branch>
-git ls-remote --heads origin <branch>     # deve essere vuoto
-# solo se il branch remoto è ancora lì:
+git ls-remote --heads origin <branch>     # must be empty
+# only if the remote branch is still there:
 git push origin --delete <branch>
 git fetch --prune origin
 ```
 
-Poi riparti dal punto 1 con la PR successiva, da `main` aggiornato: così il rebase della
-PR seguente è reale e non un no-op.
+Then restart from step 1 with the next PR, from an up-to-date `main`: that way the next
+PR's rebase is real and not a no-op.
 
-## Regole di stop (non negoziabili)
+## Stop rules (non-negotiable)
 
-- **Mai** mergiare una PR la cui build locale è fallita o i cui check CI non sono verdi.
-- **Mai** committare o pushare direttamente su `main`.
-- **Mai** usare `--force` verso `origin`.
-- **Mai** riprovare a forzare un merge che GitHub ha rifiutato: notifica e basta.
-- **Mai** risolvere a mano i conflitti di una PR di Dependabot: è compito suo, richiedi un
-  rebase o segnala.
-- Non toccare le PR fuori dal filtro richiesto, né i draft, né le PR umane.
+- **Never** merge a PR whose local build failed or whose CI checks are not green.
+- **Never** commit or push directly to `main`.
+- **Never** use `--force` towards `origin`.
+- **Never** retry forcing a merge that GitHub refused: just report it.
+- **Never** resolve conflicts on a Dependabot PR by hand: that is Dependabot's job, request
+  a rebase or report it.
+- Don't touch PRs outside the requested filter, nor drafts, nor human PRs.
 
-## Report finale
+## Final report
 
-Chiudi sempre con una tabella, una riga per PR:
+Always end with a table, one row per PR:
 
-| PR | Dipendenza | Rebase | Build | CI | Merge | Branch |
+| PR | Dependency | Rebase | Build | CI | Merge | Branch |
 |----|-----------|--------|-------|----|----|--------|
 
-più, in chiaro, l'elenco di **cosa resta da gestire a mano** (PR saltate e perché, branch
-locali lasciati in piedi per ispezione, lockfile che `npm i` ha riscritto).
+plus, in plain words, the list of **what is left to handle by hand** (skipped PRs and why,
+local branches kept for inspection, lockfiles that `npm i` rewrote).
 
-Verifiche di chiusura:
+Closing checks:
 
 ```sh
-git log --oneline -8                              # un commit squash per PR mergiata
-gh pr list --state open --json number,title       # nessuna PR residua nel filtro
+git log --oneline -8                              # one squash commit per merged PR
+gh pr list --state open --json number,title       # no PR left within the filter
 git branch --list 'dependabot/*'
 git ls-remote --heads origin 'dependabot/*'
 ```
