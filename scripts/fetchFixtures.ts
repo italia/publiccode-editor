@@ -1,4 +1,4 @@
-// Vendors the NoNetwork test fixtures of publiccode-parser-go into e2e/fixtures/,
+// Vendors the NoNetwork test fixtures of libpubliccode into e2e/fixtures/,
 // pinned to the parser version compiled into the WASM validator (src/wasm/go.mod).
 //
 //   npm run e2e:fixtures                      # ref read from src/wasm/go.mod
@@ -81,7 +81,7 @@ Do not edit these files by hand: regenerate them with \`npm run e2e:fixtures\`
 function main() {
   const { values } = parseArgs({
     options: {
-      repo: { type: "string", default: "italia/publiccode-parser-go" },
+      repo: { type: "string", default: "publiccodeyml/libpubliccode" },
       ref: { type: "string" },
     },
   });
