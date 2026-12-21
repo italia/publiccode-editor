@@ -18,7 +18,6 @@ jobs:
       - run: npm run build
         env:
           DEFAULT_COUNTRY_SECTION: italy
-          ELASTIC_URL: "https://elasticsearch.developers.italia.it/indicepa_pec/_search"
       - run: |
           git remote set-url origin https://git:${GITHUB_TOKEN}@github.com/italia/publiccode-editor.git
           echo publiccode-editor.developers.italia.it > dist/CNAME
