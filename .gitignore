@@ -37,3 +37,6 @@ dist-italy
 playwright-report/
 test-results/
 blob-report/
+
+# Go toolchain downloaded by the Vercel install command
+.go/

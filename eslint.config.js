@@ -7,7 +7,7 @@ import tseslint from 'typescript-eslint'
 const e2eFiles = ['e2e/**/*.ts', 'playwright.config.ts']
 
 export default tseslint.config(
-  { ignores: ['dist', 'dist-italy', 'playwright-report', 'test-results'] },
+  { ignores: ['.go', 'dist', 'dist-italy', 'playwright-report', 'test-results'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],
