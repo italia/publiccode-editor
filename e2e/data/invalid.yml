@@ -8,7 +8,10 @@ developmentStatus: stable
 softwareType: standalone/web
 description:
   en:
-    shortDescription: Sample application to manage paperwork
+    shortDescription: >-
+      Sample application to manage paperwork, track its status and publish the
+      resulting open data, with a short description that is far too long to pass
+      validation
     longDescription: >-
       Sample Editor is a sample application used by the end-to-end tests of
       publiccode-editor. It lets public administrations manage paperwork, track
