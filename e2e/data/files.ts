@@ -4,7 +4,12 @@ import { readFileSync } from "node:fs";
 // plain files, so the URL and GitLab specs can serve the same bytes through
 // `page.route`.
 
-export type SampleFile = "valid" | "with-warnings" | "malformed" | "utf8";
+export type SampleFile =
+  | "valid"
+  | "with-warnings"
+  | "invalid"
+  | "malformed"
+  | "utf8";
 
 /** What `setInputFiles` takes for an in-memory file. */
 export interface FilePayload {
@@ -35,3 +40,10 @@ export const WITH_WARNINGS_KEYS = [
   "description.en.genericName",
   "legal.authorsFile",
 ];
+
+/**
+ * Keys of the parser errors `invalid.yml` produces after Validate, each shown
+ * on its form field. The missing `url` also produces an error without a key
+ * ("no baseURL set ..."), listed in the notification instead.
+ */
+export const INVALID_FIELD_KEYS = ["url", "landingURL"];
