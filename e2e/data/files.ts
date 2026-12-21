@@ -9,7 +9,8 @@ export type SampleFile =
   | "with-warnings"
   | "invalid"
   | "malformed"
-  | "utf8";
+  | "utf8"
+  | "with-italy";
 
 /** What `setInputFiles` takes for an in-memory file. */
 export interface FilePayload {

@@ -20,6 +20,7 @@ export class EditorPage {
   readonly resetModal: Locator;
   readonly copyButton: Locator;
   readonly downloadButton: Locator;
+  readonly italySection: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -34,6 +35,11 @@ export class EditorPage {
     this.resetModal = page.getByTestId("resetform-modal");
     this.copyButton = page.getByTestId("preview-copy");
     this.downloadButton = page.getByTestId("preview-download");
+    // The Italy country-specific section, found by its legend (the UI
+    // language is pinned to `en`).
+    this.italySection = page
+      .locator("fieldset.editor-section")
+      .filter({ has: page.locator("legend", { hasText: /^Italy$/ }) });
   }
 
   /**
@@ -55,6 +61,11 @@ export class EditorPage {
     await this.page.waitForFunction(
       () => typeof window.IsPublicCodeYmlValid === "function",
     );
+  }
+
+  /** A query param of the current URL, or null if it is not set. */
+  queryParam(name: string): string | null {
+    return new URL(this.page.url()).searchParams.get(name);
   }
 
   field(name: string): Locator {
