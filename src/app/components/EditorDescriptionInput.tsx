@@ -14,6 +14,7 @@ import {
   useFormContext,
 } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { useFieldLabels } from "../lib/useFieldLabels";
 import { RequiredDeep } from "type-fest";
 import { displayName } from "../../i18n";
 import PublicCode, { Description } from "../contents/publiccode";
@@ -40,8 +41,7 @@ export default function EditorInput<
   });
   const { t } = useTranslation();
 
-  const label = t(`publiccodeyml.description.${fieldName}.label`);
-  const description = t(`publiccodeyml.description.${fieldName}.description`);
+  const { label, description } = useFieldLabels(`description.${fieldName}`);
 
   const extraLangInfo = ` (in ${displayName(lang, undefined, "language")})`;
   const buttonRef = useRef<HTMLButtonElement>(null);
