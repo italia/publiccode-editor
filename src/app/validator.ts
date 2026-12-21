@@ -48,6 +48,10 @@ function addDeprecations(result: Result, data: unknown): Result {
 // compiled to WebAssembly, the default) or "ajv" (the JSON Schema validator of
 // the publiccode-schema package, with the enabled experimental sections). Each
 // one is loaded only when selected, so the Ajv build doesn't download main.wasm.
+// The WASM one starts loading with the app, not at the first validation:
+// main.wasm is large, and the e2e tests wait for IsPublicCodeYmlValid on load.
+const wasm = VALIDATOR === "ajv" ? undefined : import("./validator/wasm");
+
 export const validator = async ({
   publiccode,
   data,
@@ -67,7 +71,7 @@ export const validator = async ({
     return addDeprecations(result as Result, input);
   }
 
-  const { validateWasm } = await import("./validator/wasm");
+  const { validateWasm } = await (wasm ?? import("./validator/wasm"));
   const [result, input] = await Promise.all([
     validateWasm({ publiccode, branch, baseURL }),
     data === undefined ? parse(publiccode) : Promise.resolve(data),
