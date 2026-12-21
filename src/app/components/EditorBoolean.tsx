@@ -6,6 +6,7 @@ import {
   useFormContext,
 } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { useFieldLabels } from "../lib/useFieldLabels";
 import { RequiredDeep } from "type-fest";
 import PublicCode from "../contents/publiccode";
 import Input from "./Input";
@@ -29,7 +30,7 @@ export default function EditorBoolean<
   });
 
   const { t } = useTranslation();
-  const label = t(`publiccodeyml.${fieldName}.label`);
+  const { label } = useFieldLabels(fieldName);
   const errorMessage = get(errors, `${fieldName}.message`);
 
   return (

@@ -4,6 +4,7 @@ import {
   useFormContext,
 } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { useFieldLabels } from "../lib/useFieldLabels";
 import PublicCode from "../contents/publiccode";
 import { get } from "lodash";
 import { Button, Icon, Input, UncontrolledTooltip } from "design-react-kit";
@@ -28,8 +29,7 @@ export default function EditorDate<
   });
   const { t } = useTranslation();
 
-  const label = t(`publiccodeyml.${fieldName}.label`);
-  const description = t(`publiccodeyml.${fieldName}.description`);
+  const { label, description } = useFieldLabels(fieldName);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   return (
