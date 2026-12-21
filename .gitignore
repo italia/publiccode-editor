@@ -25,7 +25,7 @@ dist-ssr
 *.sw?
 
 .env
-src/generated
+src/generated/licenses.json
 *.tsbuildinfo
 # Local Netlify folder
 .netlify
