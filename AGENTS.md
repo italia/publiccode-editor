@@ -34,9 +34,9 @@ npx jest -t "test name"                       # run a single test by name
 
 - Building/running requires **Go** (1.26.x) on PATH in addition to Node 24, because the
   `publiccode.yml` schema validator is a Go library compiled to WebAssembly
-  (`src/wasm/main.go`, using `github.com/publiccodeyml/libpubliccode/v5`, the successor of
-  publiccode-parser-go). If Go isn't
-  available, `npm run dev`/`build` will fail at the WASM step. With
+  (`src/wasm/main.go`, using `github.com/publiccodeyml/libpubliccode/v5`, the successor
+  of publiccode-parser-go). If Go isn't available, `npm run dev`/`build` will fail at
+  the WASM step. With
   `VITE_VALIDATOR=ajv` (environment or `.env*`, resolved like Vite does by
   `scripts/buildWasm.ts --if-needed`) the WASM isn't built and Go isn't needed.
 - Tests are colocated `*.spec.ts` files next to the code they cover (mostly the pure
@@ -50,7 +50,7 @@ npx jest -t "test name"                       # run a single test by name
   `npm run build:licenses`. `src/generated/providers-oembed.json` is committed and
   not touched by the build; refresh it by hand with `npm run build:providers-oembed`
   (`scripts/getProvidersOembed.ts`). If either is missing, imports of it will fail.
-- `e2e/fixtures/` holds the NoNetwork test fixtures of `publiccode-parser-go`, vendored
+- `e2e/fixtures/` holds the NoNetwork test fixtures of `libpubliccode`, vendored
   and committed, pinned to the parser version in `src/wasm/go.mod`. Never edit them by
   hand: regenerate with `npm run e2e:fixtures` (`scripts/fetchFixtures.ts`).
   `scripts/fixtures-source.spec.ts` fails while `e2e/fixtures/SOURCE.json` and `go.mod`

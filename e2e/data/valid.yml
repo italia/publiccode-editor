@@ -1,4 +1,4 @@
-publiccodeYmlVersion: "0.7.0"
+publiccodeYmlVersion: "0.8.0"
 name: Sample Editor
 url: https://github.com/example/sample-editor.git
 platforms:
