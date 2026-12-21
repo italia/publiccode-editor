@@ -44,7 +44,7 @@ function addDeprecations(result: Result, data: unknown): Result {
   return { ...result, warnings: [...warnings, ...extra] };
 }
 
-// VITE_VALIDATOR picks the implementation: "wasm" (publiccode-parser-go
+// VITE_VALIDATOR picks the implementation: "wasm" (libpubliccode
 // compiled to WebAssembly, the default) or "ajv" (the JSON Schema validator of
 // the publiccode-schema package, with the enabled experimental sections). Each
 // one is loaded only when selected, so the Ajv build doesn't download main.wasm.

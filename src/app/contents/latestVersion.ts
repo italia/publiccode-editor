@@ -1,7 +1,8 @@
 // The publiccode.yml version the editor creates files with and upgrades to.
-// It depends on the validator: publiccode-parser-go (the default WASM
-// validator) stops at 0.7.0 (PARSER_LATEST), while the Ajv validator of
-// publiccode-schema already accepts 0.8.0 (LATEST_SUPPORTED).
+// It depends on the validator: the default WASM validator (libpubliccode)
+// accepts up to PARSER_LATEST, the Ajv validator of publiccode-schema up to
+// LATEST_SUPPORTED. Both are 0.8.0 now, but the library can support a version
+// of the standard before the parser does.
 //
 // Set once at startup by lib/initSections.ts (imported first by main.tsx),
 // from VITE_VALIDATOR; it stays PARSER_LATEST in the tests, which can't load

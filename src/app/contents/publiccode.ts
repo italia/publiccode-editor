@@ -6,10 +6,11 @@ import maintenanceTypes from "./maintenanceTypes";
 import scopes from "./scopes";
 import softwareTypes from "./softwareTypes";
 
-// The version of the default build (WASM validator, publiccode-parser-go):
-// 0.7.0. The release workflow reads the same from package.json's
+// The version of the default build (WASM validator, libpubliccode): 0.8.0.
+// The release workflow reads the same from package.json's
 // publiccodeYml.latestVersion (publiccode.spec.ts keeps them equal). At runtime
-// the editor uses latestVersion(): 0.8.0 with VITE_VALIDATOR=ajv.
+// the editor uses latestVersion(), which with VITE_VALIDATOR=ajv is the
+// library's LATEST_SUPPORTED.
 export const LATEST_VERSION = PARSER_LATEST;
 export const IT_COUNTRY_EXTENSION_VERSION = "1.0";
 
@@ -19,7 +20,7 @@ export const UPPERCASE_COUNTRY_MIN_VERSION = "0.5.0";
 
 // Known aliases for the `supports` field (publiccode.yml v0.7).
 // The stored value is `alias:<name>`; `text` is the human-readable label.
-// See https://github.com/italia/publiccode-parser-go (supports_id validator).
+// See https://github.com/publiccodeyml/libpubliccode (supports_id validator).
 export const supportsAliases = [
   { value: "alias:gdpr", text: "GDPR" },
   { value: "alias:eidas", text: "eIDAS" },

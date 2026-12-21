@@ -110,7 +110,7 @@
   "countrySpecificSection": {
     "italy": "Italien",
     "italyDeprecated": "Der länderspezifische Abschnitt ist seit publiccode.yml v0.7 veraltet und wird in v1 entfernt. Deklarieren Sie die Konformität nach Möglichkeit im Abschnitt „Unterstützte Standards“ oben (z. B. SPID, CIE, pagoPA, GDPR).",
-    "experimental": "Dieser Abschnitt ist nicht Teil des publiccode.yml-Standards: publiccode-parser-go und Softwarekataloge lehnen Dateien ab, die ihn enthalten."
+    "experimental": "Dieser Abschnitt ist nicht Teil des publiccode.yml-Standards: libpubliccode und Softwarekataloge lehnen Dateien ab, die ihn enthalten."
   },
   "publiccodeyml": {
     "description": {

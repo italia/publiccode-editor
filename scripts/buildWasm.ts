@@ -1,4 +1,4 @@
-// Compiles the publiccode-parser-go validator (src/wasm/main.go) to
+// Compiles the libpubliccode validator (src/wasm/main.go) to
 // public/main.wasm, with the matching wasm_exec.js from the Go installation.
 //
 // Usage:

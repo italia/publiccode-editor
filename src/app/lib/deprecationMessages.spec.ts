@@ -44,7 +44,7 @@ describe("deprecation messages", () => {
     await i18n.changeLanguage("xx");
     const f = find({ usedBy: ["Comune di Roma"] }, "usedBy");
     expect(deprecationMessage(f)).toBe(
-      "This key is DEPRECATED and will be removed in the future (deprecated since publiccode.yml 0.8.0)",
+      "This key is DEPRECATED and will be removed in the future. It's safe to drop it (deprecated since publiccode.yml 0.8.0)",
     );
     await i18n.changeLanguage("it");
   });

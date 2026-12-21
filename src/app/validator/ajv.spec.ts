@@ -1,9 +1,9 @@
 // The Ajv validator of the publiccode-schema package, as VITE_VALIDATOR=ajv uses it.
 import { validate } from "publiccode-schema/validator";
 
-// A minimal valid v0.7 publiccode.yml, as the editor's form produces it.
+// A minimal valid v0.8 publiccode.yml, as the editor's form produces it.
 const minimal = () => ({
-  publiccodeYmlVersion: "0.7.0",
+  publiccodeYmlVersion: "0.8.0",
   name: "Medusa",
   url: "https://github.com/italia/developers.italia.it.git",
   platforms: ["web"],
@@ -152,7 +152,7 @@ describe("Ajv validator", () => {
 
   it("checks logo, screenshot and video locations", () => {
     const data = minimal();
-    Object.assign(data, { logo: "img/logo.jpg" });
+    Object.assign(data, { logo: "img/logo.gif" });
     Object.assign(data.description.en, {
       screenshots: ["/abs/shot.png", "shot.gif", "https://example.org/shot.gif"],
       videos: ["https://example.org/video"],

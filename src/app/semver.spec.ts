@@ -16,6 +16,7 @@ describe("semver test", () => {
       toSemVerObject("0.4.1"),
       toSemVerObject("0.5"),
       toSemVerObject("0.7"),
+      toSemVerObject("0.8"),
     ];
     //act
     const [
@@ -27,6 +28,7 @@ describe("semver test", () => {
       actual041,
       actual05,
       actual07,
+      actual08,
     ] = versionsUnderTests.map((v) => isMinorThanLatest(v));
 
     //assert
@@ -38,7 +40,8 @@ describe("semver test", () => {
     expect(actual041).toBeTruthy();
     expect(actual041).toBeTruthy();
     expect(actual05).toBeTruthy();
-    expect(actual07).toBeFalsy();
+    expect(actual07).toBeTruthy();
+    expect(actual08).toBeFalsy();
   });
 
   it("isVersionAtLeast compares versions component-wise", () => {

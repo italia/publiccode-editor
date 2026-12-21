@@ -1,6 +1,6 @@
 // Experimental country sections: sections of a country package of
 // publiccode-json-schema that the standard doesn't define (e.g. `nld:`).
-// publiccode-parser-go rejects them as unknown keys, so they can only be
+// libpubliccode (the WASM validator) rejects them as unknown keys, so they can only be
 // enabled with the Ajv validator (VITE_EXPERIMENTAL_SECTIONS, read in
 // main.tsx); the IT section is standard and has its own UI.
 import {

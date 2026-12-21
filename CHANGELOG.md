@@ -10,7 +10,7 @@ generates for the next release, then remove this heading. -->
 ### Added
 
 * experimental JSON Schema validator (Ajv), selected with `VITE_VALIDATOR=ajv`; the
-  default is still the WASM build of publiccode-parser-go
+  default is still the WASM build of the parser
   ([#676](https://github.com/italia/publiccode-editor/pull/676))
   * same result shape and error keys as the parser
     (`description[en-US].shortDescription`, `maintenance.contacts[0].name`)
@@ -36,10 +36,9 @@ generates for the next release, then remove this heading. -->
   what's left to fix by hand ([#676](https://github.com/italia/publiccode-editor/pull/676))
 * deprecation messages in the user's language (en, it, de, fr, nl), the parser's
   warnings included ([#676](https://github.com/italia/publiccode-editor/pull/676))
-* publiccode.yml 0.8 with the Ajv validator: with `VITE_VALIDATOR=ajv` new files are
-  0.8.0 and "update to the latest version" goes to 0.8.0 (WebP and AVIF images
-  accepted); with the default WASM validator it stays 0.7.0, the latest
-  publiccode-parser-go accepts (`src/app/contents/latestVersion.ts`)
+* publiccode.yml 0.8: new files are 0.8.0 and "update to the latest version" goes to
+  0.8.0, with either validator (`src/app/contents/latestVersion.ts`); JPEG, WebP and
+  AVIF images are accepted for the logo and the screenshots
 * experimental country sections: `VITE_EXPERIMENTAL_SECTIONS` (with
   `VITE_VALIDATOR=ajv` only) enables the section of a publiccode-json-schema country
   package (ISO 3166-1 alpha-3 ids, e.g. `nld:`), whose fields are built from its form
@@ -49,12 +48,16 @@ generates for the next release, then remove this heading. -->
 ### Changed
 
 * publiccode-json-schema is used as the npm package
-  [`publiccode-schema`](https://www.npmjs.com/package/publiccode-schema) 0.2 instead of
+  [`publiccode-schema`](https://www.npmjs.com/package/publiccode-schema) 0.3 instead of
   the copies in `src/vendor/publiccode-schema` and `src/app/validator/ajv`: the Ajv
   validator, the form schemas, deprecations, upgrades, country packages and translations
   all come from it, and `npm run sync:jsonschema` is gone. `LATEST_VERSION` is the
-  library's `PARSER_LATEST` (0.7.0): the library already knows publiccode.yml 0.8, which
-  the parser (the default validator) doesn't accept yet
+  library's `PARSER_LATEST` (0.8.0)
+* the WASM validator is built from
+  [libpubliccode](https://github.com/publiccodeyml/libpubliccode) v5.5.1, the successor
+  of publiccode-parser-go used by publiccode-crawler, which accepts publiccode.yml 0.8
+  and warns that every other version (0.7 included) is not the latest. Building it
+  needs Go 1.26; `npm run parity` reads `../libpubliccode/testdata/v0`
 * the `IT.piattaforme` keys are marked deprecated in publiccode.yml 0.7, as in the
   standard ([#676](https://github.com/italia/publiccode-editor/pull/676))
 * `npm run dev` and `npm run build` build the WASM only when the validator is the

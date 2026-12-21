@@ -24,7 +24,7 @@ npm run format          # prettier --write 'src/**/*.{ts,tsx,scss,css,json}'
 npm run test            # jest --passWithNoTests
 npm run preview         # vite preview of the production build
 npm run parity          # compare the WASM and Ajv validators on the parser's testdata
-                        # (needs ../publiccode-parser-go)
+                        # (needs ../libpubliccode)
 
 npx jest src/app/publiccode-adapter.spec.ts   # run a single test file
 npx jest -t "test name"                       # run a single test by name
@@ -32,9 +32,10 @@ npx jest -t "test name"                       # run a single test by name
 
 ## Constraints
 
-- Building/running requires **Go** (1.25.x) on PATH in addition to Node 24, because the
+- Building/running requires **Go** (1.26.x) on PATH in addition to Node 24, because the
   `publiccode.yml` schema validator is a Go library compiled to WebAssembly
-  (`src/wasm/main.go`, using `github.com/italia/publiccode-parser-go/v5`). If Go isn't
+  (`src/wasm/main.go`, using `github.com/publiccodeyml/libpubliccode/v5`, the successor of
+  publiccode-parser-go). If Go isn't
   available, `npm run dev`/`build` will fail at the WASM step. With
   `VITE_VALIDATOR=ajv` (environment or `.env*`, resolved like Vite does by
   `scripts/buildWasm.ts --if-needed`) the WASM isn't built and Go isn't needed.
@@ -156,7 +157,7 @@ Country packages come from publiccode-json-schema, identified by
 ISO 3166-1 alpha-3 ids (`ita`). The standard `IT:` section (package `ita`) has
 its hand-written UI in `Editor.tsx`. Experimental sections (a package's own,
 keyed by its id, e.g. `nld:`) are enabled with `VITE_EXPERIMENTAL_SECTIONS=nld`
-and only with `VITE_VALIDATOR=ajv`, since publiccode-parser-go rejects them:
+and only with `VITE_VALIDATOR=ajv`, since libpubliccode rejects them:
 `src/app/lib/initSections.ts` (imported first by `main.tsx`) registers them in
 `src/app/lib/sections.ts`, which the Ajv validator (schema + boolean keys), the
 linter (keeps the section), the settings panel and the country store read.
@@ -168,7 +169,7 @@ aren't supported yet). Labels come from the package's own translations
 ### WASM validator boundary
 
 `src/wasm/main.go` is a separate Go module (build-tagged `js && wasm`) that wraps
-`publiccode-parser-go` and exposes one JS-callable function,
+`libpubliccode` and exposes one JS-callable function,
 `IsPublicCodeYmlValid(yaml, branch, baseUrl)`, returning a Promise that resolves to
 JSON containing the parsed publiccode object, parser errors/warnings, and detected
 schema version. Treat `src/wasm/main.go` and `src/app/validator.ts` as the two halves
@@ -178,7 +179,7 @@ mirrored in `validator.ts`'s JS-side typing/parsing.
 ## CI
 
 `.github/workflows/test.yml` runs `npm ci` → `npm run build` → `npm run lint` →
-`npm run test` → `npm run e2e`, on Node 24 + Go 1.25.0.
+`npm run test` → `npm run e2e`, on Node 24 + Go 1.26.0.
 `.github/workflows/publiccode-validation.yml` validates this repo's own `publiccode.yml`.
 Both run on pull requests, on pushes to `main`, and by hand (`workflow_dispatch`); a push
 to a PR branch triggers them only once, via `pull_request`.
@@ -203,8 +204,8 @@ Two couplings are easy to break by accident:
 - The supported publiccode.yml standard version is written down twice: in the
   `publiccodeYml.latestVersion` field of `package.json`, which `release.yml` reads
   to build the optional `publiccode-x.y.z` tag, and in `LATEST_VERSION` in
-  `src/app/contents/publiccode.ts` (the library's `PARSER_LATEST`, 0.7.0): both are the
-  version of the default build, whose WASM validator is publiccode-parser-go.
+  `src/app/contents/publiccode.ts` (the library's `PARSER_LATEST`, 0.8.0): both are the
+  version of the default build, whose WASM validator is libpubliccode.
   `src/app/contents/publiccode.spec.ts` fails the build if they diverge, and the release
   job rejects a `latestVersion` that is not a plain `x.y.z`. At runtime the editor reads
   `latestVersion()` (`src/app/contents/latestVersion.ts`, set by `lib/initSections.ts`):

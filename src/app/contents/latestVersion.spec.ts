@@ -7,9 +7,10 @@ import { getPubliccodeYmlVersionList } from "./publiccode-yml-version";
 describe("latest publiccode.yml version", () => {
   afterEach(() => setLatestVersionFor("wasm"));
 
-  it("is the parser's (0.7.0) with the default WASM validator", () => {
+  it("is the parser's (0.8.0) with the default WASM validator", () => {
     expect(latestVersion()).toBe(PARSER_LATEST);
-    expect(PARSER_LATEST).toBe("0.7.0");
+    expect(PARSER_LATEST).toBe("0.8.0");
+    expect(formSchemaFor().version).toBe("0.8.0");
   });
 
   it("is 0.8.0 with the Ajv validator", () => {
@@ -21,7 +22,8 @@ describe("latest publiccode.yml version", () => {
     expect(formSchemaFor().version).toBe("0.8.0");
   });
 
-  it("0.7.0 isn't older than the latest with the parser", () => {
-    expect(isMinorThanLatest(toSemVerObject("0.7.0"))).toBe(false);
+  it("0.7.0 is older than the latest with the parser too", () => {
+    expect(isMinorThanLatest(toSemVerObject("0.7.0"))).toBe(true);
+    expect(isMinorThanLatest(toSemVerObject("0.8"))).toBe(false);
   });
 });
