@@ -48,6 +48,7 @@ export default function SettingsPanel({
               {supportedLanguages.map((l) => (
                 <LinkListItem
                   key={l}
+                  lang={l}
                   large={false}
                   inDropdown
                   onClick={() => {

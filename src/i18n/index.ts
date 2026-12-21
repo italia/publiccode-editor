@@ -1,6 +1,7 @@
 import { countries } from "countries-list";
 import i18n from "i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
+import { upperFirst } from "lodash";
 import locales from "locale-codes";
 import { initReactI18next } from "react-i18next";
 
@@ -85,5 +86,9 @@ export const getSupportedLanguages = (): Array<string> => {
     : [];
 };
 
+/**
+ * Name of a language in the language itself (eg. "Italiano", "Deutsch"), so that
+ * users can recognize theirs whatever the current locale is.
+ */
 export const formatLanguageLabel = (language: string) =>
-  displayName(language, undefined, "language")?.toUpperCase();
+  upperFirst(displayName(language, language, "language") ?? language);
