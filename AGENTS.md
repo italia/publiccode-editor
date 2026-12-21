@@ -39,9 +39,11 @@ npx jest -t "test name"                       # run a single test by name
   e.g. `npx jest src/app/publiccode-adapter.spec.ts` or `npx jest -t "test name"`.
 - Jest is configured inline in `package.json` (uses `@swc/jest` for ts/tsx transform;
   CSS/image imports and `worker-loader!` imports are mocked via `src/__mocks__/`).
-- `src/generated/` (licenses.json, providers-oembed.json) is gitignored and produced by
-  `scripts/genLicenseList.ts` / `scripts/getProvidersOembed.ts` — if these are missing,
-  imports of them will fail; run the corresponding `build:*` script.
+- `src/generated/licenses.json` is gitignored: `prebuild` regenerates it from `spdx.org`
+  on every build (`scripts/genLicenseList.ts`); before the first `npm run dev`, run
+  `npm run build:licenses`. `src/generated/providers-oembed.json` is committed and
+  not touched by the build; refresh it by hand with `npm run build:providers-oembed`
+  (`scripts/getProvidersOembed.ts`). If either is missing, imports of it will fail.
 - Config comes from Vite env vars (`.env`, see `.env-example`), all read once and
   re-exported from `src/app/contents/constants.ts` — don't sprinkle `import.meta.env`
   through the app, add to that module. Notable ones: `VITE_DEFAULT_COUNTRY_SECTIONS`
