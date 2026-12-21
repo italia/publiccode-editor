@@ -43,7 +43,13 @@ export const WITH_WARNINGS_KEYS = [
 
 /**
  * Keys of the parser errors `invalid.yml` produces after Validate, each shown
- * on its form field. The missing `url` also produces an error without a key
- * ("no baseURL set ..."), listed in the notification instead.
+ * on its form field: the missing `url`, the invalid `landingURL` and the
+ * `shortDescription` longer than 150 characters. The missing `url` also
+ * produces an error without a key ("no baseURL set ..."), listed in the
+ * notification instead.
  */
-export const INVALID_FIELD_KEYS = ["url", "landingURL"];
+export const INVALID_FIELD_KEYS = [
+  "url",
+  "landingURL",
+  "description.en.shortDescription",
+];

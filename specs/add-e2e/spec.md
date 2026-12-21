@@ -112,6 +112,7 @@ Convention: a `data-testid` attribute in kebab-case, which is what Playwright's 
 | `PubliccodeYmlLanguages` | `languages-select` |
 | Repeatable `Editor*` (Features, Screenshots, Videos, Awards, Contacts, Contractors, FundedBy, UsedBy, DependsOn, Supports) | `{section}-add`, `{section}-remove-{index}`, `{section}-item-{index}` |
 | `EditorInput`, `EditorRadio`, `EditorBoolean`, `EditorMultiselect`, `EditorSelect`, `EditorDate` | `field-error-{fieldName}` on the error message container |
+| `EditorDescriptionInput` | `field-error-description.{lang}.{fieldName}` on the error message container |
 
 Notifications from `design-react-kit` are located with `getByRole('alert')` and their title, with the language pinned to `en`.
 

@@ -58,7 +58,7 @@ export default function EditorInput<
   }, []);
 
   return (
-    <div>
+    <div data-testid={`field-error-${name}`}>
       <div>
         <div className="position-relative mb-2">
           <label className="description-label active" htmlFor={name}>
