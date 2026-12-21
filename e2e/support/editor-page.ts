@@ -93,6 +93,77 @@ export class EditorPage {
     }
   }
 
+  /** The notification Validate (or Generate) shows when the validator reports errors. */
+  get validationErrors(): Locator {
+    return this.notification("Validation errors");
+  }
+
+  /** The notification Validate (or Generate) shows when the YAML is valid. */
+  get validationSuccess(): Locator {
+    return this.notification("Validation completed with success");
+  }
+
+  /**
+   * The messages of the errors without a key, which the "Validation errors"
+   * notification lists. Errors with a key are shown on their field instead
+   * (see `fieldErrorKeys`); an error whose key has no field is shown nowhere.
+   */
+  async genericErrors(): Promise<string[]> {
+    await expect(this.validationErrors).toBeVisible();
+    return this.validationErrors.getByRole("listitem").allTextContents();
+  }
+
+  /**
+   * The keys of the fields that currently show a validation error, with the
+   * same rule as `expectFieldError`: a `field-error-*` wrapper that contains
+   * the field's input counts only when the input is `is-invalid`.
+   */
+  async fieldErrorKeys(): Promise<string[]> {
+    return this.page
+      .locator('[data-testid^="field-error-"]')
+      .evaluateAll((wrappers) =>
+        wrappers.flatMap((wrapper) => {
+          const name = (wrapper.getAttribute("data-testid") ?? "").replace(
+            /^field-error-/,
+            "",
+          );
+          const input = Array.from(wrapper.querySelectorAll("[id]")).find(
+            (el) => el.id === name,
+          );
+          return !input || input.classList.contains("is-invalid") ? [name] : [];
+        }),
+      );
+  }
+
+  /**
+   * Asserts that the last Validate reported errors: the "Validation errors"
+   * notification is shown, each of `fields` shows its error (others may too),
+   * and, when `generic` is given, the notification lists exactly that many
+   * errors without a key. Keys only: line and column are never compared
+   * (spec §2.4).
+   */
+  async expectValidationErrors({
+    fields = [],
+    generic,
+  }: { fields?: string[]; generic?: number } = {}): Promise<void> {
+    await expect(this.validationErrors).toBeVisible();
+    await expect(this.validationSuccess).toHaveCount(0);
+    for (const name of fields) await this.expectFieldError(name);
+    expect(await this.fieldErrorKeys()).toEqual(expect.arrayContaining(fields));
+    if (generic !== undefined) {
+      await expect(this.validationErrors.getByRole("listitem")).toHaveCount(
+        generic,
+      );
+    }
+  }
+
+  /** Asserts that the last Validate succeeded and no field shows an error. */
+  async expectValidationSuccess(): Promise<void> {
+    await expect(this.validationSuccess).toBeVisible();
+    await expect(this.validationErrors).toHaveCount(0);
+    expect(await this.fieldErrorKeys()).toEqual([]);
+  }
+
   /**
    * Imports a file through the upload panel: opens it, picks the file in the
    * hidden input and presses Import. If the form already has data,
