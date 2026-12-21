@@ -44,6 +44,11 @@ npx jest -t "test name"                       # run a single test by name
   `npm run build:licenses`. `src/generated/providers-oembed.json` is committed and
   not touched by the build; refresh it by hand with `npm run build:providers-oembed`
   (`scripts/getProvidersOembed.ts`). If either is missing, imports of it will fail.
+- `e2e/fixtures/` holds the NoNetwork test fixtures of `publiccode-parser-go`, vendored
+  and committed, pinned to the parser version in `src/wasm/go.mod`. Never edit them by
+  hand: regenerate with `npm run e2e:fixtures` (`scripts/fetchFixtures.ts`).
+  `scripts/fixtures-source.spec.ts` fails while `e2e/fixtures/SOURCE.json` and `go.mod`
+  disagree, so a parser bump must refresh them (procedure in `CONTRIBUTING.md`).
 - Config comes from Vite env vars (`.env`, see `.env-example`), all read once and
   re-exported from `src/app/contents/constants.ts` — don't sprinkle `import.meta.env`
   through the app, add to that module. Notable ones: `VITE_DEFAULT_COUNTRY_SECTIONS`

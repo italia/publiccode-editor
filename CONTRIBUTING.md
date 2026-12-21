@@ -43,6 +43,22 @@ If you are adding code, make sure you've added and updated the relevant
 documentation and tests before you submit your pull request. Make sure to write
 tests that show the behaviour of the newly added or changed code.
 
+#### Bumping publiccode-parser-go
+
+The validator embeds `github.com/italia/publiccode-parser-go` (see
+`src/wasm/go.mod`), and the e2e suite vendors that parser's NoNetwork test
+fixtures in `e2e/fixtures/`, pinned to the same version. A Jest test
+(`scripts/fixtures-source.spec.ts`) fails while the two differ, so a parser bump,
+Dependabot's included, fails until the fixtures are refreshed:
+
+1. `npm run e2e:fixtures -- --ref vX.Y.Z` (without `--ref` it uses the version in
+   `src/wasm/go.mod`);
+2. review `e2e/expectations.json` against the new `_NoNetwork` tables of the
+   parser's tests;
+3. commit the result together with the parser bump.
+
+Never edit the files in `e2e/fixtures/` by hand.
+
 ### 2. Pull Request
 
 When submitting the pull request, please accompany it with a description of the

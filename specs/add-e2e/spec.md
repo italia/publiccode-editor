@@ -13,7 +13,7 @@
 
 The suite is split into two tiers, and both run on every PR:
 - **Tier 1, use cases.** Hand-written tests. On its own it meets every acceptance criterion of #655.
-- **Tier 2, conformance.** One test per NoNetwork fixture: 12 files, plus 2 optional ones. Small enough to need no sharding and no nightly schedule.
+- **Tier 2, conformance.** One test per NoNetwork fixture: 12 files. Small enough to need no sharding and no nightly schedule.
 
 **No test touches the real network.** All external requests are mocked, and a network guard makes any unmocked request fail the test.
 
@@ -48,7 +48,6 @@ e2e/
       valid/no-network/...
       invalid/no-network/...
       valid_with_warnings/no-network/...
-      invalid/{description_en_screenshots_missing_file,logo_missing_url}.yml   # optional (§5.1)
   expectations.json            # hand-written expected results (§5.3)
   specs/
     usecases/*.spec.ts         # tier 1
@@ -130,10 +129,9 @@ These are attribute-only changes with no behaviour change. They ship in their ow
   | `valid/no-network/` | `valid.yml`, `valid_with_supports.yml` | `TestValidTestcasesV0_NoNetwork` |
   | `invalid/no-network/` | `landingURL_invalid`, `localisation_localisationReady_yaml11_{yes,no,on,off}`, `logo_invalid_png`, `logo_missing_file`, `monochromeLogo_invalid_png`, `supports_unknown_alias` | `TestInvalidTestcasesV0_NoNetwork` |
   | `valid_with_warnings/no-network/` | `authorsFile.yml` | `TestValidWithWarningTestcasesV0_NoNetwork` |
-  | `invalid/` (optional) | `description_en_screenshots_missing_file.yml`, `logo_missing_url.yml` | `TestRelativePathsOrURLsNoNetworkRemoteChecks` |
 
   The `assets/` folders are vendored too, so the tree stays identical to the source.
-- **Optional pair.** `TestRelativePathsOrURLsNoNetworkRemoteChecks` is the only parser test that reproduces the WASM's exact condition: remote file, network disabled, relative paths not checked. Including it is recommended.
+- **Not vendored (decided in #702):** the `TestRelativePathsOrURLsNoNetworkRemoteChecks` pair (`invalid/description_en_screenshots_missing_file.yml`, `invalid/logo_missing_url.yml`).
 - **Excluded:** `TestRelativePathsOrURLsNoNetwork`, because it checks paths on the local filesystem, which the browser does not have.
 
 ### 5.2 `scripts/fetchFixtures.ts`
@@ -182,8 +180,6 @@ These are attribute-only changes with no behaviour change. They ship in their ow
   | `invalid/no-network/logo_missing_file.yml` | error `logo` | valid | structural |
   | `invalid/no-network/logo_invalid_png.yml` | error `logo` | valid | structural |
   | `invalid/no-network/monochromeLogo_invalid_png.yml` | warning + error `monochromeLogo` | warning `monochromeLogo` only | structural |
-  | `invalid/description_en_screenshots_missing_file.yml` (opt.) | valid (remote, no network) | valid | — |
-  | `invalid/logo_missing_url.yml` (opt.) | valid (remote, no network) | valid | — |
 
   **Note on `yaml11_*`:** js-yaml 4 parses `yes`, `no`, `on` and `off` as strings. The boolean field therefore shows "unset", and the value is re-serialized as a string that the parser rejects.
 
@@ -346,8 +342,8 @@ These are opened as separate bug issues, not as sub-tasks of #655.
 
 **Blockers**
 - No technical blocker.
-- **Decision:** include the optional `TestRelativePathsOrURLsNoNetworkRemoteChecks` pair? Recommended: yes.
-- **To check:** redistributing EUPL-1.2 test data inside an AGPL-3.0 repository, with attribution. Maintainers should confirm.
+- **Decided:** the `TestRelativePathsOrURLsNoNetworkRemoteChecks` pair is not vendored.
+- **Confirmed by maintainers:** redistributing EUPL-1.2 test data inside an AGPL-3.0 repository, with attribution.
 - **Side effect:** parser bump PRs fail the guard until the fixtures are refreshed.
 
 ### T10. e2e: conformance over the NoNetwork fixtures
@@ -382,8 +378,8 @@ T9 ─────────────────────────�
 |---|---|---|
 | Is `?countrySpecific=none` with an `italy` default a bug (B5)? | product / maintainers | T8 |
 | Is clipboard reading reliable in headless Chromium in CI? | implementer (spike) | T7 |
-| Include the `TestRelativePathsOrURLsNoNetworkRemoteChecks` pair? | maintainers | T9, T10 |
-| Licence compatibility of the vendored EUPL-1.2 test data | maintainers | T9 |
+| ~~Include the `TestRelativePathsOrURLsNoNetworkRemoteChecks` pair?~~ No (#702) | maintainers | T9, T10 |
+| ~~Licence compatibility of the vendored EUPL-1.2 test data~~ Confirmed (#702) | maintainers | T9 |
 
 ## 12. Acceptance criteria coverage (#655)
 
