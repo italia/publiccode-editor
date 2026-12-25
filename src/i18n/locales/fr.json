@@ -11,76 +11,76 @@
       }
     },
     "upload": {
-      "title": "Upload an existing publiccode.yml",
-      "file": "File",
+      "title": "Importer un fichier publiccode.yml existant",
+      "file": "Fichier",
       "url": "URL",
-      "remote": "Remote",
-      "upload": "Upload"
+      "remote": "À distance",
+      "upload": "Importer"
     },
     "back": "Retour",
     "additional_owner": "AgID",
-    "cancel": "Cancel",
-    "title": "publiccode.yml Editor",
-    "needhelp": "Need Help?",
-    "source_code": "Source code",
-    "lastgeneration": "Last generation",
+    "cancel": "Annuler",
+    "title": "Éditeur publiccode.yml",
+    "needhelp": "Besoin d’aide ?",
+    "source_code": "Code source",
+    "lastgeneration": "Dernière génération",
     "addlanguage": "\"Description et fonctionnalités\" ajouter dans une autre langue...",
-    "nocodegenerated": "No code generated",
-    "copy": "Copy to clipboard",
-    "copytext": "Copied to clipboard",
-    "download": "Download",
-    "import": "Import",
+    "nocodegenerated": "Aucun code généré",
+    "copy": "Copier dans le presse-papiers",
+    "copytext": "Copié dans le presse-papiers",
+    "download": "Télécharger",
+    "import": "Importer",
     "importsuccess": "Fichier importé avec succès",
-    "genericerror": "There are some errors",
-    "success": "Success!",
-    "browsefile": "Browse file from disk",
-    "browse": "Browse",
-    "pastefile": "Paste remote publiccode.yaml url",
-    "importSource": "Select import source",
+    "genericerror": "Des erreurs sont survenues",
+    "success": "Opération réussie !",
+    "browsefile": "Sélectionner un fichier sur cet appareil",
+    "browse": "Parcourir",
+    "pastefile": "Coller l’URL du fichier publiccode.yaml distant",
+    "importSource": "Sélectionner la source d’importation",
     "selectSource": "Sélectionner la source",
     "source": "Source",
     "gitlab": "GitLab",
     "other": "Autre",
-    "load": "Load",
-    "notvalidurl": "Not a valid url",
-    "filenotsupported": "File type not supported",
-    "warnings": "Warnings",
+    "load": "Charger",
+    "notvalidurl": "L’URL est invalide",
+    "filenotsupported": "Type de fichier non pris en charge",
+    "warnings": "Avertissements",
     "errors": {
-      "yamlloading": "Error loading yaml"
+      "yamlloading": "Erreur lors du chargement du fichier YAML"
     },
     "form": {
       "add": "Ajouter",
       "moreInfo": "Plus d'informations",
-      "deprecatedField": "deprecated",
+      "deprecatedField": "obsolète",
       "noContractors": "Aucun référent présent",
       "noContacts": "Aucun contact présent",
       "noDependencies": "Aucune dépendance présente",
       "reset": {
-        "button": "Reset",
-        "notification_title": "All data cleared",
-        "notification_text": "All entered data has been cleared"
+        "button": "Réinitialiser",
+        "notification_title": "Toutes les données ont été effacées",
+        "notification_text": "Toutes les données saisies ont été effacées"
       },
-      "upload": "Upload",
+      "upload": "Importer",
       "validate": {
         "success": {
-          "title": "Validation completed with success",
-          "text": "The publiccode.yml generated is valid",
+          "title": "Validation réussie",
+          "text": "Le fichier publiccode.yml généré est valide",
           "warning": "Veuillez noter que le validateur ne vérifie pas si les URL sont accessibles. Nous nous efforçons actuellement de faire en sorte que ce comportement soit cohérent avec celui du catalogue."
         },
         "error": {
-          "title": "Validation errors",
-          "text": "Check form fields"
+          "title": "Erreurs de validation",
+          "text": "Vérifiez les champs du formulaire"
         },
         "info": {
           "title": "Corrections automatiques appliquées aux champs suivants"
         },
-        "button": "Validate"
+        "button": "Valider"
       },
-      "generate": "Generate",
+      "generate": "Générer",
       "addnew": "Ajouter",
       "removeDependency": "Supprimer la dépendance {{number}} de {{type}}",
-      "overwrite": "Overwrite form",
-      "overwritetext": "This operation will erase all data",
+      "overwrite": "Écraser le formulaire",
+      "overwritetext": "Cette opération effacera toutes les données",
       "unset": "(non défini)",
       "true": "Oui",
       "false": "Non",
@@ -103,7 +103,7 @@
       "supports": "Standards pris en charge"
     },
     "validation": {
-      "inprogress": "Validation in progress"
+      "inprogress": "Validation en cours"
     },
     "noSupports": "Aucun standard pris en charge",
     "actionsToolbar": "Actions sur le fichier YAML"
@@ -143,7 +143,7 @@
         "label": "Fonctionnalités",
         "description": "Cette clé contient une liste des fonctionnalités du logiciel, décrivant ce que le logiciel permet de faire. Le public visé par ce texte doit être celui des utilisateurs publics qui vont utiliser le logiciel. Les caractéristiques ne doivent donc pas s'adresser aux développeurs : au lieu d'énumérer des caractéristiques techniques se référant à des détails de mise en œuvre, préférez l'énumération des fonctionnalités du logiciel visibles par l'utilisateur. Bien que la clé soit obligatoire, il n'y a pas de nombre minimum ou maximum obligatoire de caractéristiques qui doivent être énumérées dans cette clé. Chaque caractéristique doit utiliser un maximum de 100 caractères. Le nombre suggéré de caractéristiques à énumérer est compris entre 5 et 20, selon la taille et la complexité du logiciel. Il n'est pas nécessaire d'être exhaustif, car les utilisateurs peuvent toujours lire la documentation pour obtenir des informations supplémentaires.",
         "value": {
-          "label": "Feature",
+          "label": "Fonctionnalité",
           "description": ""
         }
       },
@@ -266,19 +266,19 @@
         "label": "Contacts",
         "description": "Un ou plusieurs contacts assurant la maintenance de ce logiciel. Cette clé décrit les personnes techniques actuellement responsables de la maintenance du logiciel. Tous les contacts doivent être une personne physique, et non une société ou une organisation. Si quelqu'un agit en tant que représentant d'une institution, celle-ci doit être mentionnée dans l'affiliation du contact. Dans le cas d'un accord commercial (ou d'une chaîne d'accords de ce type), précisez les entités finales effectivement contractées pour assurer la maintenance. Ne spécifiez pas le propriétaire du logiciel, sauf s'il est également impliqué techniquement dans la maintenance du produit.",
         "name": {
-          "description": "The full name of one of the technical contacts. It must be a real person; do NOT populate it with generic contact information, company departments, associations, etc.",
-          "label": "Name"
+          "description": "Le nom complet d’un des contacts techniques. Indiquez une personne physique, sans utiliser de coordonnées génériques ni désigner un service ou une association.",
+          "label": "Nom"
         },
         "phone": {
-          "description": "Phone number (with international prefix)",
-          "label": "Phone"
+          "description": "Numéro de téléphone avec l’indicatif international.",
+          "label": "Téléphone"
         },
         "email": {
-          "description": "The e-mail address of the technical contact. It must be an email address of where the technical contact can be directly reached; do NOT populate it with mailing-lists or generic contact points like info@acme.inc. ",
-          "label": "Email"
+          "description": "L’adresse électronique directe du contact technique. N’utilisez pas de liste de diffusion ni d’adresse générique comme info@example.com.",
+          "label": "Adresse électronique"
         },
         "affiliation": {
-          "description": "The explicit affiliation information for the technical contact. In case of multiple maintainers, this can be used to create a relation between each technical contact and each maintainer entity. It can contain for instance a company name, an association name, etc.",
+          "description": "L’organisation à laquelle appartient le contact technique, par exemple une entreprise ou une association. Ce champ permet de relier chaque contact à son organisation.",
           "label": "Affiliation"
         }
       },
@@ -286,20 +286,20 @@
         "label": "Contractants",
         "description": "Cette clé décrit l'entité ou les entités, le cas échéant, qui sont actuellement sous contrat pour la maintenance du logiciel. Il peut s'agir d'entreprises, d'organisations ou d'autres noms de collectifs.",
         "name": {
-          "label": "Name",
-          "description": "The name of the contractor, whether it’s a company or a natural person."
+          "label": "Nom",
+          "description": "Le nom du prestataire, qu’il s’agisse d’une entreprise ou d’une personne physique."
         },
         "until": {
-          "label": "Until",
-          "description": "The date the maintenance is going to end. In case of community maintenance, the value should not be more than 2 years in the future, and thus will need to be regularly updated as the community continues working on the project."
+          "label": "Jusqu’au",
+          "description": "La date de fin de la maintenance. Pour une maintenance communautaire, choisissez une date dans les deux prochaines années et mettez-la à jour au fil du projet."
         },
         "email": {
-          "description": "The e-mail address of the technical contact. It must be an email address of where the technical contact can be directly reached; do NOT populate it with mailing-lists or generic contact points like info@acme.inc. ",
-          "label": "Email"
+          "description": "L’adresse électronique directe du contact technique. N’utilisez pas de liste de diffusion ni d’adresse générique comme info@example.com.",
+          "label": "Adresse électronique"
         },
         "website": {
-          "label": "Website",
-          "description": "The maintainer website. It can either point to the main institutional website, or to a more project-specific page or website."
+          "label": "Site web",
+          "description": "Le site web du mainteneur. Il peut s’agir du site principal de son organisation ou d’une page consacrée au projet."
         }
       }
     },
@@ -341,7 +341,7 @@
     },
     "publiccodeYmlVersion": {
       "label": "publiccodeYmlVersion",
-      "description": "hidden field for actual publiccode version"
+      "description": "Champ masqué indiquant la version actuelle de publiccode.yml"
     },
     "name": {
       "label": "Nom du logiciel",
@@ -376,7 +376,7 @@
       "description": "Cette clé contient le logo du logiciel. Les logos doivent être au format vectoriel ; les formats matriciels ne sont autorisés qu'à titre subsidiaire. Dans ce cas, elles doivent être des PNG transparents, d'une largeur minimale de 1000px. Formats acceptés : SVG, SVGZ, PNG"
     },
     "monochromeLogo": {
-      "label": "Logo Monochrome",
+      "label": "Logo monochrome",
       "description": "Un logo monochromatique (noir). Le logo doit être en format vectoriel ; les formats matriciels ne sont autorisés qu'à titre subsidiaire. Dans ce cas, il doit s'agir de PNG transparents, d'une largeur minimale de 1000px. Formats acceptés : SVG, SVGZ, PNG"
     },
     "developmentStatus": {
@@ -396,8 +396,8 @@
       "description": "Cette clé indique sur quelle plateforme le logiciel fonctionne. Elle est destinée à décrire les plateformes que les utilisateurs utiliseront pour accéder au logiciel et le faire fonctionner, plutôt que la plate-forme sur laquelle le logiciel lui-même fonctionne. Utilisez si possible les valeurs prédéfinies. Si le logiciel fonctionne sur une plate-forme pour laquelle une valeur prédéfinie n'est pas disponible, une valeur différente peut être utilisée. Valeurs : web, windows, mac, linux, ios, android. Les valeurs lisibles par l'homme en dehors de cette liste sont autorisées."
     },
     "categories": {
-      "label": "Category",
-      "description": "The list of categories this software falls under."
+      "label": "Catégorie",
+      "description": "La liste des catégories auxquelles appartient ce logiciel."
     },
     "organisation": {
       "uri": {
@@ -434,7 +434,7 @@
       "label": "Prend en charge",
       "description": "Liste des standards, réglementations, cadres ou plateformes que le logiciel respecte ou prend en charge. Chaque entrée est soit un alias connu (par ex. GDPR, SPID, pagoPA), soit un URI/URN valide identifiant le standard.",
       "id": {
-        "label": "Standard",
+        "label": "Norme",
         "placeholder": "Choisissez un standard connu ou saisissez un URI"
       }
     }
