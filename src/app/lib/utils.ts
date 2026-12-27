@@ -119,7 +119,8 @@ export function getYaml(data: PublicCode): string | null {
     return null;
   }
   const converted = convertForYamlOutput(data);
-  return YAML.stringify(converted) as string;
+  // lineWidth: 0 keeps every line as typed, instead of folding long lines
+  return YAML.stringify(converted, { lineWidth: 0 }) as string;
 }
 
 export function useIsMobile(breakpoint = 640) {
