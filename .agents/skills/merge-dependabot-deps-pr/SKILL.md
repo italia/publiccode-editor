@@ -15,10 +15,11 @@ in production, and the PRs come from three ecosystems that need different checks
   dependency** can build just fine and misbehave at runtime, in the user's browser.
   Green build ≠ correct code: here you also need `lint` and `test`, and for core packages
   a real run of the app.
-- The npm ecosystem is **not configured** in `.github/dependabot.yml` (which only declares
-  `github-actions` and `gomod`). The npm `build(deps):` PRs you see are therefore
-  **security updates** that Dependabot opened for the repo's security alerts: they take
-  priority, don't postpone them lightly. Tell the user when you find one.
+- The npm ecosystem is configured in `.github/dependabot.yml` (daily), so an npm
+  `build(deps):` PR can be a routine version update or a **security update** opened for one
+  of the repo's security alerts. Tell them apart by looking the package up in the open
+  alerts (`gh api 'repos/{owner}/{repo}/dependabot/alerts?state=open'`). Security updates
+  take priority, don't postpone them lightly. Tell the user when you find one.
 
 ## Argument
 
