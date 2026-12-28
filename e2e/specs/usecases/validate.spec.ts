@@ -93,3 +93,19 @@ test("a file with warnings passes validation and keeps its warnings", async ({
   await editorPage.expectValidationSuccess();
   await editorPage.expectWarnings(WITH_WARNINGS_KEYS);
 });
+
+// `isBasedOn` can be a list, so the parser reports its errors by position
+// (`isBasedOn[0]`), but the form has a single input for it.
+test("an invalid isBasedOn shows the reason on its field", async ({
+  editorPage,
+}) => {
+  await editorPage.importFile(sampleFile("valid"));
+  await expect(editorPage.notification(IMPORTED)).toBeVisible();
+  await editorPage.field("isBasedOn").fill("not-a-url");
+  await editorPage.validate();
+
+  await editorPage.expectValidationErrors({ fields: ["isBasedOn"] });
+  await expect(editorPage.fieldError("isBasedOn")).toContainText(
+    "must be a valid URL",
+  );
+});
