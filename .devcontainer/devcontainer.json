@@ -1,6 +1,6 @@
 {
   "name": "PublicCodeEditor",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:4-24-trixie",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:5-26-trixie",
   "runArgs": [
     "--name",
     "PublicCodeEditor_devcontainer"

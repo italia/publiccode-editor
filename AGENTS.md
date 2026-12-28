@@ -32,7 +32,7 @@ npx jest -t "test name"                       # run a single test by name
 
 ## Constraints
 
-- Building/running requires **Go** (1.26.0) on PATH in addition to Node 24, because the
+- Building/running requires **Go** (1.26.0) on PATH in addition to Node 26, because the
   `publiccode.yml` schema validator is a Go library compiled to WebAssembly
   (`src/wasm/main.go`, using `github.com/italia/publiccode-parser-go/v5`, pinned to
   5.4.3, the last release that stops at publiccode.yml 0.7; its successor is
@@ -179,7 +179,7 @@ mirrored in `validator.ts`'s JS-side typing/parsing.
 ## CI
 
 `.github/workflows/test.yml` runs `npm ci` → `npm run build` → `npm run lint` →
-`npm run test` → `npm run e2e`, on Node 24 + Go 1.26.0.
+`npm run test` → `npm run e2e`, on Node 26 + Go 1.26.0.
 `.github/workflows/publiccode-validation.yml` validates this repo's own `publiccode.yml`.
 Both run on pull requests, on pushes to `main`, and by hand (`workflow_dispatch`); a push
 to a PR branch triggers them only once, via `pull_request`.
