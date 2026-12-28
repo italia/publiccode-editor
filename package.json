@@ -79,7 +79,7 @@
     "react-hook-form": "^7.91.0",
     "react-hook-form-persist": "^3.0.0",
     "react-i18next": "^18.0.5",
-    "react-resizable-panels": "^4.19.0",
+    "react-resizable-panels": "^4.28.1",
     "react-widgets": "^5.8.6",
     "type-fest": "^5.10.0",
     "validator": "^13.15.35",
