@@ -1,6 +1,6 @@
 {
-  "repo": "italia/publiccode-parser-go",
-  "ref": "v5.4.3",
-  "commit": "b3ea08079b3b80d49bc65d8c82d3c4f91286659f",
-  "fetchedAt": "2026-12-21T11:20:30.596Z"
+  "repo": "publiccodeyml/libpubliccode",
+  "ref": "v5.5.1",
+  "commit": "81d2ad6cd7eec85906d8bbf68dce7ce11b7e0c85",
+  "fetchedAt": "2026-12-21T15:47:20.707Z"
 }

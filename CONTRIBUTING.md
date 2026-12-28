@@ -43,9 +43,9 @@ If you are adding code, make sure you've added and updated the relevant
 documentation and tests before you submit your pull request. Make sure to write
 tests that show the behaviour of the newly added or changed code.
 
-#### Bumping publiccode-parser-go
+#### Bumping libpubliccode
 
-The validator embeds `github.com/italia/publiccode-parser-go` (see
+The validator embeds `github.com/publiccodeyml/libpubliccode` (see
 `src/wasm/go.mod`), and the e2e suite vendors that parser's NoNetwork test
 fixtures in `e2e/fixtures/`, pinned to the same version. A Jest test
 (`scripts/fixtures-source.spec.ts`) fails while the two differ, so a parser bump,

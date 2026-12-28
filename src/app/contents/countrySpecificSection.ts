@@ -1,13 +1,20 @@
+import { experimentalPackages } from "../lib/sections";
 import type { CountrySection } from "../lib/store";
 
-const SECTIONS = ["none", "all", "italy"] as CountrySection[];
+const BUILTIN = ["none", "all", "italy"] as CountrySection[];
+
+// The built-in sections plus the enabled experimental ones (lib/sections.ts).
+const known = (): CountrySection[] => [
+  ...BUILTIN,
+  ...experimentalPackages().map((c) => c.id),
+];
 
 export const parse = (input: string): CountrySection[] => {
   const splitted = input?.split(",")?.map((s) => s.trim());
 
   const sections: CountrySection[] = [];
   splitted.forEach((s) => {
-    if (!SECTIONS.includes(s as CountrySection)) {
+    if (!known().includes(s as CountrySection)) {
       console.warn(`Unknown Country specific section: ${s}`);
       return;
     }
@@ -29,7 +36,7 @@ export const isVisible = (
 };
 
 const isSection = (value: string | null): value is CountrySection =>
-  SECTIONS.includes(value as CountrySection);
+  value !== null && known().includes(value);
 
 /**
  * The sections to show at startup: the `countrySpecific` query param when it

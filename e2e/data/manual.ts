@@ -62,7 +62,7 @@ export const REMOVED_CONTACT = 0;
 
 /** The preview of the full scenario, parsed. */
 export const FULL_EXPECTED = {
-  publiccodeYmlVersion: "0.7.0",
+  publiccodeYmlVersion: "0.8.0",
   name: FULL_FORM.name,
   url: FULL_FORM.url,
   platforms: FULL_FORM.platforms,
