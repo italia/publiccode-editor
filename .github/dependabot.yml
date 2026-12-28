@@ -1,4 +1,4 @@
-# Set update schedule for GitHub Actions
+# Set update schedule for GitHub Actions, Go modules and npm packages
 
 version: 2
 updates:
@@ -12,3 +12,21 @@ updates:
     directory: "/src/wasm"
     schedule:
       interval: "daily"
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    ignore:
+      # design-react-kit and react-widgets still call findDOMNode, removed in React 19
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react-dom"
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint doesn't support TypeScript 6.1+
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
