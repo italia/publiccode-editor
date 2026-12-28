@@ -58,7 +58,7 @@
     ]
   },
   "dependencies": {
-    "@uiw/react-md-editor": "^4.2.3",
+    "@uiw/react-md-editor": "^4.2.8",
     "accessible-autocomplete": "^3.0.2",
     "bootstrap": "^5.3.8",
     "bootstrap-italia": "^2.18.3",
