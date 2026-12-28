@@ -1,0 +1,1 @@
+import{n,v as t}from"./index-BQ1bl-pL.js";var e=t(n(),1),r=({title:n,titleId:t,...r})=>e.createElement(`svg`,{xmlns:`http://www.w3.org/2000/svg`,viewBox:`0 0 24 24`,xmlSpace:`preserve`,enableBackground:`new 0 0 24 24`,"aria-labelledby":t,...r},n?e.createElement(`title`,{id:t},n):null,e.createElement(`path`,{d:`M20 12.5H4v-1h16v1z`}));export{r as component};
