@@ -33,6 +33,11 @@ export default function EditorContacts(): JSX.Element {
     name: fieldName,
   });
   const { t } = useTranslation();
+  // Error on the list itself, e.g. when it is empty. React Hook Form moves it to
+  // `root` when it validates again after a row is added or removed.
+  const errorMessage =
+    get(errors, `${fieldName}.message`) ??
+    get(errors, `${fieldName}.root.message`);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const debouncedOnChangeRef = useRef<
     Record<string, ReturnType<typeof debounce>>
@@ -43,7 +48,7 @@ export default function EditorContacts(): JSX.Element {
       <fieldset className="editor-contacts">
         <div className="position-relative">
           <legend className="editor-subsection-title">
-            {t(`publiccodeyml.${fieldName}.label`)}
+            {t(`publiccodeyml.${fieldName}.label`)} *
           </legend>
           <Button
             type="button"
@@ -154,6 +159,14 @@ export default function EditorContacts(): JSX.Element {
         >
           {t("editor.form.addnew")}
         </Button>
+        {errorMessage && (
+          <div
+            className="form-feedback just-validate-error-label"
+            data-testid={`field-error-${fieldName}`}
+          >
+            {errorMessage}
+          </div>
+        )}
       </fieldset>
     </div>
   );
