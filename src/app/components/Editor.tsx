@@ -52,7 +52,7 @@ import { deprecationMessage } from "../lib/deprecationMessages";
 import { countries, upgrade } from "publiccode-schema";
 import linter from "../linter";
 import publicCodeAdapter from "../publiccode-adapter";
-import { toSemVerObject } from "../semver";
+import { isVersionAtLeast, toSemVerObject } from "../semver";
 import { validator } from "../validator";
 import EditorAwards from "./EditorAwards";
 import EditorBoolean from "./EditorBoolean";
@@ -405,12 +405,12 @@ export default function Editor() {
       checkItCountryExtensionVersion(publicCode);
       checkPubliccodeYmlVersion(publicCode);
       setIsPublicCodeImported(true);
+      const declared = publicCode.publiccodeYmlVersion || latestVersion();
+      // Not for files newer than latestVersion(): upgrade() would downgrade them.
       setUpgradable(
-        upgradeToLatest(publicCode).applied.length > 0 ||
-          isNotTheSameVersion(
-            publicCode.publiccodeYmlVersion || latestVersion(),
-            latestVersion(),
-          ),
+        isVersionAtLeast(latestVersion(), declared) &&
+          (upgradeToLatest(publicCode).applied.length > 0 ||
+            isNotTheSameVersion(declared, latestVersion())),
       );
 
       const res = await checkWarnings(publicCode);

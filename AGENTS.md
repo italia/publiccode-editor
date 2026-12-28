@@ -201,17 +201,14 @@ Two couplings are easy to break by accident:
   comments on `softwareVersion` and `releaseDate`. They are how release-please finds those
   fields (`extra-files` in `release-please-config.json`); dropping them silently stops the
   bump.
-- The supported publiccode.yml standard version is written down twice: in the
-  `publiccodeYml.latestVersion` field of `package.json`, which `release.yml` reads
-  to build the optional `publiccode-x.y.z` tag, and in `LATEST_VERSION` in
-  `src/app/contents/publiccode.ts` (the library's `PARSER_LATEST`, 0.8.0): both are the
-  version of the default build, whose WASM validator is libpubliccode.
-  `src/app/contents/publiccode.spec.ts` fails the build if they diverge, and the release
-  job rejects a `latestVersion` that is not a plain `x.y.z`. At runtime the editor reads
-  `latestVersion()` (`src/app/contents/latestVersion.ts`, set by `lib/initSections.ts`):
-  `PARSER_LATEST` with the WASM validator, `LATEST_SUPPORTED` (0.8.0) with
-  `VITE_VALIDATOR=ajv`. A new version of the standard comes with a new
-  publiccode-schema release.
+- `publiccodeYml.latestVersion` in `package.json` has two readers: `release.yml`, which
+  builds the optional `publiccode-x.y.z` tag from it (and rejects a value that is not a
+  plain `x.y.z`), and the editor, which reads `latestVersion()` at runtime
+  (`src/app/contents/latestVersion.ts`, set by `lib/initSections.ts`): that field with the
+  WASM validator, the library's `PARSER_LATEST` with `VITE_VALIDATOR=ajv`. It can be older
+  than what libpubliccode supports. `src/app/contents/publiccode.spec.ts` fails if the
+  parser or the form schemas don't support it. A new version of the standard comes with a
+  new publiccode-schema release.
 
 Version numbers come from Conventional Commits, so commit messages are load-bearing:
 `feat:` → minor, `fix:` → patch, `!`/`BREAKING CHANGE` → major, everything else no bump
