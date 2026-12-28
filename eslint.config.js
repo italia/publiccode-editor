@@ -7,7 +7,20 @@ import tseslint from 'typescript-eslint'
 const e2eFiles = ['e2e/**/*.ts', 'playwright.config.ts']
 
 export default tseslint.config(
-  { ignores: ['.go', 'dist', 'dist-italy', 'playwright-report', 'test-results'] },
+  // What .eslintignore had (ESLint 10 no longer reads it), plus build output.
+  {
+    ignores: [
+      '**/__mocks__',
+      '**/__tests__',
+      '.go',
+      'dist',
+      'dist-italy',
+      'docs',
+      'playwright-report',
+      'src/generated',
+      'test-results',
+    ],
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],
@@ -21,7 +34,10 @@ export default tseslint.config(
       'react-refresh': reactRefresh,
     },
     rules: {
-      ...reactHooks.configs.recommended.rules,
+      // The rules eslint-plugin-react-hooks 5 recommended: 7 adds the React
+      // Compiler ones (refs, purity, ...) to `recommended`, a separate change.
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },

@@ -80,9 +80,10 @@ test.describe("after Generate", () => {
     await editorPage.copyButton.click();
 
     await expect(editorPage.notification(COPIED)).toBeVisible();
-    // `copy-to-clipboard` copies through a text selection, which drops the
-    // final newline that the preview and the downloaded file have.
-    const clipboard = await page.evaluate(() => navigator.clipboard.readText());
-    expect(clipboard).toBe((await editorPage.previewText()).replace(/\n$/, ""));
+    // `copy-to-clipboard` writes asynchronously through the Clipboard API, and
+    // keeps the text as it is, final newline included.
+    await expect
+      .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+      .toBe(await editorPage.previewText());
   });
 });
