@@ -6,11 +6,27 @@ import { readFileSync } from "node:fs";
 
 export type SampleFile =
   | "valid"
+  | "valid-0-8"
   | "with-warnings"
   | "invalid"
   | "malformed"
   | "utf8"
   | "with-italy";
+
+/**
+ * The valid sample in each version of the standard the specs cover: the two
+ * files differ only in `publiccodeYmlVersion`. `warnings` are the `data-key`s
+ * of all the warnings each one produces: the parser reports any version older
+ * than the latest it supports.
+ */
+export const VALID_SAMPLES: {
+  version: string;
+  sample: SampleFile;
+  warnings: string[];
+}[] = [
+  { version: "0.7.0", sample: "valid", warnings: ["publiccodeYmlVersion"] },
+  { version: "0.8.0", sample: "valid-0-8", warnings: [] },
+];
 
 /** What `setInputFiles` takes for an in-memory file. */
 export interface FilePayload {

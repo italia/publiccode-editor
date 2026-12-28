@@ -1,6 +1,7 @@
 import {
   INVALID_FIELD_KEYS,
   sampleFile,
+  VALID_SAMPLES,
   WITH_WARNINGS_KEYS,
   type SampleFile,
 } from "../../data/files";
@@ -38,11 +39,13 @@ test("an imported invalid file produces validation errors from the WASM validato
   await expect(editorPage.validationSuccess).toHaveCount(0);
 });
 
-test("a valid file passes validation", async ({ editorPage }) => {
-  await importAndValidate(editorPage, "valid");
+for (const { version, sample } of VALID_SAMPLES) {
+  test(`a valid ${version} file passes validation`, async ({ editorPage }) => {
+    await importAndValidate(editorPage, sample);
 
-  await editorPage.expectValidationSuccess();
-});
+    await editorPage.expectValidationSuccess();
+  });
+}
 
 test("an invalid file reports its errors on the fields and in the notification", async ({
   editorPage,
