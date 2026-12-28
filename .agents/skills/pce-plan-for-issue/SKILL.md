@@ -1,5 +1,5 @@
 ---
-name: plan-for-issue
+name: pce-plan-for-issue
 description: Given a GitHub issue number, read the issue and the relevant code and produce an implementation plan that ends with this repo's fixed delivery workflow (assign, linked branch, optional worktree, commit, PR, developer review, squash merge, cleanup). Use when the user asks to plan, start or work on issue #N.
 ---
 

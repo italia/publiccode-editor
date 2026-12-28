@@ -32,7 +32,7 @@ npx jest -t "test name"                       # run a single test by name
 
 ## Constraints
 
-- Building/running requires **Go** (1.26.0) on PATH in addition to Node 24, because the
+- Building/running requires **Go** (1.26.0) on PATH in addition to Node 26, because the
   `publiccode.yml` schema validator is a Go library compiled to WebAssembly
   (`src/wasm/main.go`, using `github.com/italia/publiccode-parser-go/v5`, pinned to
   5.4.3, the last release that stops at publiccode.yml 0.7; its successor is
@@ -60,7 +60,6 @@ npx jest -t "test name"                       # run a single test by name
   re-exported from `src/app/contents/constants.ts` — don't sprinkle `import.meta.env`
   through the app, add to that module. Notable ones: `VITE_DEFAULT_COUNTRY_SECTIONS`
   (`none`/`all`/`italy`), `VITE_DEFAULT_COUNTRY`, `VITE_FALLBACK_LANGUAGE` (default `en`),
-  `VITE_VALIDATOR_URL`/`VITE_VALIDATOR_REMOTE_URL`, `VITE_ELASTIC_URL`,
   `VITE_REPOSITORY` (header "Source code" link) and `VITE_SAMPLE_YAML_URL` (placeholder
   of the import-from-URL field); both default to the italia/publiccode-editor repo.
   `VITE_VALIDATOR` (`wasm`/`ajv`) picks the validator, `VITE_EXPERIMENTAL_SECTIONS`
@@ -180,7 +179,7 @@ mirrored in `validator.ts`'s JS-side typing/parsing.
 ## CI
 
 `.github/workflows/test.yml` runs `npm ci` → `npm run build` → `npm run lint` →
-`npm run test` → `npm run e2e`, on Node 24 + Go 1.26.0.
+`npm run test` → `npm run e2e`, on Node 26 + Go 1.26.0.
 `.github/workflows/publiccode-validation.yml` validates this repo's own `publiccode.yml`.
 Both run on pull requests, on pushes to `main`, and by hand (`workflow_dispatch`); a push
 to a PR branch triggers them only once, via `pull_request`.
@@ -225,14 +224,14 @@ committed symlink to `../.agents/skills` (the rest of `.claude/` stays gitignore
 add or edit skills only under `.agents/skills/`, never in `.claude/`. Codex and OpenCode
 read `.agents/skills` natively.
 
-- `plan-for-issue <N>` — reads issue `#N` and produces an implementation plan that ends
+- `pce-plan-for-issue <N>` — reads issue `#N` and produces an implementation plan that ends
   with the standard delivery workflow (assign, linked branch, optional worktree, commit,
   PR titled as the issue, developer review, squash merge, branch/worktree cleanup).
-- `run-publiccode-editor` — builds, runs and drives the editor headlessly through
+- `pce-run-publiccode-editor` — builds, runs and drives the editor headlessly through
   `driver.mjs` (a Playwright Chromium wrapper): fill the form, import/validate a
   `publiccode.yml`, take screenshots, run the unit/e2e tests.
-- `merge-dependabot-deps-pr` — processes open Dependabot `build(deps):` PRs (production
+- `pce-merge-dependabot-deps-pr` — processes open Dependabot `build(deps):` PRs (production
   npm deps, GitHub Actions, Go modules of the WASM validator): rebase, build, test,
   squash merge, branch cleanup.
-- `merge-dependabot-dev-deps-pr [filter]` — same flow for `build(deps-dev):` PRs, one at
+- `pce-merge-dependabot-dev-deps-pr [filter]` — same flow for `build(deps-dev):` PRs, one at
   a time, waiting for CI.

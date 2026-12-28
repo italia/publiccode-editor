@@ -1,18 +1,18 @@
 ---
-name: run-publiccode-editor
+name: pce-run-publiccode-editor
 description: Build, run, and drive the publiccode.yml editor web app headlessly. Use when asked to start/run the editor, take a screenshot of it, fill the form, import or validate a publiccode.yml in the real app, check a UI change works, or run its unit/e2e tests.
 ---
 
 Vite + React web app with a Go→WASM validator. An agent drives it by starting
-the dev server and piping commands to `.agents/skills/run-publiccode-editor/driver.mjs`
+the dev server and piping commands to `.agents/skills/pce-run-publiccode-editor/driver.mjs`
 (a Playwright Chromium wrapper - `chromium-cli` is not installed here, but
 Playwright's Chromium is, for the e2e suite). All paths are relative to the
 repo root.
 
 ## Prerequisites
 
-Node 24 and Go 1.26.0 on PATH (Go builds `public/main.wasm`). Already present in
-this devcontainer (`.devcontainer/devcontainer.json` pins Go 1.26.0, Node 24); no
+Node 26 and Go 1.26.0 on PATH (Go builds `public/main.wasm`). Already present in
+this devcontainer (`.devcontainer/devcontainer.json` pins Go 1.26.0, Node 26); no
 apt packages needed.
 
 ```bash
@@ -33,7 +33,7 @@ timeout 90 bash -c 'until curl -sf http://localhost:3000 >/dev/null; do sleep 1;
 Drive it - one command per line on stdin; each prints its result:
 
 ```bash
-SHOTS_DIR=/tmp/publiccode-editor-shots node .agents/skills/run-publiccode-editor/driver.mjs <<'EOF'
+SHOTS_DIR=/tmp/publiccode-editor-shots node .agents/skills/pce-run-publiccode-editor/driver.mjs <<'EOF'
 open
 generate
 field-errors

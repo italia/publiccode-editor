@@ -1,5 +1,5 @@
 ---
-name: merge-dependabot-dev-deps-pr
+name: pce-merge-dependabot-dev-deps-pr
 description: Works through open Dependabot PRs one at a time - rebase, local checkout, npm i, build, wait for CI, squash merge and deletion of the local and remote branches. Takes the title filter as an argument (default "build(deps-dev):"). Use it when the user asks to process, verify or merge Dependabot PRs or dependency bumps.
 ---
 
@@ -10,7 +10,7 @@ built **locally** and merged only if the build and CI are green.
 
 **Covers only `build(deps-dev):`**, i.e. development dependencies. For
 `build(deps):` — production dependencies, GitHub Actions and Go modules of the WASM
-validator — use the twin skill `merge-dependabot-deps-pr`, which routes the checks by
+validator — use the twin skill `pce-merge-dependabot-deps-pr`, which routes the checks by
 ecosystem and doesn't auto-merge majors. Don't use this skill in its place: here a green
 build alone is enough because a broken dev dependency fails right away and loudly, which
 is not true for a production dependency.
@@ -26,10 +26,10 @@ an up-to-date `main`. Never run the loop in parallel on several PRs.
 
 The filter on the title prefix. Default: `build(deps-dev):`.
 
-- `/merge-dependabot-dev-deps-pr` → only `build(deps-dev):`
-- `/merge-dependabot-dev-deps-pr build(deps-dev): bump @types` → a narrower subset
+- `/pce-merge-dependabot-dev-deps-pr` → only `build(deps-dev):`
+- `/pce-merge-dependabot-dev-deps-pr build(deps-dev): bump @types` → a narrower subset
 
-For `build(deps):` do **not** pass the filter here: use `merge-dependabot-deps-pr`, which
+For `build(deps):` do **not** pass the filter here: use `pce-merge-dependabot-deps-pr`, which
 applies the right checks for that ecosystem.
 
 Select the PRs in scope, in ascending number order:

@@ -1,4 +1,3 @@
-import { elasticUrl } from "../constants";
 import { Field } from "./generic";
 
 const it: Field[] = [
@@ -79,31 +78,6 @@ const it: Field[] = [
         title: "codiceIPA",
         type: "string",
         widget: "rsearch",
-        ajax: {
-          url: elasticUrl,
-          params: (value: string) => {
-            return {
-              from: 0,
-              size: 50,
-              query: {
-                bool: {
-                  should: [
-                    {
-                      match: { ipa: value },
-                    },
-                    {
-                      multi_match: {
-                        query: value,
-                        operator: "and",
-                        fields: ["ipa", "pec", "description", "type", "cf"],
-                      },
-                    },
-                  ],
-                },
-              },
-            };
-          },
-        },
       },
     },
   },
