@@ -90,7 +90,7 @@
     "@eslint/js": "^10.0.1",
     "@peterek/vite-plugin-favicons": "^2.1.0",
     "@playwright/test": "^1.65.1",
-    "@swc/core": "^1.16.22",
+    "@swc/core": "^1.16.32",
     "@swc/jest": "^0.2.39",
     "@testing-library/jest-dom": "^7.0.1",
     "@types/golang-wasm-exec": "^1.15.2",
