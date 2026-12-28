@@ -9,7 +9,6 @@ describe("Gitlab url adapter tests", () => {
     //act
     const actual = await adaptToGitlabAPIUrl(url);
     //assert
-    console.log(actual);
     expect(actual).toBeDefined();
     expect(actual).toBe(
       "https://gitlab.com/api/v4/projects/opencity-labs%2Farea-personale%2Fcore/repository/files/publiccode.yml?ref=master",

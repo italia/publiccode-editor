@@ -24,9 +24,7 @@ const getOEmbed = async <T extends ProviderResponse>(
 
     return body as T;
   } catch (error) {
-    if ((error as Error).name === "AbortError") {
-      console.log("Fetch aborted");
-    } else {
+    if ((error as Error).name !== "AbortError") {
       console.error("Failed to fetch oEmbed:", error);
     }
     throw new Error((error as Error).message, { cause: error });

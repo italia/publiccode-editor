@@ -55,12 +55,7 @@ export async function loadWasm() {
   }
 }
 
-loadWasm()
-  .catch((e) => console.error(`Failed to load Wasm: ${e}`))
-  .then((res) => {
-    console.log("loadWasm OK");
-    return res;
-  });
+loadWasm().catch((e) => console.error(`Failed to load Wasm: ${e}`));
 
 interface ValidatorParams {
   publiccode: string;

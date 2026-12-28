@@ -86,8 +86,8 @@ const validatorFn = async (values: PublicCode) => {
       baseURL: values.url,
     });
     return results;
-  } catch {
-    console.log("error  validating");
+  } catch (error) {
+    console.error("Error validating:", error);
   }
 };
 
@@ -113,8 +113,6 @@ const checkWarnings = async (values: PublicCode) => {
 const resolver: Resolver<PublicCode | PublicCodeWithDeprecatedFields> = async (
   values,
 ) => {
-  console.log(values);
-
   // return { values, errors: {} }; //@TODO REMOVE:  USED TO IGNORE VALIDATIONS
 
   const res = await validatorFn(values as PublicCode);
@@ -446,8 +444,8 @@ export default function Editor() {
     try {
       try {
         getValues();
-      } catch {
-        console.log("getValues() error");
+      } catch (error) {
+        console.error("getValues() error:", error);
       }
       const adapted = publicCodeAdapter({
         publicCode: raw as PublicCode,
@@ -525,7 +523,6 @@ export default function Editor() {
   }) => {
     resetFormHandler();
     try {
-      console.log("loadRemoteYamlHandler", event);
       const raw =
         event.source === "gitlab"
           ? await importFromGitlab(new URL(event.url))
