@@ -224,14 +224,14 @@ committed symlink to `../.agents/skills` (the rest of `.claude/` stays gitignore
 add or edit skills only under `.agents/skills/`, never in `.claude/`. Codex and OpenCode
 read `.agents/skills` natively.
 
-- `plan-for-issue <N>` — reads issue `#N` and produces an implementation plan that ends
+- `pce-plan-for-issue <N>` — reads issue `#N` and produces an implementation plan that ends
   with the standard delivery workflow (assign, linked branch, optional worktree, commit,
   PR titled as the issue, developer review, squash merge, branch/worktree cleanup).
-- `run-publiccode-editor` — builds, runs and drives the editor headlessly through
+- `pce-run-publiccode-editor` — builds, runs and drives the editor headlessly through
   `driver.mjs` (a Playwright Chromium wrapper): fill the form, import/validate a
   `publiccode.yml`, take screenshots, run the unit/e2e tests.
-- `merge-dependabot-deps-pr` — processes open Dependabot `build(deps):` PRs (production
+- `pce-merge-dependabot-deps-pr` — processes open Dependabot `build(deps):` PRs (production
   npm deps, GitHub Actions, Go modules of the WASM validator): rebase, build, test,
   squash merge, branch cleanup.
-- `merge-dependabot-dev-deps-pr [filter]` — same flow for `build(deps-dev):` PRs, one at
+- `pce-merge-dependabot-dev-deps-pr [filter]` — same flow for `build(deps-dev):` PRs, one at
   a time, waiting for CI.

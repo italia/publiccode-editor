@@ -1,11 +1,11 @@
 ---
-name: merge-dependabot-deps-pr
+name: pce-merge-dependabot-deps-pr
 description: Works through open Dependabot PRs titled "build(deps):" - production dependencies, GitHub Actions and Go modules of the WASM validator. Routes the checks by the ecosystem the PR touches, then rebase, build, test, squash merge and branch deletion. Use it when the user asks to process, verify or merge build(deps) PRs or production dependency bumps.
 ---
 
 # Merging Dependabot `build(deps):` PRs
 
-Twin of `merge-dependabot-dev-deps-pr` (which covers `build(deps-dev):`), but **not the same
+Twin of `pce-merge-dependabot-dev-deps-pr` (which covers `build(deps-dev):`), but **not the same
 procedure with a different filter**: here the dependencies end up in the artifact that runs
 in production, and the PRs come from three ecosystems that need different checks.
 
@@ -65,7 +65,7 @@ helpers in `src/app/` (adapter, serializer, linter, semver, YAML/URL utils).
 
 If the package is **core to the runtime** — `js-yaml` (parsing/serialization of the whole
 publiccode.yml), `design-react-kit`/`bootstrap-italia` (the entire UI), `@uiw/react-md-editor`,
-`react*` — the build is not enough: **actually run the app** (the `run-publiccode-editor`
+`react*` — the build is not enough: **actually run the app** (the `pce-run-publiccode-editor`
 skill, or `npm run preview` after the build) and check the full import → edit → YAML
 preview round trip. Tell the user what you tried.
 
@@ -109,7 +109,7 @@ Constraints specific to this boundary (see AGENTS.md, section "WASM validator bo
   The version the editor uses is `publiccodeYml.latestVersion` in `package.json`: it must
   match the latest version the parser supports. The editor is deliberately kept at 0.7
   (parser 5.4.3): **don't move to a parser that supports 0.8 unless the user asks for it.**
-- After the build, try a real validation in the app (the `run-publiccode-editor` skill): the
+- After the build, try a real validation in the app (the `pce-run-publiccode-editor` skill): the
   WASM is the one piece no unit test covers.
 
 ## Majors: don't auto-merge
