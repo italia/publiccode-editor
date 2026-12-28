@@ -1,4 +1,4 @@
-import { sampleBuffer, sampleFile } from "../../data/files";
+import { sampleBuffer, sampleFile, VALID_SAMPLES } from "../../data/files";
 import { mockRawFile, RAW_URL } from "../../support/routes";
 import { expect, test } from "../../support/test";
 
@@ -9,24 +9,26 @@ const LOAD_ERROR = "Error loading yaml";
 const NOT_A_URL = "Not a valid url";
 const NOT_SUPPORTED = "File type not supported";
 
-test("imports a file from a URL, as from disk", async ({
-  editorPage,
-  page,
-}) => {
-  await mockRawFile(page, RAW_URL, { body: sampleBuffer("valid") });
+for (const { version, sample } of VALID_SAMPLES) {
+  test(`imports a ${version} file from a URL, as from disk`, async ({
+    editorPage,
+    page,
+  }) => {
+    await mockRawFile(page, RAW_URL, { body: sampleBuffer(sample) });
 
-  await editorPage.importUrl(RAW_URL, { source: "Other" });
+    await editorPage.importUrl(RAW_URL, { source: "Other" });
 
-  await expect(editorPage.notification(IMPORTED)).toBeVisible();
-  const fromUrl = await editorPage.previewObject();
+    await expect(editorPage.notification(IMPORTED)).toBeVisible();
+    const fromUrl = await editorPage.previewObject();
 
-  // The same file, imported from disk over the URL import.
-  await editorPage.importFile(sampleFile("valid"));
-  await page.getByTestId("reset-confirm-submit").click();
-  await expect(editorPage.resetModal).toBeHidden();
+    // The same file, imported from disk over the URL import.
+    await editorPage.importFile(sampleFile(sample));
+    await page.getByTestId("reset-confirm-submit").click();
+    await expect(editorPage.resetModal).toBeHidden();
 
-  expect(await editorPage.previewObject()).toEqual(fromUrl);
-});
+    expect(await editorPage.previewObject()).toEqual(fromUrl);
+  });
+}
 
 // The negatives below register no mock: the network guard would fail the
 // test if the app fetched anything.

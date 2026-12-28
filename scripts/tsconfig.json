@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "module": "Node16",
+    "allowImportingTsExtensions": true,
     "noEmit": true,
     "strict": true,
     "target": "ES2022"

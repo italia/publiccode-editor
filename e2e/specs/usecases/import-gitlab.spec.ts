@@ -1,6 +1,6 @@
 import YAML from "yaml";
 import { adaptToGitlabAPIUrl } from "../../../src/app/importers/gitlab-url-adapter";
-import { sampleBuffer } from "../../data/files";
+import { sampleBuffer, VALID_SAMPLES } from "../../data/files";
 import { GITLAB_URL, mockGitlabFile } from "../../support/routes";
 import { expect, test } from "../../support/test";
 
@@ -9,22 +9,24 @@ import { expect, test } from "../../support/test";
 const IMPORTED = "File imported successfully";
 const LOAD_ERROR = "Error loading yaml";
 
-test("imports a file from GitLab through its API", async ({
-  editorPage,
-  page,
-}) => {
-  const valid = sampleBuffer("valid");
-  const requested = await mockGitlabFile(page, { body: valid });
+for (const { version, sample } of VALID_SAMPLES) {
+  test(`imports a ${version} file from GitLab through its API`, async ({
+    editorPage,
+    page,
+  }) => {
+    const valid = sampleBuffer(sample);
+    const requested = await mockGitlabFile(page, { body: valid });
 
-  // No source is picked: the panel selects GitLab for gitlab.com URLs.
-  await editorPage.importUrl(GITLAB_URL);
+    // No source is picked: the panel selects GitLab for gitlab.com URLs.
+    await editorPage.importUrl(GITLAB_URL);
 
-  await expect(editorPage.notification(IMPORTED)).toBeVisible();
-  expect(await editorPage.previewObject()).toEqual(
-    YAML.parse(valid.toString()),
-  );
-  expect(requested).toEqual([adaptToGitlabAPIUrl(new URL(GITLAB_URL))]);
-});
+    await expect(editorPage.notification(IMPORTED)).toBeVisible();
+    expect(await editorPage.previewObject()).toEqual(
+      YAML.parse(valid.toString()),
+    );
+    expect(requested).toEqual([adaptToGitlabAPIUrl(new URL(GITLAB_URL))]);
+  });
+}
 
 test("a file with non-ASCII characters is imported intact", async ({
   editorPage,
