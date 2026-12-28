@@ -1,6 +1,7 @@
 import {
   INVALID_FIELD_KEYS,
   sampleFile,
+  VALID_SAMPLES,
   WITH_WARNINGS_KEYS,
   type SampleFile,
 } from "../../data/files";
@@ -38,8 +39,32 @@ test("an imported invalid file produces validation errors from the WASM validato
   await expect(editorPage.validationSuccess).toHaveCount(0);
 });
 
-test("a valid file passes validation", async ({ editorPage }) => {
-  await importAndValidate(editorPage, "valid");
+for (const { version, sample } of VALID_SAMPLES) {
+  test(`a valid ${version} file passes validation`, async ({ editorPage }) => {
+    await importAndValidate(editorPage, sample);
+
+    await editorPage.expectValidationSuccess();
+  });
+}
+
+// The parser stops at 0.7.0: a newer file can be imported, but not validated
+// until its version is set to the latest the editor supports.
+test("a 0.8.0 file is rejected until its version is set to 0.7.0", async ({
+  editorPage,
+  page,
+}) => {
+  await importAndValidate(editorPage, "valid-0-8");
+
+  await expect(editorPage.validationErrors).toBeVisible();
+  await editorPage.expectFieldError("publiccodeYmlVersion");
+  await expect(
+    page.getByRole("button", { name: "Update to the latest version" }),
+  ).toHaveCount(0);
+
+  // The version select is the first field of the form.
+  await page.getByRole("button", { name: "open combobox" }).first().click();
+  await page.getByRole("option", { name: "Latest (0.7.0)" }).click();
+  await editorPage.validate();
 
   await editorPage.expectValidationSuccess();
 });

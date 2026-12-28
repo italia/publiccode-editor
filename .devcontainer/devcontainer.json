@@ -40,7 +40,7 @@
   },
   "features": {
     "ghcr.io/devcontainers/features/go:1": {
-      "version": "1.25.0"
+      "version": "1.26.0"
     },
     "ghcr.io/devcontainers-extra/features/claude-code:2": {},
     "ghcr.io/devcontainers/features/github-cli:1.1.3": {}

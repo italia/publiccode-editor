@@ -43,7 +43,7 @@ If you are adding code, make sure you've added and updated the relevant
 documentation and tests before you submit your pull request. Make sure to write
 tests that show the behaviour of the newly added or changed code.
 
-#### Bumping publiccode-parser-go
+#### Bumping the parser
 
 The validator embeds `github.com/italia/publiccode-parser-go` (see
 `src/wasm/go.mod`), and the e2e suite vendors that parser's NoNetwork test

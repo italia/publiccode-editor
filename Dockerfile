@@ -5,7 +5,9 @@ WORKDIR /app
 COPY package*.json ./
 COPY . .
 
-RUN apk update && apk add go go-doc
+COPY --from=golang:1.26.0-alpine /usr/local/go /usr/local/go
+ENV PATH="/usr/local/go/bin:${PATH}"
+
 RUN npm install
 RUN npm run build
 

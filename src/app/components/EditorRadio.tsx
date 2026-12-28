@@ -5,7 +5,7 @@ import {
 } from "react-hook-form";
 import { RequiredDeep } from "type-fest";
 import PublicCode from "../contents/publiccode";
-import { useTranslation } from "react-i18next";
+import { useFieldLabels } from "../lib/useFieldLabels";
 import { get } from "lodash";
 import { FormGroup, Label } from "design-react-kit";
 import Input from "./Input";
@@ -28,8 +28,7 @@ export default function EditorRadio<
     name: fieldName,
   });
 
-  const { t } = useTranslation();
-  const label = t(`publiccodeyml.${fieldName}.label`);
+  const { label } = useFieldLabels(fieldName);
   const errorMessage = get(errors, `${fieldName}.message`);
 
   return (

@@ -15,10 +15,11 @@ in production, and the PRs come from three ecosystems that need different checks
   dependency** can build just fine and misbehave at runtime, in the user's browser.
   Green build ≠ correct code: here you also need `lint` and `test`, and for core packages
   a real run of the app.
-- The npm ecosystem is **not configured** in `.github/dependabot.yml` (which only declares
-  `github-actions` and `gomod`). The npm `build(deps):` PRs you see are therefore
-  **security updates** that Dependabot opened for the repo's security alerts: they take
-  priority, don't postpone them lightly. Tell the user when you find one.
+- The npm ecosystem is configured in `.github/dependabot.yml` (daily), so an npm
+  `build(deps):` PR can be a routine version update or a **security update** opened for one
+  of the repo's security alerts. Tell them apart by looking the package up in the open
+  alerts (`gh api 'repos/{owner}/{repo}/dependabot/alerts?state=open'`). Security updates
+  take priority, don't postpone them lightly. Tell the user when you find one.
 
 ## Argument
 
@@ -105,10 +106,9 @@ Constraints specific to this boundary (see AGENTS.md, section "WASM validator bo
   the JS side must be updated too. A `publiccode-parser-go` bump that compiles does not
   guarantee that the JS-side parsing is still correct.
 - A `publiccode-parser-go` bump can bring **a new version of the publiccode.yml standard**.
-  The supported version is written in two places that must stay in sync:
-  `publiccodeYml.latestVersion` in `package.json` and `LATEST_VERSION` in
-  `src/app/contents/publiccode.ts`. `src/app/contents/publiccode.spec.ts` fails if they
-  diverge — **which is why `npm run test` is not optional here.**
+  The version the editor uses is `publiccodeYml.latestVersion` in `package.json`: it must
+  match the latest version the parser supports. The editor is deliberately kept at 0.7
+  (parser 5.4.3): **don't move to a parser that supports 0.8 unless the user asks for it.**
 - After the build, try a real validation in the app (the `run-publiccode-editor` skill): the
   WASM is the one piece no unit test covers.
 

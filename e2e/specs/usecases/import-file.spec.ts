@@ -1,5 +1,11 @@
 import YAML from "yaml";
-import { sampleBuffer, sampleFile, WITH_WARNINGS_KEYS } from "../../data/files";
+import {
+  sampleBuffer,
+  sampleFile,
+  VALID_SAMPLES,
+  WITH_WARNINGS_KEYS,
+  type SampleFile,
+} from "../../data/files";
 import { FormDriver } from "../../support/form-driver";
 import { expect, test } from "../../support/test";
 
@@ -8,23 +14,38 @@ import { expect, test } from "../../support/test";
 const IMPORTED = "File imported successfully";
 const LOAD_ERROR = "Error loading yaml";
 
-const VALID = YAML.parse(sampleBuffer("valid").toString()) as { name: string };
+/** The content of a sample file, to compare the form and the preview with. */
+const parseSample = (sample: SampleFile) =>
+  YAML.parse(sampleBuffer(sample).toString()) as { name: string };
 
-test("imports a valid file", async ({ editorPage }) => {
-  await editorPage.importFile(sampleFile("valid"));
+for (const { version, sample, warnings } of VALID_SAMPLES) {
+  test(`imports a valid ${version} file`, async ({ editorPage }) => {
+    const valid = parseSample(sample);
+    await editorPage.importFile(sampleFile(sample));
 
-  await expect(editorPage.notification(IMPORTED)).toBeVisible();
-  expect(await editorPage.previewObject()).toEqual(VALID);
-  await expect(editorPage.field("name")).toHaveValue(VALID.name);
-});
+    await expect(editorPage.notification(IMPORTED)).toBeVisible();
+    expect(await editorPage.previewObject()).toEqual({
+      ...valid,
+      publiccodeYmlVersion: version,
+    });
+    await expect(editorPage.field("name")).toHaveValue(valid.name);
+  });
 
-test("a valid file shows no warnings", async ({ editorPage }) => {
-  await editorPage.importFile(sampleFile("valid"));
+  test(`a valid ${version} file shows ${warnings.length ? "only the version warning" : "no warnings"}`, async ({
+    editorPage,
+  }) => {
+    await editorPage.importFile(sampleFile(sample));
 
-  await expect(editorPage.notification(IMPORTED)).toBeVisible();
-  await expect(editorPage.warningBox).toHaveCount(0);
-  await expect(editorPage.warningItems).toHaveCount(0);
-});
+    await expect(editorPage.notification(IMPORTED)).toBeVisible();
+    if (warnings.length) {
+      await editorPage.expectWarnings(warnings);
+    } else {
+      await expect(editorPage.warningBox).toHaveCount(0);
+    }
+    // `expectWarnings` allows other items: the count rules them out.
+    await expect(editorPage.warningItems).toHaveCount(warnings.length);
+  });
+}
 
 test("a file with warnings lists them", async ({ editorPage }) => {
   await editorPage.importFile(sampleFile("with-warnings"));
@@ -40,34 +61,41 @@ test("malformed YAML is reported", async ({ editorPage }) => {
   await expect(editorPage.notification(IMPORTED)).toHaveCount(0);
 });
 
-test.describe("with the form already filled in", () => {
-  const TYPED_NAME = "Typed by hand";
+for (const { version, sample } of VALID_SAMPLES) {
+  test.describe(`importing a ${version} file with the form already filled in`, () => {
+    const TYPED_NAME = "Typed by hand";
 
-  test.beforeEach(async ({ editorPage }) => {
-    await new FormDriver(editorPage).text("name", TYPED_NAME);
-    await editorPage.importFile(sampleFile("valid"));
-    await expect(editorPage.resetModal).toBeVisible();
+    test.beforeEach(async ({ editorPage }) => {
+      await new FormDriver(editorPage).text("name", TYPED_NAME);
+      await editorPage.importFile(sampleFile(sample));
+      await expect(editorPage.resetModal).toBeVisible();
+    });
+
+    test("confirming replaces the form with the file", async ({
+      editorPage,
+      page,
+    }) => {
+      await page.getByTestId("reset-confirm-submit").click();
+
+      await expect(editorPage.resetModal).toBeHidden();
+      await expect(editorPage.notification(IMPORTED)).toBeVisible();
+      await expect(editorPage.field("name")).toHaveValue(
+        parseSample(sample).name,
+      );
+    });
+
+    test("cancelling leaves the form unchanged", async ({
+      editorPage,
+      page,
+    }) => {
+      await page.getByTestId("reset-confirm-cancel").click();
+
+      await expect(editorPage.resetModal).toBeHidden();
+      await expect(editorPage.field("name")).toHaveValue(TYPED_NAME);
+      await expect(editorPage.notification(IMPORTED)).toHaveCount(0);
+    });
   });
-
-  test("confirming replaces the form with the file", async ({
-    editorPage,
-    page,
-  }) => {
-    await page.getByTestId("reset-confirm-submit").click();
-
-    await expect(editorPage.resetModal).toBeHidden();
-    await expect(editorPage.notification(IMPORTED)).toBeVisible();
-    await expect(editorPage.field("name")).toHaveValue(VALID.name);
-  });
-
-  test("cancelling leaves the form unchanged", async ({ editorPage, page }) => {
-    await page.getByTestId("reset-confirm-cancel").click();
-
-    await expect(editorPage.resetModal).toBeHidden();
-    await expect(editorPage.field("name")).toHaveValue(TYPED_NAME);
-    await expect(editorPage.notification(IMPORTED)).toHaveCount(0);
-  });
-});
+}
 
 test.describe("on Linux", () => {
   // The "Desktop Chrome" device sends a Windows user agent, and `isYamlFile`
@@ -77,9 +105,13 @@ test.describe("on Linux", () => {
       "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
   });
 
-  test("a file with an empty MIME type is imported", async ({ editorPage }) => {
-    await editorPage.importFile(sampleFile("valid", ""));
+  for (const { version, sample } of VALID_SAMPLES) {
+    test(`a ${version} file with an empty MIME type is imported`, async ({
+      editorPage,
+    }) => {
+      await editorPage.importFile(sampleFile(sample, ""));
 
-    await expect(editorPage.notification(IMPORTED)).toBeVisible();
-  });
+      await expect(editorPage.notification(IMPORTED)).toBeVisible();
+    });
+  }
 });
