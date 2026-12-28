@@ -6,6 +6,7 @@ import {
   useFormContext,
 } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { useFieldLabels } from "../lib/useFieldLabels";
 import { Multiselect } from "react-widgets";
 import { Filter } from "react-widgets/Filter";
 import { RequiredDeep } from "type-fest";
@@ -60,8 +61,7 @@ export default function EditorMultiselect<
     }
   }, [value, filteredValue, onChange]);
 
-  const label = t(`publiccodeyml.${fieldName}.label`);
-  const description = t(`publiccodeyml.${fieldName}.description`);
+  const { label, description } = useFieldLabels(fieldName);
   const errorMessage = get(errors, `${fieldName}.message`);
 
   const inputRef = useRef<HTMLInputElement>(null);
