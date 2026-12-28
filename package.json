@@ -92,7 +92,7 @@
     "@playwright/test": "^1.65.1",
     "@swc/core": "^1.16.32",
     "@swc/jest": "^0.2.39",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@types/golang-wasm-exec": "^1.15.2",
     "@types/jest": "^30.0.0",
     "@types/js-yaml": "^4.0.9",
