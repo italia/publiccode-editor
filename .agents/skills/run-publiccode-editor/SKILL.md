@@ -11,7 +11,7 @@ repo root.
 
 ## Prerequisites
 
-Node 24 and Go 1.26 on PATH (Go builds `public/main.wasm`). Already present in
+Node 24 and Go 1.26.0 on PATH (Go builds `public/main.wasm`). Already present in
 this devcontainer (`.devcontainer/devcontainer.json` pins Go 1.26.0, Node 24); no
 apt packages needed.
 
