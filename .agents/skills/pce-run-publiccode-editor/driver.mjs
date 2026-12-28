@@ -3,7 +3,7 @@
 // (pipe a heredoc, or run under tmux for interactive use) and drives a
 // Playwright Chromium against a running dev/preview server.
 //
-//   node .agents/skills/run-publiccode-editor/driver.mjs [baseURL] <<'EOF'
+//   node .agents/skills/pce-run-publiccode-editor/driver.mjs [baseURL] <<'EOF'
 //   open
 //   fill name My Software
 //   generate
