@@ -105,9 +105,9 @@ Constraints specific to this boundary (see AGENTS.md, section "WASM validator bo
   the JS side must be updated too. A `publiccode-parser-go` bump that compiles does not
   guarantee that the JS-side parsing is still correct.
 - A `publiccode-parser-go` bump can bring **a new version of the publiccode.yml standard**.
-  The version the editor uses is `publiccodeYml.latestVersion` in `package.json`: it is not
-  bumped automatically and no test fails if it lags behind the parser, so **ask the user
-  whether to raise it.**
+  The version the editor uses is `publiccodeYml.latestVersion` in `package.json`: it must
+  match the latest version the parser supports. The editor is deliberately kept at 0.7
+  (parser 5.4.3): **don't move to a parser that supports 0.8 unless the user asks for it.**
 - After the build, try a real validation in the app (the `run-publiccode-editor` skill): the
   WASM is the one piece no unit test covers.
 

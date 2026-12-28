@@ -1,3 +1,4 @@
+import { latestVersion } from "../contents/latestVersion";
 import { formSchemaFor, hasField, isDeprecated } from "./formSchema";
 
 describe("form schema", () => {
@@ -19,6 +20,10 @@ describe("form schema", () => {
     expect(isDeprecated("0.7.0", "it.piattaforme.spid")).toBe(true);
     expect(isDeprecated("0.5.0", "it.piattaforme.spid")).toBe(false);
     expect(isDeprecated("0.5.0", "it.riuso.codiceIPA")).toBe(true);
+  });
+
+  it("takes \"0\" as the editor's latest version, not the library's", () => {
+    expect(formSchemaFor("0").version).toBe(latestVersion());
   });
 
   it("uses the closest older schema for versions without one", () => {

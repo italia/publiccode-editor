@@ -34,8 +34,9 @@ npx jest -t "test name"                       # run a single test by name
 
 - Building/running requires **Go** (1.26.x) on PATH in addition to Node 24, because the
   `publiccode.yml` schema validator is a Go library compiled to WebAssembly
-  (`src/wasm/main.go`, using `github.com/publiccodeyml/libpubliccode/v5`, the successor
-  of publiccode-parser-go). If Go isn't available, `npm run dev`/`build` will fail at
+  (`src/wasm/main.go`, using `github.com/italia/publiccode-parser-go/v5`, pinned to
+  5.4.3, the last release that stops at publiccode.yml 0.7; its successor is
+  libpubliccode). If Go isn't available, `npm run dev`/`build` will fail at
   the WASM step. With
   `VITE_VALIDATOR=ajv` (environment or `.env*`, resolved like Vite does by
   `scripts/buildWasm.ts --if-needed`) the WASM isn't built and Go isn't needed.
@@ -50,7 +51,7 @@ npx jest -t "test name"                       # run a single test by name
   `npm run build:licenses`. `src/generated/providers-oembed.json` is committed and
   not touched by the build; refresh it by hand with `npm run build:providers-oembed`
   (`scripts/getProvidersOembed.ts`). If either is missing, imports of it will fail.
-- `e2e/fixtures/` holds the NoNetwork test fixtures of `libpubliccode`, vendored
+- `e2e/fixtures/` holds the NoNetwork test fixtures of the parser, vendored
   and committed, pinned to the parser version in `src/wasm/go.mod`. Never edit them by
   hand: regenerate with `npm run e2e:fixtures` (`scripts/fetchFixtures.ts`).
   `scripts/fixtures-source.spec.ts` fails while `e2e/fixtures/SOURCE.json` and `go.mod`
@@ -157,7 +158,7 @@ Country packages come from publiccode-json-schema, identified by
 ISO 3166-1 alpha-3 ids (`ita`). The standard `IT:` section (package `ita`) has
 its hand-written UI in `Editor.tsx`. Experimental sections (a package's own,
 keyed by its id, e.g. `nld:`) are enabled with `VITE_EXPERIMENTAL_SECTIONS=nld`
-and only with `VITE_VALIDATOR=ajv`, since libpubliccode rejects them:
+and only with `VITE_VALIDATOR=ajv`, since the Go parser rejects them:
 `src/app/lib/initSections.ts` (imported first by `main.tsx`) registers them in
 `src/app/lib/sections.ts`, which the Ajv validator (schema + boolean keys), the
 linter (keeps the section), the settings panel and the country store read.
@@ -169,7 +170,7 @@ aren't supported yet). Labels come from the package's own translations
 ### WASM validator boundary
 
 `src/wasm/main.go` is a separate Go module (build-tagged `js && wasm`) that wraps
-`libpubliccode` and exposes one JS-callable function,
+`publiccode-parser-go` and exposes one JS-callable function,
 `IsPublicCodeYmlValid(yaml, branch, baseUrl)`, returning a Promise that resolves to
 JSON containing the parsed publiccode object, parser errors/warnings, and detected
 schema version. Treat `src/wasm/main.go` and `src/app/validator.ts` as the two halves
@@ -205,8 +206,10 @@ Two couplings are easy to break by accident:
   builds the optional `publiccode-x.y.z` tag from it (and rejects a value that is not a
   plain `x.y.z`), and the editor, which reads `latestVersion()` at runtime
   (`src/app/contents/latestVersion.ts`, set by `lib/initSections.ts`): that field with the
-  WASM validator, the library's `PARSER_LATEST` with `VITE_VALIDATOR=ajv`. It can be older
-  than what libpubliccode supports. `src/app/contents/publiccode.spec.ts` fails if the
+  WASM validator, the library's `PARSER_LATEST` with `VITE_VALIDATOR=ajv`. It must
+  match the latest version of the parser in `src/wasm/go.mod`: the editor stays at 0.7.0
+  for now, so moving to 0.8.0 means switching the module to libpubliccode >= 5.5.0 and
+  raising this field together. `src/app/contents/publiccode.spec.ts` fails if the
   parser or the form schemas don't support it. A new version of the standard comes with a
   new publiccode-schema release.
 

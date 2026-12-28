@@ -1,6 +1,6 @@
 // The publiccode.yml version the editor creates files with and upgrades to.
-// It depends on the validator: with the default WASM validator (libpubliccode)
-// it's publiccodeYml.latestVersion in package.json, which the release workflow
+// It depends on the validator: with the default WASM validator
+// (publiccode-parser-go, up to 0.7.0) it's publiccodeYml.latestVersion in package.json, which the release workflow
 // reads too; with the Ajv validator it's publiccode-schema's PARSER_LATEST.
 //
 // Set once at startup by lib/initSections.ts (imported first by main.tsx),
