@@ -76,8 +76,8 @@ describe("default export (serializeToPublicCode)", () => {
     );
 
     await expect(serializeToPublicCode(stream)).resolves.toEqual({
-      name: "publiccode-editor",
-      url: "https://example.com",
+      publicCode: { name: "publiccode-editor", url: "https://example.com" },
+      source: "name: publiccode-editor\nurl: https://example.com\n",
     });
   });
 
@@ -98,8 +98,8 @@ describe("default export (serializeToPublicCode)", () => {
     const stream = streamFromChunks([chunk1, chunk2]);
 
     await expect(serializeToPublicCode(stream)).resolves.toEqual({
-      name: "Città",
-      url: "https://example.com",
+      publicCode: { name: "Città", url: "https://example.com" },
+      source: "name: Città\nurl: https://example.com\n",
     });
   });
 

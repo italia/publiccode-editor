@@ -4,6 +4,7 @@ import { latestVersion } from "../contents/latestVersion";
 import PublicCode, { UPPERCASE_COUNTRY_MIN_VERSION } from "../contents/publiccode";
 import linter from "../linter";
 import { isVersionAtLeast } from "../semver";
+import { toYaml, updateYaml } from "./update-yaml";
 
 /**
  * Converts country codes in intendedAudience to the case mandated by the
@@ -116,14 +117,17 @@ export const toYamlObject = convertForYamlOutput;
 // Back from that shape to the form's (IT -> it).
 export const fromYamlObject = convertFromYamlInput;
 
-export function getYaml(data: PublicCode): string | null {
+/**
+ * @param source the YAML `data` comes from, if any: what didn't change in it
+ * is kept as it is written there
+ */
+export function getYaml(data: PublicCode, source?: string): string | null {
   console.log("getYaml", data);
   if (!data) {
     return null;
   }
   const converted = convertForYamlOutput(data);
-  // lineWidth: 0 keeps every line as typed, instead of folding long lines
-  return YAML.stringify(converted, { lineWidth: 0 }) as string;
+  return source ? updateYaml(source, converted) : toYaml(converted);
 }
 
 export function useIsMobile(breakpoint = 640) {

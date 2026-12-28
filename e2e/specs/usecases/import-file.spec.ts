@@ -47,6 +47,31 @@ for (const { version, sample, warnings } of VALID_SAMPLES) {
   });
 }
 
+test("the preview keeps the formatting of the file, except for what is edited", async ({
+  editorPage,
+}) => {
+  const source =
+    "# Read by the catalogue\n" +
+    sampleBuffer("valid")
+      .toString()
+      .replace("name: Sample Editor", "name: 'Sample Editor' # display name");
+  await editorPage.importFile({
+    name: "publiccode.yml",
+    mimeType: "application/yaml",
+    buffer: Buffer.from(source),
+  });
+  await expect(editorPage.notification(IMPORTED)).toBeVisible();
+  expect(await editorPage.previewText()).toBe(source);
+
+  await editorPage.field("name").fill("Renamed Editor");
+  await editorPage.validate();
+
+  await editorPage.expectValidationSuccess();
+  await expect
+    .poll(() => editorPage.previewText())
+    .toBe(source.replace("'Sample Editor'", "Renamed Editor"));
+});
+
 test("a file with warnings lists them", async ({ editorPage }) => {
   await editorPage.importFile(sampleFile("with-warnings"));
 

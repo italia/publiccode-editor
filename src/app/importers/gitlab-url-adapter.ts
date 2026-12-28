@@ -1,5 +1,4 @@
-import PublicCode from "../contents/publiccode";
-import { serializeYml } from "../yaml-serializer";
+import { toImportedYaml } from "../yaml-serializer";
 
 const URL_TEMPLATE = `:ORIGIN/api/v4/projects/:ID/repository/files/:FILE_PATH?ref=:BRANCH_NAME`;
 
@@ -52,8 +51,8 @@ export const adaptToGitlabAPIUrl = (url: URL) => {
 export const getContentFromGitlabBodyResponse = async (
   body: ReadableStream,
 ) => {
-  return (await readStreamAsText(body)
+  return await readStreamAsText(body)
     .then(JSON.parse)
     .then(decodingContent)
-    .then(serializeYml)) as Promise<PublicCode>;
+    .then(toImportedYaml);
 };
