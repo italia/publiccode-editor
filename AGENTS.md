@@ -32,7 +32,7 @@ npx jest -t "test name"                       # run a single test by name
 
 ## Constraints
 
-- Building/running requires **Go** (1.26.x) on PATH in addition to Node 24, because the
+- Building/running requires **Go** (1.26.0) on PATH in addition to Node 24, because the
   `publiccode.yml` schema validator is a Go library compiled to WebAssembly
   (`src/wasm/main.go`, using `github.com/italia/publiccode-parser-go/v5`, pinned to
   5.4.3, the last release that stops at publiccode.yml 0.7; its successor is
