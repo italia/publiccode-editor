@@ -25,8 +25,13 @@ const SCHEMAS = {
 
 const indexes = new Map<SchemaVersion, Map<string, FormField>>();
 
+// "0" and no version mean the latest: the editor's, which can be older than the
+// library's.
+const schemaVersion = (version?: string) =>
+  schemaVersionFor(!version || version === "0" ? latestVersion() : version);
+
 const fieldsOf = (version?: string) => {
-  const v = schemaVersionFor(version || latestVersion());
+  const v = schemaVersion(version);
   let index = indexes.get(v);
   if (!index) {
     index = new Map(SCHEMAS[v].fields.map((f) => [f.path, f]));
@@ -37,7 +42,7 @@ const fieldsOf = (version?: string) => {
 };
 
 export const formSchemaFor = (version?: string): FormSchema =>
-  SCHEMAS[schemaVersionFor(version || latestVersion())];
+  SCHEMAS[schemaVersion(version)];
 
 // Editor field names use the lowercase country section (it.riuso.codiceIPA)
 // and no language (genericName): paths in the form schema are

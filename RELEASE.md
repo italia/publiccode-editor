@@ -67,11 +67,12 @@ workflow, on merge:
   than producing a malformed tag;
 - append a line to the notes of the `vX.Y.Z` GitHub release pointing at that tag.
 
-The editor keeps its own copy of that version, `LATEST_VERSION` in
-[`src/app/contents/publiccode.ts`](src/app/contents/publiccode.ts), so adding support for a
-new version of the standard means updating both. They cannot silently drift:
-[`src/app/contents/publiccode.spec.ts`](src/app/contents/publiccode.spec.ts) compares them
-on every pull request.
+The editor reads the same field: with the default WASM validator it is the version new files
+are created with and imported ones are upgraded to
+([`src/app/contents/latestVersion.ts`](src/app/contents/latestVersion.ts)), so adding support
+for a new version of the standard means updating it.
+[`src/app/contents/publiccode.spec.ts`](src/app/contents/publiccode.spec.ts) checks on every
+pull request that the parser and the form schemas support it.
 
 There is **no** separate GitHub release for `publiccode-x.y.z`: it is a plain tag. If the
 tag already exists the step does nothing, so re-running the job is harmless.

@@ -40,7 +40,7 @@ describe("semver test", () => {
     expect(actual041).toBeTruthy();
     expect(actual041).toBeTruthy();
     expect(actual05).toBeTruthy();
-    expect(actual07).toBeTruthy();
+    expect(actual07).toBeFalsy();
     expect(actual08).toBeFalsy();
   });
 

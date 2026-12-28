@@ -1,8 +1,8 @@
 # Vendored test fixtures
 
 The files under `testdata/` come from
-[publiccodeyml/libpubliccode](https://github.com/publiccodeyml/libpubliccode), at `v5.5.1`
-(commit `81d2ad6cd7eec85906d8bbf68dce7ce11b7e0c85`), unmodified, keeping the source tree layout.
+[publiccodeyml/libpubliccode](https://github.com/publiccodeyml/libpubliccode), at `v5.4.3`
+(commit `b3ea08079b3b80d49bc65d8c82d3c4f91286659f`), unmodified, keeping the source tree layout.
 
 They are the fixtures of the parser's `_NoNetwork` tests:
 

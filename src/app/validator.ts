@@ -1,5 +1,6 @@
 import { countries, deprecations } from "publiccode-schema";
 import { VALIDATOR } from "./contents/constants";
+import { latestVersion } from "./contents/latestVersion";
 import { deprecationMessage } from "./lib/deprecationMessages";
 import { experimentalBooleanKeys, experimentalPackages } from "./lib/sections";
 import type { Result } from "./validator/wasm";
@@ -20,10 +21,11 @@ const parse = async (publiccode: string) => {
 
 // Deprecations from publiccode-json-schema, in the user's language: the ones
 // the parser reports too get the translated message on the parser's warning
-// (same key); the others (the 0.8.0 ones, the Italian section in favour of
+// (same key); the others (the Italian section in favour of
 // `supports`) are added.
 function addDeprecations(result: Result, data: unknown): Result {
-  const found = deprecations(data, { countries });
+  // Only up to the version the editor works with: 0.8.0's don't apply to 0.7.0.
+  const found = deprecations(data, { countries, upTo: latestVersion() });
   const reported = new Map(
     found.filter((d) => d.parser).map((d) => [d.key, d]),
   );

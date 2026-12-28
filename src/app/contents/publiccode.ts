@@ -1,4 +1,3 @@
-import { PARSER_LATEST } from "publiccode-schema";
 import categories from "./categories";
 import developmentStatus from "./developmentStatus";
 import { latestVersion } from "./latestVersion";
@@ -6,12 +5,6 @@ import maintenanceTypes from "./maintenanceTypes";
 import scopes from "./scopes";
 import softwareTypes from "./softwareTypes";
 
-// The version of the default build (WASM validator, libpubliccode): 0.8.0.
-// The release workflow reads the same from package.json's
-// publiccodeYml.latestVersion (publiccode.spec.ts keeps them equal). At runtime
-// the editor uses latestVersion(), which with VITE_VALIDATOR=ajv is the
-// library's LATEST_SUPPORTED.
-export const LATEST_VERSION = PARSER_LATEST;
 export const IT_COUNTRY_EXTENSION_VERSION = "1.0";
 
 // Since 0.5.0 country section keys (IT:) and ISO 3166-1 alpha-2 codes are
