@@ -1,4 +1,8 @@
-on: [pull_request, push]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 
 jobs:
   test:
@@ -10,8 +14,31 @@ jobs:
           node-version: 24
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.25.0'
+          go-version: '1.26.0'
       - run: npm ci
       - run: npm run build
       - run: npm run lint
       - run: npm run test
+
+      # e2e (specs/add-e2e/spec.md §3.5). Reuses the dist/ built above; the
+      # country-italy project's webServer builds dist-italy on its own.
+      - name: Get Playwright version
+        id: playwright-version
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e:typecheck
+      - run: npm run e2e
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

@@ -45,6 +45,7 @@ export const PubliccodeYmlLanguages = (): JSX.Element => {
   return (
     <div className="language-switcher">
       <Multiselect
+        data-testid="languages-select"
         onChange={handleChange}
         data={allLangs() as Language[]}
         dataKey="value"

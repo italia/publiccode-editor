@@ -59,7 +59,7 @@ export default function EditorContractors(): JSX.Element {
             </thead>
             <tbody>
               {fields.map(({ id }, index) => (
-                <tr key={id}>
+                <tr key={id} data-testid={`contractors-item-${index}`}>
                   <th scope="row">{index + 1}</th>
                   {subfields.map((subfield) => {
                     const { ref, ...reg } = register(
@@ -96,6 +96,7 @@ export default function EditorContractors(): JSX.Element {
                       color="link"
                       icon
                       onClick={() => remove(index)}
+                      testId={`contractors-remove-${index}`}
                       size="xs"
                     >
                       <Icon icon="it-delete" size="sm" title="Remove feature" />
@@ -108,6 +109,7 @@ export default function EditorContractors(): JSX.Element {
         )}
         <Button
           color="primary"
+          testId="contractors-add"
           onClick={() =>
             append({ name: "", until: "", email: "", website: "" })
           }

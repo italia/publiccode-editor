@@ -1,0 +1,29 @@
+publiccodeYmlVersion: "0.7.0"
+name: Gestione Pratiche Città
+url: https://github.com/example/gestione-pratiche.git
+platforms:
+  - web
+developmentStatus: stable
+softwareType: standalone/web
+description:
+  en:
+    shortDescription: Pratiche, città e attività — façade, Grüße, 日本語
+    longDescription: >-
+      Gestione Pratiche Città is a sample application used by the end-to-end
+      tests of publiccode-editor to check that non-ASCII text survives an
+      import: accented letters (à è é ì ò ù), German (ß ü ö), French (ç œ),
+      CJK (日本語, 中文) and symbols (€ — “quotes”).
+    features:
+      - Gestione delle attività
+      - Übersicht der Anträge
+legal:
+  license: AGPL-3.0-or-later
+maintenance:
+  type: internal
+  contacts:
+    - name: Zoë Ñúñez
+      email: zoe@example.org
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - en

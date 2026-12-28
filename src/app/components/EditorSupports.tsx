@@ -50,7 +50,7 @@ export default function EditorSupports(): JSX.Element {
             </thead>
             <tbody>
               {fields.map(({ id }, index) => (
-                <tr key={id}>
+                <tr key={id} data-testid={`supports-item-${index}`}>
                   <th scope="row">{index + 1}</th>
                   <td className="w-100">
                     <Controller
@@ -98,6 +98,7 @@ export default function EditorSupports(): JSX.Element {
                       color="link"
                       icon
                       onClick={() => remove(index)}
+                      testId={`supports-remove-${index}`}
                       size="xs"
                     >
                       <Icon
@@ -114,6 +115,7 @@ export default function EditorSupports(): JSX.Element {
         )}
         <Button
           color="primary"
+          testId="supports-add"
           onClick={() => append({ ...defaultSupport })}
         >
           {t("editor.form.addnew")}

@@ -32,19 +32,23 @@ describe("yaml upload helper functions tests", () => {
       testFactory("application/json", false);
     });
 
-    it("should return true if mime type is empty and file is on Windows with .yml extension", () => {
-      jest.spyOn(navigator, "userAgent", "get").mockReturnValue("Windows");
+    it("should return true if mime type is empty and file has .yml extension", () => {
       testFactory("", true, "publiccode.yml");
     });
 
-    it("should return true if mime type is empty and file is on Windows with .yaml extension", () => {
-      jest.spyOn(navigator, "userAgent", "get").mockReturnValue("Windows");
+    it("should return true if mime type is empty and file has .yaml extension", () => {
       testFactory("", true, "publiccode.yaml");
     });
 
-    it("should return false if mime type is empty and file is on Windows with a non-YAML extension", () => {
-      jest.spyOn(navigator, "userAgent", "get").mockReturnValue("Windows");
+    it("should return false if mime type is empty and file has a non-YAML extension", () => {
       testFactory("", false, "publiccode.json");
+    });
+
+    it("should return true if mime type is empty and file has .yml extension outside Windows", () => {
+      jest
+        .spyOn(navigator, "userAgent", "get")
+        .mockReturnValue("Mozilla/5.0 (X11; Linux x86_64)");
+      testFactory("", true, "publiccode.yml");
     });
   });
 

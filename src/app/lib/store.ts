@@ -1,11 +1,11 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { Warning } from "../components/WarningBox";
-import { experimentalPackages } from "./sections";
 import {
   DEFAULT_COUNTRY_SECTIONS,
   FALLBACK_LANGUAGE,
 } from "../contents/constants";
+import * as countrySection from "../contents/countrySpecificSection";
 
 // "italy" is the standard IT section; any other value is the id of a country
 // package with an enabled experimental section (lib/sections.ts).
@@ -160,57 +160,31 @@ export const useWarningStore = create<WarningStore>()(
   ),
 );
 
-const initializeCountrySections = (): CountrySection[] => {
-  if (typeof window !== "undefined") {
-    const queryParamsStore = useQueryParamsStore.getState();
-    const countryParam = queryParamsStore.getQueryParam("countrySpecific");
+const syncCountryParam = (value: CountrySection) => {
+  const queryParamsStore = useQueryParamsStore.getState();
+  const param = countrySection.queryParamFor(value, DEFAULT_COUNTRY_SECTIONS);
 
-    if (
-      countryParam === "all" ||
-      countryParam === "italy" ||
-      experimentalPackages().some((c) => c.id === countryParam)
-    ) {
-      return [countryParam as CountrySection];
-    } else {
-      return DEFAULT_COUNTRY_SECTIONS.split(",") as CountrySection[];
-    }
+  if (param === null) {
+    queryParamsStore.removeQueryParam("countrySpecific");
+  } else {
+    queryParamsStore.setQueryParam("countrySpecific", param);
   }
-
-  return DEFAULT_COUNTRY_SECTIONS.split(",") as CountrySection[];
 };
 
-export const useCountryStore = create<CountryStore>()((set) => {
-  const queryParamsStore = useQueryParamsStore.getState();
-
-  return {
-    countrySections: initializeCountrySections(),
-    setCountrySections: (value: CountrySection[]) => {
-      set(() => ({ countrySections: value }));
-
-      const currentValue = value[0] || "none";
-
-      if (currentValue === "none") {
-        queryParamsStore.removeQueryParam("countrySpecific");
-      } else {
-        queryParamsStore.setQueryParam("countrySpecific", currentValue);
-      }
-    },
-    resetCountrySections: () => {
-      const defaultSections = DEFAULT_COUNTRY_SECTIONS.split(
-        ",",
-      ) as CountrySection[];
-
-      set(() => ({
-        countrySections: defaultSections,
-      }));
-
-      const currentValue = defaultSections[0] || "none";
-
-      if (currentValue === "none") {
-        queryParamsStore.removeQueryParam("countrySpecific");
-      } else {
-        queryParamsStore.setQueryParam("countrySpecific", currentValue);
-      }
-    },
-  };
-});
+export const useCountryStore = create<CountryStore>()((set) => ({
+  countrySections: countrySection.initialSections(
+    typeof window !== "undefined"
+      ? useQueryParamsStore.getState().getQueryParam("countrySpecific")
+      : null,
+    DEFAULT_COUNTRY_SECTIONS,
+  ),
+  setCountrySections: (value: CountrySection[]) => {
+    set(() => ({ countrySections: value }));
+    syncCountryParam(value[0] || "none");
+  },
+  resetCountrySections: () => {
+    const defaultSections = countrySection.parse(DEFAULT_COUNTRY_SECTIONS);
+    set(() => ({ countrySections: defaultSections }));
+    syncCountryParam(defaultSections[0] || "none");
+  },
+}));

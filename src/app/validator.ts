@@ -1,5 +1,7 @@
-import { countries, deprecations } from "../vendor/publiccode-schema/src";
+import { countries, deprecations } from "publiccode-schema";
 import { VALIDATOR } from "./contents/constants";
+import { deprecationMessage } from "./lib/deprecationMessages";
+import { experimentalBooleanKeys, experimentalPackages } from "./lib/sections";
 import type { Result } from "./validator/wasm";
 
 interface ValidatorParams {
@@ -16,24 +18,40 @@ const parse = async (publiccode: string) => {
   return YAML.parse(publiccode) as unknown;
 };
 
-// Deprecations the parser doesn't report (the 0.8.0 ones, the Italian
-// section in favour of `supports`), from publiccode-json-schema.
+// Deprecations from publiccode-json-schema, in the user's language: the ones
+// the parser reports too get the translated message on the parser's warning
+// (same key); the others (the 0.8.0 ones, the Italian section in favour of
+// `supports`) are added.
 function addDeprecations(result: Result, data: unknown): Result {
-  const extra = deprecations(data, { countries })
+  const found = deprecations(data, { countries });
+  const reported = new Map(
+    found.filter((d) => d.parser).map((d) => [d.key, d]),
+  );
+
+  const warnings = result.warnings.map((w) => {
+    const d = reported.get(w.key);
+    return d ? { ...w, description: deprecationMessage(d) } : w;
+  });
+  const extra = found
     .filter((d) => !d.parser)
     .map((d) => ({
       key: d.key,
-      description: `${d.message} (deprecated since publiccode.yml ${d.since})`,
+      description: deprecationMessage(d),
       line: 0,
       column: 0,
     }));
 
-  return { ...result, warnings: [...result.warnings, ...extra] };
+  return { ...result, warnings: [...warnings, ...extra] };
 }
 
-// VITE_VALIDATOR picks the implementation: "wasm" (publiccode-parser-go
-// compiled to WebAssembly, the default) or "ajv" (JSON Schema). Each one is
-// loaded only when selected, so the Ajv build doesn't download main.wasm.
+// VITE_VALIDATOR picks the implementation: "wasm" (libpubliccode
+// compiled to WebAssembly, the default) or "ajv" (the JSON Schema validator of
+// the publiccode-schema package, with the enabled experimental sections). Each
+// one is loaded only when selected, so the Ajv build doesn't download main.wasm.
+// The WASM one starts loading with the app, not at the first validation:
+// main.wasm is large, and the e2e tests wait for IsPublicCodeYmlValid on load.
+const wasm = VALIDATOR === "ajv" ? undefined : import("./validator/wasm");
+
 export const validator = async ({
   publiccode,
   data,
@@ -42,14 +60,18 @@ export const validator = async ({
 }: ValidatorParams): Promise<Result> => {
   if (VALIDATOR === "ajv") {
     const [{ validate }, input] = await Promise.all([
-      import("./validator/ajv"),
+      import("publiccode-schema/validator"),
       data === undefined ? parse(publiccode) : Promise.resolve(data),
     ]);
+    const result = validate(input, {
+      countries: experimentalPackages(),
+      booleanKeys: experimentalBooleanKeys(),
+    });
 
-    return addDeprecations(validate(input) as Result, input);
+    return addDeprecations(result as Result, input);
   }
 
-  const { validateWasm } = await import("./validator/wasm");
+  const { validateWasm } = await (wasm ?? import("./validator/wasm"));
   const [result, input] = await Promise.all([
     validateWasm({ publiccode, branch, baseURL }),
     data === undefined ? parse(publiccode) : Promise.resolve(data),

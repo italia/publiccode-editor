@@ -13,6 +13,7 @@ import {
   useFormContext,
 } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { useFieldLabels } from "../lib/useFieldLabels";
 import { RequiredDeep } from "type-fest";
 import PublicCode, {
   PublicCodeWithDeprecatedFields,
@@ -41,13 +42,12 @@ export default function EditorInput<
   const { t } = useTranslation();
   const buttonRef = useRef<HTMLButtonElement>(null);
 
-  const label = t(`publiccodeyml.${fieldName}.label`);
-  const description = t(`publiccodeyml.${fieldName}.description`);
+  const { label, description } = useFieldLabels(fieldName);
 
   const Tag = textarea ? TextArea : Input;
 
   return (
-    <div>
+    <div data-testid={`field-error-${fieldName}`}>
       <div className="position-relative">
         <label className="description-label active" htmlFor={name}>
           {`${label}${required ? " *" : ""}${

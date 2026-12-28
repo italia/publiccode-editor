@@ -155,6 +155,7 @@ export default function EditorVideos({ lang }: Props): JSX.Element {
               {videos.map((video, index) => (
                 <div
                   key={`${video}-${index}`}
+                  data-testid={`videos-item-${index}`}
                   className="d-flex justify-content-between align-items-center border-bottom ps-2"
                 >
                   <div className="d-flex align-items-center py-2">
@@ -177,6 +178,7 @@ export default function EditorVideos({ lang }: Props): JSX.Element {
                     color="link"
                     icon
                     onClick={() => remove(video)}
+                    testId={`videos-remove-${index}`}
                     size="lg"
                     className="p-0"
                     aria-label={`Remove ${video}`}
@@ -223,6 +225,7 @@ export default function EditorVideos({ lang }: Props): JSX.Element {
               color="primary"
               disabled={current.trim() === "" || !isValidUrl}
               onClick={add}
+              testId="videos-add"
             >
               {t("editor.form.add")}
             </Button>

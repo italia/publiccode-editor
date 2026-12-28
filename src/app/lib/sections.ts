@@ -1,16 +1,18 @@
 // Experimental country sections: sections of a country package of
 // publiccode-json-schema that the standard doesn't define (e.g. `nld:`).
-// publiccode-parser-go rejects them as unknown keys, so they can only be
+// libpubliccode (the WASM validator) rejects them as unknown keys, so they can only be
 // enabled with the Ajv validator (VITE_EXPERIMENTAL_SECTIONS, read in
 // main.tsx); the IT section is standard and has its own UI.
 import {
   countries,
   type CountryExtension,
+  type CountrySection,
   type FormSchema,
   schemaVersionFor,
   sectionsFormSchema,
-} from "../../vendor/publiccode-schema/src";
-import type { JSONSchema } from "../../vendor/publiccode-schema/src/countries/types";
+} from "publiccode-schema";
+
+type JSONSchema = CountrySection["schema"];
 
 let enabled: CountryExtension[] = [];
 let booleanKeys = new Set<string>();
@@ -58,6 +60,8 @@ export const experimentalSectionKeys = () =>
 // The keys typed as booleans in the enabled sections, so that the Ajv
 // validator doesn't stringify their values.
 export const isExperimentalBooleanKey = (key: string) => booleanKeys.has(key);
+// For the library's validate(): the boolean keys of the enabled sections.
+export const experimentalBooleanKeys = () => [...booleanKeys];
 
 function booleanKeysOf(packages: CountryExtension[]): string[] {
   const keys: string[] = [];

@@ -223,12 +223,20 @@ export default function UploadPanel({ onBack }: { onBack: () => void }) {
           <TabContainer defaultActiveKey="file">
             <TabNav className="d-flex justify-content-center">
               <TabNavItem>
-                <TabNavLink disabled={!!url} eventKey="file">
+                <TabNavLink
+                  disabled={!!url}
+                  eventKey="file"
+                  testId="upload-tab-file"
+                >
                   {t("editor.upload.file")}
                 </TabNavLink>
               </TabNavItem>
               <TabNavItem>
-                <TabNavLink disabled={!!file} eventKey="url">
+                <TabNavLink
+                  disabled={!!file}
+                  eventKey="url"
+                  testId="upload-tab-url"
+                >
                   {t("editor.upload.remote")}
                 </TabNavLink>
               </TabNavItem>
@@ -250,6 +258,7 @@ export default function UploadPanel({ onBack }: { onBack: () => void }) {
                     type="file"
                     accept=".yml, .yaml"
                     onChange={handleFileChange}
+                    testId="upload-file-input"
                   />
                   <Row
                     className="upload-panel__file-actions mt-3"
@@ -261,6 +270,7 @@ export default function UploadPanel({ onBack }: { onBack: () => void }) {
                         color="primary"
                         type="button"
                         onClick={() => inputRef.current?.click()}
+                        testId="upload-browse"
                       >
                         <Icon color="white" icon="it-file" />
                         <span>{t("editor.browse")}</span>
@@ -277,6 +287,7 @@ export default function UploadPanel({ onBack }: { onBack: () => void }) {
                         className="upload-panel__reset-selection-btn"
                         aria-label={t("editor.form.reset.button")}
                         onClick={clearFileSelection}
+                        data-testid="upload-file-reset"
                       >
                         <Icon color="white" icon="it-close" size="sm" />
                         <span>{t("editor.form.reset.button")}</span>
@@ -292,6 +303,7 @@ export default function UploadPanel({ onBack }: { onBack: () => void }) {
                         className="upload-panel__file-action-btn"
                         type="submit"
                         color="primary"
+                        testId="upload-file-submit"
                       >
                         <Icon color="white" icon="it-upload" />
                         <span>{t("editor.import")}</span>
@@ -317,6 +329,7 @@ export default function UploadPanel({ onBack }: { onBack: () => void }) {
                         onChange={handleUrlChange}
                         type="url"
                         value={url}
+                        data-testid="upload-url-input"
                       />
                     </InputGroup>
                   </Row>
@@ -332,11 +345,17 @@ export default function UploadPanel({ onBack }: { onBack: () => void }) {
                         textField="text"
                         className="w-100"
                         placeholder={t("editor.selectSource")}
+                        data-testid="upload-source"
                       />
                     </Row>
                   )}
                   <Row className="mt-4">
-                    <Button type="submit" color="primary" disabled={!url}>
+                    <Button
+                      type="submit"
+                      color="primary"
+                      disabled={!url}
+                      testId="upload-url-submit"
+                    >
                       <Icon color="white" icon="it-upload" />
                       <span>{t("editor.import")}</span>
                     </Button>
@@ -362,6 +381,7 @@ export default function UploadPanel({ onBack }: { onBack: () => void }) {
           type="button"
           className="position-absolute start-0"
           onClick={onBack}
+          testId="upload-back"
         >
           <div className="d-flex gap-2 justify-content-center align-items-center ms-4">
             <Icon color="white" icon="it-arrow-left" size="sm" />

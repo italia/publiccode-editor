@@ -4,7 +4,7 @@ import {
   useController,
   useFormContext,
 } from "react-hook-form";
-import { useTranslation } from "react-i18next";
+import { useFieldLabels } from "../lib/useFieldLabels";
 import { Combobox } from "react-widgets";
 import { Filter } from "react-widgets/Filter";
 import { RequiredDeep } from "type-fest";
@@ -28,10 +28,8 @@ export default function EditorSelect<
     control,
     name: fieldName,
   });
-  const { t } = useTranslation();
 
-  const label = t(`publiccodeyml.${fieldName}.label`);
-  const description = t(`publiccodeyml.${fieldName}.description`);
+  const { label, description } = useFieldLabels(fieldName);
   const errorMessage = get(errors, `${fieldName}.message`);
 
   return (
@@ -56,7 +54,10 @@ export default function EditorSelect<
       />
       <small className="form-text">{description}</small>
       {errorMessage && (
-        <div className="form-feedback just-validate-error-label">
+        <div
+          className="form-feedback just-validate-error-label"
+          data-testid={`field-error-${fieldName}`}
+        >
           {errorMessage}
         </div>
       )}

@@ -25,11 +25,20 @@ dist-ssr
 *.sw?
 
 .env
-src/generated
+src/generated/licenses.json
 *.tsbuildinfo
 # Local Netlify folder
 .netlify
-.claude
+.claude/*
+!.claude/skills
 coverage/
+# Playwright
+dist-italy
+playwright-report/
+test-results/
+blob-report/
+
+# Go toolchain downloaded by the Vercel install command
+.go/
 # Machine-readable output of scripts/parity.ts
 docs/parity-report.json

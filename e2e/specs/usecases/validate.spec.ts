@@ -1,0 +1,70 @@
+import {
+  INVALID_FIELD_KEYS,
+  sampleFile,
+  WITH_WARNINGS_KEYS,
+  type SampleFile,
+} from "../../data/files";
+import type { EditorPage } from "../../support/editor-page";
+import { expect, test } from "../../support/test";
+
+// Validating an imported publiccode.yml (spec §6.5, issue #691).
+//
+// Errors only appear after Validate: importing shows warnings only (spec §2.2).
+// The expected results assume the validator as built in src/wasm/main.go,
+// which runs with `DisableNetwork: true` (spec §2.1): the valid and
+// with-warnings files point at repositories that do not exist. Should the
+// parser ever reach the network, its requests go through the browser and the
+// `networkGuard` fixture fails the test.
+
+const IMPORTED = "File imported successfully";
+
+const importAndValidate = async (
+  editorPage: EditorPage,
+  sample: SampleFile,
+): Promise<void> => {
+  await editorPage.importFile(sampleFile(sample));
+  await expect(editorPage.notification(IMPORTED)).toBeVisible();
+  await editorPage.validate();
+};
+
+// Canary (spec §2.3, B2): without the WASM, Validate reports success on any
+// file. This complements canary.spec.ts, which covers an empty form.
+test("an imported invalid file produces validation errors from the WASM validator", async ({
+  editorPage,
+}) => {
+  await importAndValidate(editorPage, "invalid");
+
+  await expect(editorPage.validationErrors).toBeVisible();
+  await expect(editorPage.validationSuccess).toHaveCount(0);
+});
+
+test("a valid file passes validation", async ({ editorPage }) => {
+  await importAndValidate(editorPage, "valid");
+
+  await editorPage.expectValidationSuccess();
+});
+
+test("an invalid file reports its errors on the fields and in the notification", async ({
+  editorPage,
+}) => {
+  await importAndValidate(editorPage, "invalid");
+
+  // The missing `url` also leaves the parser without a base URL, which it
+  // reports as an error without a key: listed in the notification.
+  await editorPage.expectValidationErrors({
+    fields: INVALID_FIELD_KEYS,
+    generic: 1,
+  });
+  expect(await editorPage.genericErrors()).toEqual([
+    expect.stringContaining("no baseURL set"),
+  ]);
+});
+
+test("a file with warnings passes validation and keeps its warnings", async ({
+  editorPage,
+}) => {
+  await importAndValidate(editorPage, "with-warnings");
+
+  await editorPage.expectValidationSuccess();
+  await editorPage.expectWarnings(WITH_WARNINGS_KEYS);
+});
