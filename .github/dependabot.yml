@@ -17,6 +17,12 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    groups:
+      # released together, with peer dependencies on each other's version
+      typescript-eslint:
+        patterns:
+          - "typescript-eslint"
+          - "@typescript-eslint/*"
     ignore:
       # design-react-kit and react-widgets still call findDOMNode, removed in React 19
       - dependency-name: "react"
