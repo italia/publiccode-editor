@@ -26,13 +26,18 @@ export default function EditorContractors(): JSX.Element {
     name: fieldName,
   });
   const { t } = useTranslation();
+  // Error on the list itself, e.g. when it is empty. React Hook Form moves it to
+  // `root` when it validates again after a row is added or removed.
+  const errorMessage =
+    get(errors, `${fieldName}.message`) ??
+    get(errors, `${fieldName}.root.message`);
 
   return (
     <div className="form-group">
       <fieldset>
         <div className="position-relative">
           <legend className="editor-subsection-title">
-            {t(`publiccodeyml.${fieldName}.label`)}
+            {t(`publiccodeyml.${fieldName}.label`)} *
           </legend>
         </div>
         {field.value?.length === 0 ? (
@@ -116,6 +121,14 @@ export default function EditorContractors(): JSX.Element {
         >
           {t("editor.form.addnew")}
         </Button>
+        {errorMessage && (
+          <div
+            className="form-feedback just-validate-error-label"
+            data-testid={`field-error-${fieldName}`}
+          >
+            {errorMessage}
+          </div>
+        )}
       </fieldset>
     </div>
   );
