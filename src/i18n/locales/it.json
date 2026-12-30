@@ -270,7 +270,13 @@
     "maintenance": {
       "type": {
         "label": "Tipo Manutenzione",
-        "description": "Descrive come il software è attualmente manutenuto. I possibili valori sono: internal - significa che il software è manutenuto internamente dal proprietario del repository; contract - significa che c’è un contratto commerciale che lega un’entità alla manutenzione del software; community - significa che il software è attualmente manutenuto da una o più persone che offrono il loro tempo al progetto; none - significa che il software non è al momento manutenuto."
+        "description": "Descrive come il software è attualmente manutenuto. I possibili valori sono: internal - significa che il software è manutenuto internamente dal proprietario del repository; contract - significa che c’è un contratto commerciale che lega un’entità alla manutenzione del software; community - significa che il software è attualmente manutenuto da una o più persone che offrono il loro tempo al progetto; none - significa che il software non è al momento manutenuto.",
+        "options": {
+          "internal": "Manutenuto internamente dal proprietario del repository.",
+          "contract": "Manutenuto in base a un contratto commerciale.",
+          "community": "Manutenuto da una o più persone che offrono il loro tempo al progetto.",
+          "none": "Non manutenuto attivamente."
+        }
       },
       "contacts": {
         "label": "Contatti",
@@ -391,11 +397,29 @@
     },
     "developmentStatus": {
       "label": "Stato Sviluppo",
-      "description": "Le chiavi sono: concept - Il software è solo un “concept”. Non è stato sviluppato codice e il repository potrebbe semplicemente essere un placeholder. development - Qualche sforzo è stato fatto in direzione dello sviluppo del software ma il codice non è pronto per l’utenza finale, nemmeno in una versione preliminare (beta o alpha) per essere testato dall’utenza. beta - Il software è in fase di testing (alpha o beta). In questo stage, il software potrebbe aver o non aver ancora avuto una release pubblica preliminare. stable - Il software ha già avuto una prima release pubblica ed è pronto per essere usato in un contesto di produzione. obsolete - Il software non è più manutenuto o aggiornato. Tutto il codice sorgente è archiviato e tenuto per ragioni di storico."
+      "description": "Le chiavi sono: concept - Il software è solo un “concept”. Non è stato sviluppato codice e il repository potrebbe semplicemente essere un placeholder. development - Qualche sforzo è stato fatto in direzione dello sviluppo del software ma il codice non è pronto per l’utenza finale, nemmeno in una versione preliminare (beta o alpha) per essere testato dall’utenza. beta - Il software è in fase di testing (alpha o beta). In questo stage, il software potrebbe aver o non aver ancora avuto una release pubblica preliminare. stable - Il software ha già avuto una prima release pubblica ed è pronto per essere usato in un contesto di produzione. obsolete - Il software non è più manutenuto o aggiornato. Tutto il codice sorgente è archiviato e tenuto per ragioni di storico.",
+      "options": {
+        "concept": "Solo un’idea: potrebbe non esserci ancora codice e il repository potrebbe essere un segnaposto.",
+        "development": "Lo sviluppo è iniziato, ma il software non è pronto per l’utenza finale, nemmeno in versione preliminare.",
+        "beta": "In fase di test (alpha o beta), con o senza una release pubblica preliminare.",
+        "stable": "Rilasciato pubblicamente e pronto per l’uso in produzione.",
+        "obsolete": "Non più manutenuto: il codice sorgente è conservato per ragioni storiche."
+      }
     },
     "softwareType": {
       "label": "Tipo Software",
-      "description": "Valori possibili: standalone, addon, library, configurationFiles"
+      "description": "Valori possibili: standalone, addon, library, configurationFiles",
+      "options": {
+        "standalone/mobile": "Un’app che si installa e si usa su smartphone o tablet.",
+        "standalone/iot": "Software per dispositivi dell’Internet of Things.",
+        "standalone/desktop": "Un’applicazione che si installa e si usa su un computer.",
+        "standalone/web": "Un’applicazione che gira su un server e si usa da un browser web.",
+        "standalone/backend": "Un’applicazione che offre interfacce, ad esempio API, ad altri servizi, di solito senza interfaccia utente.",
+        "standalone/other": "Un’applicazione che non rientra nei tipi precedenti.",
+        "addon": "Un plugin o un tema per un software più complesso, ad esempio un CMS o una suite per ufficio.",
+        "library": "Una libreria o un SDK che gli sviluppatori usano in altri software.",
+        "configurationFiles": "Un insieme di file di configurazione, ad esempio script, playbook Ansible o Dockerfile."
+      }
     },
     "roadmap": {
       "label": "Roadmap",

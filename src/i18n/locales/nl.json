@@ -269,7 +269,13 @@
     "maintenance": {
       "type": {
         "label": "Onderhoudstype",
-        "description": "Hoe de software momenteel wordt onderhouden. \"intern\" betekent dat de software intern wordt onderhouden door de repository-eigenaar. \"contract\" betekent dat er een commercieel contract is dat een entiteit bindt aan het onderhoud van de software; \"gemeenschap\" betekent dat de software momenteel wordt onderhouden door een of meer mensen die hun tijd aan het project doneren; \"geen\" betekent dat de software niet actief wordt onderhouden."
+        "description": "Hoe de software momenteel wordt onderhouden. \"intern\" betekent dat de software intern wordt onderhouden door de repository-eigenaar. \"contract\" betekent dat er een commercieel contract is dat een entiteit bindt aan het onderhoud van de software; \"gemeenschap\" betekent dat de software momenteel wordt onderhouden door een of meer mensen die hun tijd aan het project doneren; \"geen\" betekent dat de software niet actief wordt onderhouden.",
+        "options": {
+          "internal": "Wordt intern onderhouden door de eigenaar van de repository.",
+          "contract": "Wordt onderhouden op basis van een commercieel contract.",
+          "community": "Wordt onderhouden door een of meer mensen die hun tijd aan het project doneren.",
+          "none": "Wordt niet actief onderhouden."
+        }
       },
       "contacts": {
         "label": "Contacten",
@@ -390,11 +396,29 @@
     },
     "developmentStatus": {
       "label": "Ontwikkelingsstatus",
-      "description": "Toegestane waarden: concept, ontwikkeling, bèta, stabiel, verouderd"
+      "description": "Toegestane waarden: concept, ontwikkeling, bèta, stabiel, verouderd",
+      "options": {
+        "concept": "Alleen een idee: er is mogelijk nog geen code en de repository kan een tijdelijke aanduiding zijn.",
+        "development": "De ontwikkeling is begonnen, maar de software is nog niet klaar voor eindgebruikers, ook niet als voorlopige versie.",
+        "beta": "In de testfase (alfa of bèta), met of zonder een voorlopige openbare release.",
+        "stable": "Openbaar uitgebracht en klaar voor gebruik in productie.",
+        "obsolete": "Wordt niet meer onderhouden: de broncode wordt om historische redenen bewaard."
+      }
     },
     "softwareType": {
       "label": "Software Type",
-      "description": "Toegestane waarden: zelfstandig, add-on, bibliotheek, configuratiebestanden"
+      "description": "Toegestane waarden: zelfstandig, add-on, bibliotheek, configuratiebestanden",
+      "options": {
+        "standalone/mobile": "Een app die op een telefoon of tablet wordt geïnstalleerd en gebruikt.",
+        "standalone/iot": "Software voor apparaten in het Internet of Things.",
+        "standalone/desktop": "Een applicatie die op een computer wordt geïnstalleerd en gebruikt.",
+        "standalone/web": "Een applicatie die op een server draait en via een webbrowser wordt gebruikt.",
+        "standalone/backend": "Een applicatie die interfaces, zoals API’s, aan andere diensten biedt, meestal zonder gebruikersinterface.",
+        "standalone/other": "Een applicatie die niet bij een van de bovenstaande typen past.",
+        "addon": "Een plug-in of thema voor complexere software, zoals een CMS of een kantoorpakket.",
+        "library": "Een bibliotheek of SDK die ontwikkelaars in andere software gebruiken.",
+        "configurationFiles": "Een verzameling configuratiebestanden, zoals scripts, Ansible-playbooks of Dockerfiles."
+      }
     },
     "roadmap": {
       "label": "Roadmap",

@@ -259,7 +259,13 @@
     "maintenance": {
       "type": {
         "label": "Wartungstyp",
-        "description": "Wie die Software aktuell gewartet wird. „intern“ bedeutet, dass die Software intern vom Repository-Inhaber gewartet wird. „vertrag“ bedeutet, dass ein kommerzieller Vertrag besteht, der eine Entität an die Wartung der Software bindet; „community“ bedeutet, dass die Software aktuell von einer oder mehreren Personen gewartet wird, die ihre Zeit für das Projekt spenden; „keine“ bedeutet, dass die Software nicht aktiv gewartet wird."
+        "description": "Wie die Software aktuell gewartet wird. „intern“ bedeutet, dass die Software intern vom Repository-Inhaber gewartet wird. „vertrag“ bedeutet, dass ein kommerzieller Vertrag besteht, der eine Entität an die Wartung der Software bindet; „community“ bedeutet, dass die Software aktuell von einer oder mehreren Personen gewartet wird, die ihre Zeit für das Projekt spenden; „keine“ bedeutet, dass die Software nicht aktiv gewartet wird.",
+        "options": {
+          "internal": "Wird intern vom Repository-Inhaber gewartet.",
+          "contract": "Wird im Rahmen eines kommerziellen Vertrags gewartet.",
+          "community": "Wird von einer oder mehreren Personen gewartet, die ihre Zeit für das Projekt spenden.",
+          "none": "Wird nicht aktiv gewartet."
+        }
       },
       "contacts": {
         "label": "Kontakte",
@@ -380,11 +386,29 @@
     },
     "developmentStatus": {
       "label": "Entwicklungsstatus",
-      "description": "Zulässige Werte: Konzept, Entwicklung, Beta, Stabil, Veraltet"
+      "description": "Zulässige Werte: Konzept, Entwicklung, Beta, Stabil, Veraltet",
+      "options": {
+        "concept": "Nur eine Idee: Möglicherweise gibt es noch keinen Code und das Repository ist nur ein Platzhalter.",
+        "development": "Die Entwicklung hat begonnen, aber die Software ist noch nicht für Endnutzer bereit, auch nicht als Vorabversion.",
+        "beta": "In der Testphase (Alpha oder Beta), mit oder ohne öffentliche Vorabversion.",
+        "stable": "Öffentlich freigegeben und bereit für den Produktiveinsatz.",
+        "obsolete": "Wird nicht mehr gewartet: Der Quellcode wird aus historischen Gründen aufbewahrt."
+      }
     },
     "softwareType": {
       "label": "Softwaretyp",
-      "description": "Zulässige Werte: Eigenständig, Add-on, Bibliothek, Konfigurationsdateien"
+      "description": "Zulässige Werte: Eigenständig, Add-on, Bibliothek, Konfigurationsdateien",
+      "options": {
+        "standalone/mobile": "Eine App, die auf einem Smartphone oder Tablet installiert und ausgeführt wird.",
+        "standalone/iot": "Software für Geräte im Internet der Dinge.",
+        "standalone/desktop": "Eine Anwendung, die auf einem Computer installiert und ausgeführt wird.",
+        "standalone/web": "Eine Anwendung, die auf einem Server läuft und über einen Webbrowser genutzt wird.",
+        "standalone/backend": "Eine Anwendung, die anderen Diensten Schnittstellen wie APIs bereitstellt, in der Regel ohne Benutzeroberfläche.",
+        "standalone/other": "Eine Anwendung, die zu keinem der oben genannten Typen passt.",
+        "addon": "Ein Plugin oder Theme für eine komplexere Software, etwa ein CMS oder ein Office-Paket.",
+        "library": "Eine Bibliothek oder ein SDK, das Entwickler in anderer Software verwenden.",
+        "configurationFiles": "Eine Sammlung von Konfigurationsdateien, etwa Skripte, Ansible-Playbooks oder Dockerfiles."
+      }
     },
     "roadmap": {
       "label": "Roadmap",

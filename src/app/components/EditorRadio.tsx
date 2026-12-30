@@ -28,7 +28,7 @@ export default function EditorRadio<
     name: fieldName,
   });
 
-  const { label } = useFieldLabels(fieldName);
+  const { label, describeOption } = useFieldLabels(fieldName);
   const errorMessage = get(errors, `${fieldName}.message`);
 
   return (
@@ -49,20 +49,34 @@ export default function EditorRadio<
             </Label>
           </FormGroup>
         )}
-        {data.map((key) => (
-          <FormGroup check key={key}>
-            <Input
-              {...field}
-              checked={field.value === key}
-              type="radio"
-              id={`${fieldName}-${key}`}
-              value={key}
-            />
-            <Label check htmlFor={`${fieldName}-${key}`}>
-              {key}
-            </Label>
-          </FormGroup>
-        ))}
+        {data.map((key) => {
+          const id = `${fieldName}-${key}`;
+          const description = describeOption(key);
+
+          return (
+            <FormGroup check key={key}>
+              <Input
+                {...field}
+                checked={field.value === key}
+                type="radio"
+                id={id}
+                value={key}
+                aria-describedby={description ? `${id}-description` : undefined}
+              />
+              <Label check htmlFor={id}>
+                {key}
+              </Label>
+              {description && (
+                <small
+                  id={`${id}-description`}
+                  className="form-text editor-radio__description"
+                >
+                  {description}
+                </small>
+              )}
+            </FormGroup>
+          );
+        })}
         {errorMessage && (
           <div
             className="form-feedback just-validate-error-label "

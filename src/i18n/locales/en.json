@@ -269,7 +269,13 @@
     "maintenance": {
       "type": {
         "label": "Maintenance Type",
-        "description": "How the software is currently maintained. “internal” means that the software is internally maintained by the repository owner. ”contract” means that there is a commercial contract that binds an entity to the maintenance of the software; ”community” means that the software is currently maintained by one or more people that donate their time to the project; “none” means that the software is not actively maintained."
+        "description": "How the software is currently maintained. “internal” means that the software is internally maintained by the repository owner. ”contract” means that there is a commercial contract that binds an entity to the maintenance of the software; ”community” means that the software is currently maintained by one or more people that donate their time to the project; “none” means that the software is not actively maintained.",
+        "options": {
+          "internal": "Maintained internally by the owner of the repository.",
+          "contract": "Maintained under a commercial contract.",
+          "community": "Maintained by one or more people who donate their time to the project.",
+          "none": "Not actively maintained."
+        }
       },
       "contacts": {
         "label": "Contacts",
@@ -390,11 +396,29 @@
     },
     "developmentStatus": {
       "label": "Development Status",
-      "description": "Allowed values: concept, development, beta, stable, obsolete"
+      "description": "Allowed values: concept, development, beta, stable, obsolete",
+      "options": {
+        "concept": "Only an idea: there may be no code yet, and the repository could be a placeholder.",
+        "development": "Work has started, but the software is not ready for end users, not even as a preview.",
+        "beta": "Being tested (alpha or beta), with or without a preliminary public release.",
+        "stable": "Publicly released and ready to be used in production.",
+        "obsolete": "No longer maintained: the source code is kept for historical reasons."
+      }
     },
     "softwareType": {
       "label": "Software Type",
-      "description": "Allowed values: standalone, addon, library, configurationFiles"
+      "description": "Allowed values: standalone, addon, library, configurationFiles",
+      "options": {
+        "standalone/mobile": "An app that is installed and runs on a phone or tablet.",
+        "standalone/iot": "Software for Internet of Things devices.",
+        "standalone/desktop": "An application that is installed and runs on a computer.",
+        "standalone/web": "An application that runs on a server and is used through a web browser.",
+        "standalone/backend": "An application that offers interfaces, such as APIs, to other services, typically without a user interface.",
+        "standalone/other": "An application that does not fit any of the types above.",
+        "addon": "A plugin or a theme for a more complex software, such as a CMS or an office suite.",
+        "library": "A library or SDK that developers use in other software.",
+        "configurationFiles": "A set of configuration files, such as scripts, Ansible playbooks or Dockerfiles."
+      }
     },
     "roadmap": {
       "label": "Roadmap",
