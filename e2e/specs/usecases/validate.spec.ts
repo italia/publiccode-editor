@@ -109,3 +109,44 @@ test("an invalid isBasedOn shows the reason on its field", async ({
     "must be a valid URL",
   );
 });
+
+// The parser reports a missing list on the list itself, not on one of its rows.
+for (const { type, list } of [
+  { type: "internal", list: "contacts" },
+  { type: "community", list: "contacts" },
+  { type: "contract", list: "contractors" },
+]) {
+  test(`maintenance "${type}" without ${list} shows the error on the list`, async ({
+    editorPage,
+    page,
+  }) => {
+    const file = sampleFile("valid");
+    const text = file.buffer
+      .toString()
+      .replace("type: internal", `type: ${type}`)
+      .replace(/ {2}contacts:\n(?: {4}.*\n)+/, "");
+    await editorPage.importFile({ ...file, buffer: Buffer.from(text) });
+    await expect(editorPage.notification(IMPORTED)).toBeVisible();
+    await editorPage.validate();
+
+    const key = `maintenance.${list}`;
+    await editorPage.expectValidationErrors({ fields: [key] });
+    await expect(editorPage.fieldError(key)).toContainText(
+      `${list} is a required field`,
+    );
+
+    // Still there after adding and removing a row, gone once the row is filled.
+    await page.getByTestId(`${list}-add`).click();
+    await page.getByTestId(`${list}-remove-0`).click();
+    await editorPage.expectFieldError(key);
+
+    await page.getByTestId(`${list}-add`).click();
+    await page.locator(`[name="${key}.0.name"]`).fill("Grace Hopper");
+    if (list === "contractors") {
+      await page.locator(`[name="${key}.0.until"]`).fill("2030-01-01");
+    }
+    await expect(editorPage.fieldError(key)).toHaveCount(0);
+    await editorPage.validate();
+    await editorPage.expectValidationSuccess();
+  });
+}
