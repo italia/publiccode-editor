@@ -51,11 +51,12 @@ test.describe("importing a file with an IT section", () => {
 
   test("reset hides the Italy section and removes the query param", async ({
     editorPage,
+    page,
   }) => {
     await expect(editorPage.italySection).toBeVisible();
 
-    // Reset clears the form at once: `resetModal` only guards imports.
     await editorPage.resetButton.click();
+    await page.getByTestId("reset-confirm-submit").click();
 
     await expect(editorPage.italySection).toHaveCount(0);
     await expect.poll(() => editorPage.queryParam(PARAM)).toBeNull();
