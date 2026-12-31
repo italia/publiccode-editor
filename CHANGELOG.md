@@ -94,6 +94,25 @@ generates for the next release, then remove this heading. -->
   publiccode.yml v1
 * experimental country sections don't support lists yet
 
+## [2.3.0](https://github.com/italia/publiccode-editor/compare/v2.2.0...v2.3.0) (2026-12-31)
+
+
+### Added
+
+* experimental JSON Schema (Ajv) validator, form schemas and country sections ([#676](https://github.com/italia/publiccode-editor/issues/676)) ([fb5bded](https://github.com/italia/publiccode-editor/commit/fb5bded0402d1a725103d31ca555df5a0b21f15b))
+* make repository link and sample YAML URL configurable ([#680](https://github.com/italia/publiccode-editor/issues/680)) ([19f770e](https://github.com/italia/publiccode-editor/commit/19f770e23ff281dd9cb9eab3dddf2d0f7b76a487))
+
+
+### Fixed
+
+* .yml files with an empty MIME type are rejected outside Windows ([2d21451](https://github.com/italia/publiccode-editor/commit/2d21451679ffe180216d8842fa62b4455e233499))
+* a 404 or 500 on import from URL is reported as a successful import ([e1d194d](https://github.com/italia/publiccode-editor/commit/e1d194dbe4ac6d8aed241417492553b267204701))
+* importing a clean file reports a spurious automatic correction on maintenance ([16636e7](https://github.com/italia/publiccode-editor/commit/16636e781da6c63f9122df17940755d42fb7f621))
+* keep the editor at publiccode.yml 0.7 ([#724](https://github.com/italia/publiccode-editor/issues/724)) ([6d59155](https://github.com/italia/publiccode-editor/commit/6d591553722a022b2ce249ffc487b290832820b0))
+* language picker names depend on the current locale ([#710](https://github.com/italia/publiccode-editor/issues/710)) ([6592968](https://github.com/italia/publiccode-editor/commit/6592968e098029e12908a29780187c6f8b948668))
+* let ?countrySpecific=none override the default country sections ([dfa1f06](https://github.com/italia/publiccode-editor/commit/dfa1f062734f97381cf6116f3e528595cfac5b0a))
+* show the error of an empty contacts or contractors list ([#736](https://github.com/italia/publiccode-editor/issues/736)) ([cba5cad](https://github.com/italia/publiccode-editor/commit/cba5cadc8aaa32a61e0a1f2ec4dfb5c5fa806dbe)), refs [#485](https://github.com/italia/publiccode-editor/issues/485)
+
 ## [2.2.0](https://github.com/italia/publiccode-editor/compare/v2.1.1...v2.2.0) (2026-09-08)
 
 
