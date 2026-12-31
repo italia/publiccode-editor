@@ -5,6 +5,8 @@ import PropTypes from "prop-types";
 interface Props {
   display?: boolean;
   submit?: () => void;
+  /** Label of the confirm button, "Overwrite form" by default. */
+  submitLabel?: string;
   toggle?: () => void;
 }
 
@@ -38,7 +40,7 @@ export const ResetFormConfirm = (props: Props): JSX.Element => {
           onClick={props.submit}
           data-testid="reset-confirm-submit"
         >
-          {t("editor.form.overwrite")}
+          {props.submitLabel ?? t("editor.form.overwrite")}
         </Button>
       </ModalFooter>
     </Modal>
@@ -48,5 +50,6 @@ export const ResetFormConfirm = (props: Props): JSX.Element => {
 ResetFormConfirm.propTypes = {
   display: PropTypes.bool.isRequired,
   submit: PropTypes.func.isRequired,
+  submitLabel: PropTypes.string,
   toggle: PropTypes.func.isRequired,
 };

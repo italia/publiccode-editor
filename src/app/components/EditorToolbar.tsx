@@ -1,5 +1,7 @@
 import { Button } from "design-react-kit";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ResetFormConfirm } from "./ResetFormConfirm";
 
 interface Props {
   trigger: () => void;
@@ -10,12 +12,13 @@ interface Props {
 
 const EditorToolbar = (props: Props): JSX.Element => {
   const { t } = useTranslation();
+  const [isConfirmVisible, setConfirmVisible] = useState(false);
 
   return (
     <div className="content__toolbar border-top">
       <div className="gap-2 d-flex justify-content-center mx-auto col-md-6">
         <Button
-          onClick={() => props.reset()}
+          onClick={() => setConfirmVisible(true)}
           disabled={!props.languages || props.languages.length === 0}
           className="content__toolbar-reset-button"
           data-testid="toolbar-reset"
@@ -34,6 +37,15 @@ const EditorToolbar = (props: Props): JSX.Element => {
             : t("editor.form.generate")}
         </Button>
       </div>
+      <ResetFormConfirm
+        display={isConfirmVisible}
+        toggle={() => setConfirmVisible(false)}
+        submit={() => {
+          setConfirmVisible(false);
+          props.reset();
+        }}
+        submitLabel={t("editor.form.reset.button")}
+      />
     </div>
   );
 };
