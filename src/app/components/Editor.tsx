@@ -130,7 +130,11 @@ const resolver: Resolver<PublicCode | PublicCodeWithDeprecatedFields> = async (
   let counter = 0;
 
   for (const { key, description } of res?.errors || []) {
-    const errorKey = !key ? `GenericError${++counter}` : key;
+    // `isBasedOn` can be a list, with errors at `isBasedOn[0]`: the form has a
+    // single input for it.
+    const errorKey = !key
+      ? `GenericError${++counter}`
+      : key.replace(/^isBasedOn\[\d+\]$/, "isBasedOn");
     set(errors, errorKey, {
       type: "error",
       message: description,
