@@ -269,7 +269,13 @@
     "maintenance": {
       "type": {
         "label": "Type de maintenance",
-        "description": "Cette clé décrit comment le logiciel est actuellement maintenu ; “interne” signifie que le logiciel est maintenu en interne par le propriétaire du dépôt ; “contrat” signifie qu'il existe un contrat commercial qui lie une entité à la maintenance du logiciel ; “communauté” signifie que le logiciel est actuellement maintenu par une ou plusieurs personnes qui donnent de leur temps au projet ; “aucun” signifie que le logiciel n'est pas activement maintenu."
+        "description": "Cette clé décrit comment le logiciel est actuellement maintenu ; “interne” signifie que le logiciel est maintenu en interne par le propriétaire du dépôt ; “contrat” signifie qu'il existe un contrat commercial qui lie une entité à la maintenance du logiciel ; “communauté” signifie que le logiciel est actuellement maintenu par une ou plusieurs personnes qui donnent de leur temps au projet ; “aucun” signifie que le logiciel n'est pas activement maintenu.",
+        "options": {
+          "internal": "Maintenu en interne par le propriétaire du dépôt.",
+          "contract": "Maintenu dans le cadre d’un contrat commercial.",
+          "community": "Maintenu par une ou plusieurs personnes qui donnent de leur temps au projet.",
+          "none": "N’est pas activement maintenu."
+        }
       },
       "contacts": {
         "label": "Contacts",
@@ -390,11 +396,29 @@
     },
     "developmentStatus": {
       "label": "État du développement",
-      "description": "Valeurs autorisées : concept, développement, beta, stable, obsolète"
+      "description": "Valeurs autorisées : concept, développement, beta, stable, obsolète",
+      "options": {
+        "concept": "Une simple idée : il n’y a peut-être pas encore de code et le dépôt peut être provisoire.",
+        "development": "Le développement a commencé, mais le logiciel n’est pas prêt pour les utilisateurs finaux, même en version préliminaire.",
+        "beta": "En phase de test (alpha ou bêta), avec ou sans version publique préliminaire.",
+        "stable": "Publié et prêt à être utilisé en production.",
+        "obsolete": "N’est plus maintenu : le code source est conservé pour des raisons historiques."
+      }
     },
     "softwareType": {
       "label": "Type de logiciel",
-      "description": "Valeurs autorisées : standalone, addon, library, configurationFiles"
+      "description": "Valeurs autorisées : standalone, addon, library, configurationFiles",
+      "options": {
+        "standalone/mobile": "Une application qui s’installe et s’utilise sur un téléphone ou une tablette.",
+        "standalone/iot": "Un logiciel pour les appareils de l’Internet des objets.",
+        "standalone/desktop": "Une application qui s’installe et s’utilise sur un ordinateur.",
+        "standalone/web": "Une application qui s’exécute sur un serveur et s’utilise dans un navigateur web.",
+        "standalone/backend": "Une application qui offre des interfaces, par exemple des API, à d’autres services, généralement sans interface utilisateur.",
+        "standalone/other": "Une application qui ne correspond à aucun des types ci-dessus.",
+        "addon": "Un plugin ou un thème pour un logiciel plus complexe, par exemple un CMS ou une suite bureautique.",
+        "library": "Une bibliothèque ou un SDK que les développeurs utilisent dans d’autres logiciels.",
+        "configurationFiles": "Un ensemble de fichiers de configuration, par exemple des scripts, des playbooks Ansible ou des Dockerfiles."
+      }
     },
     "roadmap": {
       "label": "Feuille de route",

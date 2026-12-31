@@ -612,6 +612,13 @@ WRAPPERS
   font-weight: normal;
 }
 
+/* Aligned with the text of the label, which starts after the radio button */
+.editor-radio .form-check .editor-radio__description {
+  display: block;
+  margin: 0 0 0.5rem;
+  padding-left: 2rem;
+}
+
 .editor-boolean .form-check [type="radio"] + label {
   font-size: 1rem;
   font-weight: normal;
