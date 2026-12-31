@@ -50,10 +50,19 @@ export const serializeYml = (yamlString: string) => {
   }
 };
 
+export interface ImportedYaml {
+  publicCode: PublicCode;
+  /** The YAML as it is in the imported file */
+  source: string;
+}
+
+export const toImportedYaml = (source: string): ImportedYaml => ({
+  publicCode: serializeYml(source) as PublicCode,
+  source,
+});
+
 const serializeToPublicCode = async (stream: ReadableStream) => {
-  return (await readStreamAsText(stream).then(
-    serializeYml,
-  )) as Promise<PublicCode>;
+  return toImportedYaml(await readStreamAsText(stream));
 };
 
 export default async (stream: ReadableStream) => {

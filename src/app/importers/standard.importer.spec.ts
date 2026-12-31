@@ -17,8 +17,8 @@ describe("importStandard", () => {
     mockFetch(new Response("name: my-software\nurl: https://example.org\n"));
 
     await expect(importStandard(URL_TO_IMPORT)).resolves.toEqual({
-      name: "my-software",
-      url: "https://example.org",
+      publicCode: { name: "my-software", url: "https://example.org" },
+      source: "name: my-software\nurl: https://example.org\n",
     });
   });
 

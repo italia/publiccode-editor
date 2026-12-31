@@ -380,6 +380,7 @@ export default function Editor() {
   const setFormDataAfterImport = async (
     fetchData: () => Promise<PublicCode | null>,
     removedFields: string[] = [],
+    source = useYamlStore.getState().yaml,
   ): Promise<boolean> => {
     try {
       const publicCode = await fetchData().then((publicCode) => {
@@ -395,7 +396,7 @@ export default function Editor() {
         setCountrySections(["italy"]);
       }
 
-      const yaml = getYaml(publicCode);
+      const yaml = getYaml(publicCode, source);
 
       if (yaml) {
         setYaml(yaml);
@@ -442,7 +443,10 @@ export default function Editor() {
     }
   };
 
-  const processImported = async (raw: PublicCode): Promise<boolean> => {
+  const processImported = async (
+    raw: PublicCode,
+    source?: string,
+  ): Promise<boolean> => {
     try {
       try {
         getValues();
@@ -459,10 +463,15 @@ export default function Editor() {
       return await setFormDataAfterImport(
         async () => adapted as PublicCode,
         removed,
+        source,
       );
     } catch {
       // fall back to standard flow on any error
-      return await setFormDataAfterImport(async () => raw as PublicCode);
+      return await setFormDataAfterImport(
+        async () => raw as PublicCode,
+        [],
+        source,
+      );
     }
   };
 
@@ -504,8 +513,8 @@ export default function Editor() {
   const loadFileYamlHandler = async (file: File) => {
     resetFormHandler();
     try {
-      const raw = await fileImporter(file);
-      const imported = await processImported(raw as PublicCode);
+      const { publicCode, source } = await fileImporter(file);
+      const imported = await processImported(publicCode, source);
 
       if (imported) {
         notify(t("editor.success"), t("editor.importsuccess"), {
@@ -526,11 +535,11 @@ export default function Editor() {
     resetFormHandler();
     try {
       console.log("loadRemoteYamlHandler", event);
-      const raw =
+      const { publicCode, source } =
         event.source === "gitlab"
           ? await importFromGitlab(new URL(event.url))
           : await importStandard(new URL(event.url));
-      const imported = await processImported(raw as PublicCode);
+      const imported = await processImported(publicCode, source);
       if (imported) {
         notify(t("editor.success"), t("editor.importsuccess"), {
           state: "success",
