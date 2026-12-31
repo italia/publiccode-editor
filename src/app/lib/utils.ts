@@ -117,7 +117,6 @@ export const toYamlObject = convertForYamlOutput;
 export const fromYamlObject = convertFromYamlInput;
 
 export function getYaml(data: PublicCode): string | null {
-  console.log("getYaml", data);
   if (!data) {
     return null;
   }

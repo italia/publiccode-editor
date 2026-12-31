@@ -44,6 +44,14 @@ export default tseslint.config(
       ],
     },
   },
+  // No debug output in the app, only warnings and errors. The scripts print
+  // their progress on purpose.
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: {
+      'no-console': ['error', { allow: ['warn', 'error'] }],
+    },
+  },
   // Playwright e2e suite: Node globals, no React rules (the `use` callback of
   // Playwright fixtures trips react-hooks/rules-of-hooks).
   {

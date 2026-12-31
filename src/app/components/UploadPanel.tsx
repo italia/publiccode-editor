@@ -143,11 +143,6 @@ export default function UploadPanel({ onBack }: { onBack: () => void }) {
     if (nextSubmitType === "file") {
       //check application type
       const isNotYamlFile = !isYamlFile(file);
-      console.log(
-        "submitType: file",
-        `isNotYamlFile: ${isNotYamlFile}`,
-        file?.type,
-      );
       if (isNotYamlFile) {
         notify(t("editor.filenotsupported"), { state: "error" });
         return;

@@ -49,8 +49,6 @@ export default function UploadModal({
   );
 
   const handleChange = (e: string) => {
-    console.log(e);
-
     if (!e) {
       setImportMode(undefined);
       return;
